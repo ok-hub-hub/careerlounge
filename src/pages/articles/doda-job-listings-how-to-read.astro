@@ -1,0 +1,242 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const published = "2026-05-04";
+const updated = "2026-05-15";
+const title = "doda の求人票はどう読む？年収レンジ・職務内容・福利厚生から読み取る8つのチェックポイント";
+const description =
+  "doda の求人票で見落としやすいポイントを8つ整理。年収レンジの「上限」「下限」の意味・職務内容に隠れた残業前提・福利厚生欄の解読・必須条件と歓迎条件の差・面接回数と内定までの期間など、応募前に必ず確認したい項目を編集部が解説します。";
+
+const checkpoints = [
+  {
+    n: 1,
+    title: "年収レンジの「下限／上限」は何を意味するか",
+    body: "求人票の「年収400〜900万円」のような表記は、職位レンジ全体の幅であり、自分の経歴で実際にオファーされる年収は概ね下限〜下限+30%の範囲。上限を狙うには、マネジメント経験・特定スキル・業界平均より高い実績が必要です。「上限の年収で内定」は、実務上は非常に少数派。",
+  },
+  {
+    n: 2,
+    title: "「みなし残業」「裁量労働制」の表記をスルーしない",
+    body: "「月給○○万円（みなし残業40時間含む）」「裁量労働制適用」と書かれている場合、実質的な時給は表記より低くなります。みなし残業時間が40時間を超えると追加支給の有無、裁量労働制の場合の労働時間の実態を、面接でカジュアル質問として確認してください。",
+  },
+  {
+    n: 3,
+    title: "「年収例」と「想定年収」は別物",
+    body: "「年収例：1,200万円（30代マネージャー）」のような表記は、最も成功した1〜2名のサンプル値で、平均ではありません。一方「想定年収：500〜700万円」は応募者本人の想定オファー帯。混同しないように。",
+  },
+  {
+    n: 4,
+    title: "必須条件と歓迎条件の境界線",
+    body: "必須条件は応募の前提、歓迎条件は「あれば優遇」。歓迎条件を満たさなくても応募は可能ですが、複数の歓迎条件を満たす候補者が他にいる場合は不利になります。必須条件で1つ満たさない場合は、面談で「該当領域は学習中／隣接領域で代替経験あり」と補強できるか整理しておくと有利。",
+  },
+  {
+    n: 5,
+    title: "「即戦力」「ポテンシャル」「未経験OK」の表記の温度差",
+    body: "「即戦力募集」＝該当業界での経験3年以上が前提。「ポテンシャル採用」＝経歴より人物・学習意欲重視で、年収レンジは抑え気味。「未経験OK」＝業界未経験を歓迎するが、社会人経験3〜5年以上を求めるケースが大半。各表記の意味を把握すると、自分の経歴で勝負しやすい求人を絞れます。",
+  },
+  {
+    n: 6,
+    title: "勤務地と転勤の有無を見落とさない",
+    body: "「勤務地：東京（変更の可能性あり）」のような曖昧表記がある場合、入社後数年で地方拠点に転勤するパターンがあります。「転勤なし／本社固定」の明示があるかを確認。リモート可表記も「週N回出社」の頻度を面談で確認。",
+  },
+  {
+    n: 7,
+    title: "「研修制度充実」の中身を解読する",
+    body: "「研修制度充実」「OJTあり」「資格取得支援」などの表記は、各社で実態が大きく違います。OJT＝先輩について現場で覚える、研修＝座学・eラーニング・外部研修費用補助のどれか、を面接で具体例とともに確認してください。",
+  },
+  {
+    n: 8,
+    title: "面接回数・内定までの期間を聞く",
+    body: "求人票には書かれないことが多い「面接回数（2〜4回が一般的）」「内定までの期間（2〜6週間）」を、dodaのエージェントに確認しておくと、複数社並行で進めるスケジュール調整が組みやすくなります。",
+  },
+];
+
+const dodaUsage = [
+  { title: "サービス種別の使い分け", body: "doda は「エージェントサービス（担当者がつく）」「スカウト型サイト（自分で求人検索）」「直接応募」の3経路があります。経験浅め・市場感把握なら「エージェント」、市場価値知り・主導で動きたいなら「スカウト型」が向きます。" },
+  { title: "公開求人と非公開求人の比率", body: "doda の公開求人数は約 271,254件（2026/5/14時点・公式公開）。非公開求人を含む全体は約 299,716件で、エージェント登録すると非公開求人へのアクセスができます。" },
+  { title: "並行登録の推奨", body: "doda 単独より、リクルートエージェント（業界最大級）と JAC Recruitment（ハイクラス特化）を並行登録するのが30代の定石。エージェントごとに保有非公開求人が異なるため、選択肢の幅を担保できます。" },
+];
+
+const faq = [
+  {
+    question: "doda の求人票で最も重要なチェックポイントは何ですか？",
+    answer: "本記事で整理した8項目のうち、特に重要なのは年収レンジ／みなし残業時間／必須・歓迎条件の3点です。年収レンジの下限が実オファーになるケースが多く、みなし残業時間は実労働時間の目安となります。",
+  },
+  {
+    question: "「年収例：800万円」と書かれていれば必ず800万円もらえますか？",
+    answer: "もらえません。年収例は「過去にこのレベルに到達した社員がいる」という事例であり、応募者の年収レンジ下限〜中央値が実オファーの目安です。エージェント面談で個別レンジを確認してください。",
+  },
+  {
+    question: "公開求人と非公開求人の違いは何ですか？",
+    answer: "公開求人は誰でも閲覧できる求人で、非公開求人はエージェント登録者のみがアクセスできる求人です。doda の公開求人数は約 271,254件（2026/5/14 公式公開）で、非公開求人を含むと約 299,716件です。",
+  },
+  {
+    question: "doda 単独でも転職活動は可能ですか？",
+    answer: "可能ですが、編集部の推奨は doda ＋リクルートエージェント＋JAC Recruitment 等の並行登録です。エージェントごとに保有非公開求人が異なるため、選択肢の幅を担保するのが現実的な構成です。",
+  },
+];
+
+const breadcrumb = [
+  { name: "トップ", href: "/" },
+  { name: title, href: Astro.url.pathname },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedAt={published}
+  updatedAt={updated}
+  articleSection="ハイクラス転職"
+  breadcrumb={breadcrumb}
+  faq={faq}
+>
+  <article class="prose prose-stone mx-auto max-w-3xl">
+    <div class="not-prose relative mb-8 h-48 sm:h-64 overflow-hidden rounded-2xl bg-gradient-to-br from-stone-200 via-stone-300 to-stone-100 flex items-center justify-center">
+      <img src="/icons/tip-bulb.png" alt="求人票の読み方" class="h-28 w-28 sm:h-40 sm:w-40 drop-shadow-md" loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-900/10 to-transparent"></div>
+    </div>
+    <header class="not-prose mb-10 border-b border-stone-200 pb-8">
+      <p class="text-xs font-semibold tracking-[0.18em] text-[var(--color-accent-600)] uppercase">転職エージェント / doda</p>
+      <h1 class="mt-3 font-display text-3xl leading-tight font-bold tracking-tight text-stone-900 sm:text-4xl">{title}</h1>
+      <p class="mt-5 max-w-2xl text-sm leading-7 text-stone-600">{description}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500">
+        <span>公開日：{published}</span>
+        <span>最終更新：{updated}</span>
+        <span class="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-stone-600 uppercase">PR含む</span>
+      </div>
+    </header>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">求人票で必ず確認したい8つのチェックポイント</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">
+        doda の求人票は情報量が多く、表記の差異で実態が大きく変わります。下記8項目を必ずチェックすると、応募〜内定〜入社のミスマッチが減ります。
+      </p>
+      <aside class="not-prose my-8 rounded-xl border-l-4 border-stone-600 bg-stone-50 p-5">
+        <p class="font-bold text-stone-900 flex items-center gap-2">
+          <img src="/icons/tip-bulb.png" alt="ヒント" class="inline-block h-6 w-6 align-middle" /> 編集部のポイント
+        </p>
+        <p class="mt-2 text-sm leading-7 text-stone-700">年収レンジの「上限」は職位レンジ全体の天井で、自分にオファーされる金額の天井ではない、を理解するだけで応募効率が大幅に変わります。実質的なオファー帯は下限〜下限+30% に収まることが多い構造です。</p>
+      </aside>
+      <ol class="mt-6 not-prose space-y-5">
+        {
+          checkpoints.map((c) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-5">
+              <p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">チェック #{c.n}</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-stone-900">{c.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{c.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <aside class="not-prose my-8 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-5">
+      <p class="font-bold text-amber-900 flex items-center gap-2">
+        <img src="/icons/warning.png" alt="注意" class="inline-block h-6 w-6 align-middle" /> 注意点
+      </p>
+      <p class="mt-2 text-sm leading-7 text-amber-900">「年収例：1,200万円」のような誇張的サンプル値だけで応募判断するのはリスク。自分の経歴・年齢で現実的に届く帯域は、エージェント面談で「私の経歴で実際にこの求人ならいくら帯になりますか」と質問して確認するのが安全です。</p>
+    </aside>
+
+    <aside class="not-prose my-8 rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+      <p class="font-bold text-stone-900 flex items-center gap-2">
+        <img src="/icons/data-chart.png" alt="データ" class="inline-block h-6 w-6 align-middle" /> データで見ると
+      </p>
+      <p class="mt-2 text-sm leading-7 text-stone-700">doda の公開求人数は約 271,254件（2026/5/14時点・公式公開）、非公開を含む全体は約 299,716件。エージェント登録すると非公開求人にもアクセス可能で、各社の保有非公開求人は重複が少ない構造です（doda.jp 2026-05-18 取得）。</p>
+    </aside>
+
+    <section class="mb-12 rounded-2xl border border-stone-200 bg-stone-50 p-6">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">doda の使い分けと並行登録</h2>
+      <ul class="mt-5 not-prose grid gap-4 sm:grid-cols-3">
+        {
+          dodaUsage.map((u) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-5">
+              <h3 class="font-bold text-stone-900">{u.title}</h3>
+              <p class="mt-2 text-sm leading-7 text-stone-700">{u.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-5 text-xs leading-6 text-stone-500">出典：<a href="https://doda.jp/" rel="nofollow sponsored noopener" target="_blank">doda.jp</a> / <a href="https://www.r-agent.com/" rel="nofollow sponsored noopener" target="_blank">r-agent.com</a> / <a href="https://www.jac-recruitment.jp/" rel="nofollow sponsored noopener" target="_blank">jac-recruitment.jp</a> 2026-05-18 取得</p>
+    </section>
+
+    <section class="mb-12 rounded-2xl border border-stone-200 bg-stone-50 p-6">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">doda・リクルートエージェント・JAC 3社並行登録</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">求人票の読み方を理解した上で、複数のエージェントに登録すれば「同じ求人が複数経由で違う条件で出ている」「非公開求人が偏って入る」といった発見ができます。30代の転職活動の基本構成です。</p>
+      <div class="mt-5 flex flex-col gap-3">
+        <a href="/go/doda/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full bg-[var(--color-accent-500)] px-6 py-3.5 text-center text-base font-bold text-white transition hover:bg-[var(--color-accent-600)]">doda 公式（無料登録）</a>
+        <a href="/go/recruit-agent/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-[var(--color-accent-500)] bg-white px-6 py-3.5 text-center text-base font-bold text-[var(--color-accent-700)] transition hover:bg-[var(--color-accent-50)]">リクルートエージェント 公式（無料登録）</a>
+        <a href="/go/jac-recruitment/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-stone-300 bg-white px-6 py-3.5 text-center text-base font-bold text-stone-800 transition hover:border-[var(--color-accent-500)]">JAC Recruitment 公式（ミドル・ハイクラス向け）</a>
+      </div>
+      <p class="mt-4 text-center text-[11px] text-stone-500">PR / 登録後の利用は無料</p>
+    </section>
+
+    <section class="mt-12 border-t border-stone-200 pt-8">
+      <h2 class="font-display text-xl font-bold text-stone-900">関連記事</h2>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する編集部の解説記事です。</p>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        <li>
+          <a href="/articles/recruit-agent-meeting-questions/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">エージェント活用</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">リクルートエージェント 初回面談の質問リスト30</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">キャリアアドバイザーから引き出すべき情報を30項目に分解。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/bizreach-resume-rejected/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">ハイクラス転職</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">ビズリーチ 会員登録のレジュメ審査に落ちる 5つの理由</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">新規会員登録時に提出するレジュメで詰まる人の典型パターンと改善策を5項目で解説。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/jac-30s-no-experience/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">ハイクラス転職</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">JAC Recruitment は30代未経験でも使える？</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">JAC の構造的な向き不向きと、未経験者向け代替エージェントを整理。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/foreign-company-english-30s/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">外資転職</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">外資転職に必要な英語力は？30代の現実ライン</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">TOEIC スコアだけでは測れない外資面接の実英語力ラインを整理。</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <aside class="mt-12 rounded-lg border border-stone-200 bg-stone-50 p-6">
+      <h3 class="text-lg font-bold text-stone-900">Amazon で関連書籍を探す</h3>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する書籍・教材は Amazon でも購入できます。</p>
+      <ul class="mt-4 space-y-2">
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=30%E4%BB%A3+%E8%BB%A2%E8%81%B7&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            30代転職本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E8%81%B7%E5%8B%99%E7%B5%8C%E6%AD%B4%E6%9B%B8&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            職務経歴書テンプレ集 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E3%82%AD%E3%83%A3%E3%83%AA%E3%82%A2%E6%88%A6%E7%95%A5&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            キャリア戦略書 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E9%9D%A2%E6%8E%A5%E5%AF%BE%E7%AD%96&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            面接対策本 →
+          </a>
+        </li>
+      </ul>
+      <p class="mt-4 text-xs text-stone-500">※ Amazon アソシエイトプログラムへの参加サイトとして、商品のリンクから紹介料を受け取ります。</p>
+    </aside>
+
+    <footer class="mt-12 border-t border-stone-200 pt-6 text-xs leading-6 text-stone-500">
+      <p>本記事は編集部が執筆しました。各エージェントの公開情報は 2026-05-18 取得時点のものです。最新情報は必ず公式サイトでご確認ください。</p>
+      <p class="mt-2">本記事はアフィリエイトリンク（PR）を含みます。リンク先での申込により当サイトに報酬が発生する場合がありますが、報酬額は順位・推奨内容に影響しません（編集方針：<a href="/about/" class="underline">運営者情報</a>）。</p>
+    </footer>
+  </article>
+</Layout>

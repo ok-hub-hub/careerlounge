@@ -1,0 +1,255 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const published = "2026-05-19";
+const updated = "2026-05-19";
+const title = "【2026最新】2026年下半期 転職市場予測＆エージェント早見表 TOP10";
+const description =
+  "2026年下半期の転職市場動向を、厚労省「一般職業紹介状況」・経産省統計・主要転職サイトの公開求人ベースで編集部が整理。業界別の求人数推移と、夏〜年末の転職に強いエージェント TOP10 を早見表でまとめました。";
+
+const forecast = [
+  {
+    title: "1. IT・DX 求人は引き続き高水準、ただし「未経験 IT」は厳選化",
+    body: "経産省「IT 人材需給に関する調査」では引き続き IT 人材不足が深刻と公表されています。エンジニア即戦力枠は2026年下半期も求人量が高水準で推移する見通し。一方で未経験 IT エンジニア求人は、スクール卒以降の供給増で選考基準が厳しくなる傾向です。",
+  },
+  {
+    title: "2. 製造業・エネルギーは「中堅技術者」の需要が強い",
+    body: "経産省「ものづくり白書」が指摘する中堅技術者の世代交代需要は引き続き継続。JAC Recruitment・ビズリーチが扱う製造業ハイクラス求人は、年収700万〜1,500万円帯で活発な動きが見込まれます。",
+  },
+  {
+    title: "3. 営業職は SaaS・無形商材中心、対面営業は地域差大",
+    body: "総合型エージェント（リクルート・doda）の営業職カテゴリは、引き続き SaaS・人材・広告などの無形商材が中心。一方で対面営業（不動産・金融リテール等）は地域・企業規模で求人量の差が大きくなる見通しです。",
+  },
+  {
+    title: "4. 看護師・医療職は通年で安定需要、訪問看護枠の伸びに注目",
+    body: "厚労省「一般職業紹介状況」で医療・福祉カテゴリは継続して有効求人倍率が高水準。特に訪問看護ステーションは2024年診療報酬改定以降も拡大基調で、レバウェル看護・マイナビ看護師の訪問看護特集ページの求人数が増えています。",
+  },
+  {
+    title: "5. 夏〜年末は「年末賞与後の動き」を見据えた仕込み期",
+    body: "12〜3月の転職市場の本格化を見据え、夏〜秋は職務経歴書のブラッシュアップ・スカウト登録・面談準備の「仕込み期」として位置付けるのが編集部の推奨。在職中のスカウト型登録で交渉カードを増やすのが定石です。",
+  },
+];
+
+// CSS グラフ用：業界別 求人数 イメージ（編集部の定性的整理）
+const industryChart = [
+  { industry: "IT・エンジニア", pct: 95, color: "from-indigo-400 to-blue-500", note: "高水準継続" },
+  { industry: "医療・福祉", pct: 88, color: "from-rose-400 to-pink-500", note: "通年安定" },
+  { industry: "製造・技術職", pct: 78, color: "from-stone-500 to-slate-600", note: "世代交代需要" },
+  { industry: "営業（SaaS・無形）", pct: 72, color: "from-orange-400 to-amber-500", note: "中規模成長" },
+  { industry: "コンサル・金融", pct: 68, color: "from-slate-400 to-slate-600", note: "ハイクラス活発" },
+  { industry: "外資・グローバル", pct: 55, color: "from-sky-400 to-cyan-500", note: "業種特化" },
+  { industry: "営業（対面リテール）", pct: 48, color: "from-amber-300 to-orange-400", note: "地域差大" },
+];
+
+const top10 = [
+  { rank: 1, name: "リクルートエージェント", category: "総合・全年代", reason: "公開求人 約74万件＋非公開約26万件で選択肢を最大化", href: "https://www.r-agent.com/" },
+  { rank: 2, name: "doda（デューダ）", category: "総合型", reason: "求人検索＋エージェント機能の両モード、IT・営業に強い", href: "https://doda.jp/" },
+  { rank: 3, name: "ビズリーチ", category: "ハイクラス・スカウト型", reason: "年収1,000万超求人 5割以上、夏〜秋のスカウト仕込みに最適", href: "https://www.bizreach.jp/" },
+  { rank: 4, name: "JAC Recruitment", category: "ハイクラス・専門職", reason: "製造・エネルギー・コンサル等の業界別チーム連携", href: "https://www.jac-recruitment.jp/" },
+  { rank: 5, name: "マイナビエージェント", category: "20代・第二新卒", reason: "20代・初回転職向けのサポート密度が国内最厚クラス", href: "https://mynavi-agent.jp/" },
+  { rank: 6, name: "レバテックキャリア", category: "IT エンジニア特化", reason: "エンジニア専属アドバイザー、テクノロジー別年収レンジ公開", href: "https://career.levtech.jp/" },
+  { rank: 7, name: "マイナビ看護師", category: "看護師特化", reason: "看護師求人量＋アドバイザー密度のバランス型", href: "https://kango.mynavi.jp/" },
+  { rank: 8, name: "type女性の転職エージェント", category: "女性向け", reason: "ライフイベント対応・時短求人の整理に強み", href: "https://woman-type.jp/agent/" },
+  { rank: 9, name: "リクルートダイレクトスカウト", category: "ハイクラス・スカウト型", reason: "完全無料の年収800万〜スカウト型、夏の仕込みに併用推奨", href: "https://directscout.recruit.co.jp/" },
+  { rank: 10, name: "ワークポート", category: "未経験職種転職", reason: "IT・営業未経験挑戦の20代・第二新卒に強い", href: "https://www.workport.co.jp/" },
+];
+
+const faq = [
+  {
+    question: "2026年下半期は転職市場が活発になりますか？",
+    answer: "厚労省「一般職業紹介状況」や主要転職サイトの公開求人ベースでは、IT・医療・製造業を中心に高水準の求人量が継続する見通しです。一方で個別の業界・職種・地域で動向の差は大きいため、各エージェントのキャリア面談で個別市況の確認を推奨します。",
+  },
+  {
+    question: "夏に転職活動を始めるメリットは？",
+    answer: "本格的な転職市場が12〜3月に再加速する傾向のため、夏〜秋は「仕込み期」として職務経歴書のブラッシュアップ・スカウト登録を進めるのに適しています。在職中のスカウト型登録は交渉カードを増やす効果があります。",
+  },
+  {
+    question: "求人数推移グラフの根拠は？",
+    answer: "本記事のグラフは厚労省「一般職業紹介状況」の有効求人倍率傾向、経産省「IT 人材需給に関する調査」「ものづくり白書」、および主要転職サイトの公開求人カテゴリ別動向を編集部が定性的に整理した目安です。絶対値ではなく業界間の相対感の参考としてご覧ください。",
+  },
+  {
+    question: "編集部 TOP10 はどう選定していますか？",
+    answer: "各社公式公開情報（2026-05-19 取得）の求人量・対応領域・サポート密度を編集部が整理して選定しています。順位は2026年下半期の市場予測との適合度を加味した目安であり、転職成功や内定を保証するものではありません。職業安定法・景品表示法を踏まえた表記を心がけています。",
+  },
+];
+
+const breadcrumb = [
+  { name: "トップ", href: "/" },
+  { name: "2026年下半期 転職市場予測", href: Astro.url.pathname },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedAt={published}
+  updatedAt={updated}
+  articleSection="季節特集 / 転職市場予測"
+  breadcrumb={breadcrumb}
+  faq={faq}
+>
+  <article class="prose prose-stone mx-auto max-w-3xl">
+    <!-- HEADER EYE-CATCH -->
+    <div class="not-prose relative mb-8 h-48 sm:h-64 overflow-hidden rounded-2xl bg-gradient-to-br from-amber-200 via-orange-100 to-rose-200 flex items-center justify-center">
+      <img src="/icons/data-chart.png" alt="2026年下半期 転職市場予測" class="h-28 w-28 sm:h-40 sm:w-40 drop-shadow-md" loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-900/10 to-transparent"></div>
+      <span class="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold tracking-wide text-stone-700">2026 下半期</span>
+      <span class="absolute bottom-3 right-3 rounded-full bg-[var(--color-accent-600)] px-3 py-1 text-[11px] font-bold tracking-wide text-white">季節特集</span>
+    </div>
+
+    <header class="not-prose mb-10 border-b border-stone-200 pb-8">
+      <p class="text-xs font-semibold tracking-[0.18em] text-[var(--color-accent-600)] uppercase">季節特集 / 転職市場予測 / 2026年下半期</p>
+      <h1 class="mt-3 font-display text-3xl leading-tight font-bold tracking-tight text-stone-900 sm:text-4xl">{title}</h1>
+      <p class="mt-5 max-w-2xl text-sm leading-7 text-stone-600">{description}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500">
+        <span>公開日：{published}</span>
+        <span>最終更新：{updated}</span>
+        <span class="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-stone-600 uppercase">PR含む</span>
+      </div>
+    </header>
+
+    <!-- FORECAST -->
+    <section class="not-prose mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">2026年下半期 転職市場の 5 つの予測</h2>
+      <p class="mt-3 text-sm text-stone-600">厚労省「一般職業紹介状況」・経産省統計・主要転職サイト公開求人を編集部が整理。</p>
+      <ol class="mt-6 space-y-5">
+        {
+          forecast.map((f, i) => (
+            <li class="rounded-2xl border border-stone-200 bg-white p-5">
+              <p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">Forecast #{i + 1}</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-stone-900">{f.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{f.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-3 text-[11px] text-stone-500">出典：厚生労働省「一般職業紹介状況」、経済産業省「IT 人材需給に関する調査」「ものづくり白書」、主要転職サイト公開求人カテゴリ動向（2026-05-19 取得）。</p>
+    </section>
+
+    <!-- INDUSTRY CHART -->
+    <section class="not-prose mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">業界別 求人数の相対感（2026年下半期 編集部見立て）</h2>
+      <p class="mt-3 text-sm text-stone-600">編集部が業界間の相対感を定性的に整理したグラフです。絶対値ではなく「IT・医療を100％基準としたときの相対イメージ」としてご覧ください。</p>
+      <div class="mt-6 space-y-3 rounded-2xl border border-stone-200 bg-white p-5 sm:p-6">
+        {
+          industryChart.map(row => (
+            <div>
+              <div class="flex items-baseline justify-between gap-3">
+                <span class="text-sm font-bold text-stone-800">{row.industry}</span>
+                <div class="flex items-baseline gap-2">
+                  <span class="text-[10px] tracking-wider text-stone-500 uppercase">{row.note}</span>
+                  <span class="font-display text-sm font-bold text-stone-900">{row.pct}</span>
+                </div>
+              </div>
+              <div class="mt-1.5 h-3 w-full overflow-hidden rounded-full bg-stone-100">
+                <div
+                  class={`h-full rounded-full bg-gradient-to-r ${row.color}`}
+                  style={`width: ${row.pct}%`}
+                ></div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <p class="mt-3 text-[11px] text-stone-500">※ 編集部が公開統計・主要転職サイトの公開求人カテゴリを整理した「相対イメージ」であり、絶対的な求人数を示すものではありません。実際の求人数は各エージェント公式サイトでご確認ください。</p>
+    </section>
+
+    <!-- TOP10 -->
+    <section class="not-prose mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">編集部おすすめ エージェント早見表 TOP10（業界別）</h2>
+      <p class="mt-3 text-sm text-stone-600">2026年下半期の市場予測との適合度を加味して編集部が選定。各社公式公開情報（2026-05-19 取得）を参照。</p>
+      <div class="mt-6 overflow-x-auto rounded-2xl border border-stone-200 bg-white">
+        <table class="w-full text-sm">
+          <thead class="bg-[var(--color-paper-100)]">
+            <tr>
+              <th class="px-4 py-3 text-left font-semibold text-stone-700">#</th>
+              <th class="px-4 py-3 text-left font-semibold text-stone-700">エージェント</th>
+              <th class="px-4 py-3 text-left font-semibold text-stone-700">カテゴリ</th>
+              <th class="px-4 py-3 text-left font-semibold text-stone-700">編集部メモ</th>
+              <th class="px-4 py-3 text-left font-semibold text-stone-700">公式</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              top10.map(a => (
+                <tr class="border-t border-stone-100">
+                  <td class="px-4 py-3 font-display font-bold text-[var(--color-accent-700)]">{a.rank}</td>
+                  <td class="px-4 py-3 font-semibold text-[var(--color-brand-900)]">{a.name}</td>
+                  <td class="px-4 py-3 text-xs text-stone-600">{a.category}</td>
+                  <td class="px-4 py-3 text-stone-700">{a.reason}</td>
+                  <td class="px-4 py-3">
+                    <a
+                      href={a.href}
+                      target="_blank"
+                      rel="nofollow sponsored noopener"
+                      class="text-[var(--color-accent-700)] hover:underline"
+                    >
+                      公式へ →
+                    </a>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-[11px] text-stone-500">※ 順位は2026年下半期市場予測との適合度の目安であり、転職成功や内定を保証するものではありません。PRリンクを含みます。</p>
+    </section>
+
+    <!-- CTA -->
+    <section class="not-prose mb-12 rounded-2xl border border-stone-200 bg-stone-50 p-6">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">夏〜秋の仕込み 3社並行登録パターン</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">仕込み期は「総合型1社＋ハイクラスのスカウト型2社」が編集部の推奨構成。在職中の登録で交渉カードを増やすのが定石です。</p>
+      <div class="mt-5 flex flex-col gap-3">
+        <a href="/go/recruit-agent/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full bg-gradient-to-r from-[var(--color-accent-500)] to-[var(--color-accent-600)] px-6 py-3.5 text-center text-base font-bold text-white shadow-sm transition duration-200 hover:scale-[1.02] hover:shadow-lg">リクルートエージェント 公式（無料登録）</a>
+        <a href="/go/bizreach/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-[var(--color-accent-500)] bg-white px-6 py-3.5 text-center text-base font-bold text-[var(--color-accent-700)] transition duration-200 hover:scale-[1.02] hover:bg-[var(--color-accent-50)] hover:shadow-md">ビズリーチ 公式（無料会員登録）</a>
+        <a href="/go/direct-scout/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-stone-300 bg-white px-6 py-3.5 text-center text-base font-bold text-stone-800 transition duration-200 hover:scale-[1.02] hover:border-[var(--color-accent-500)] hover:shadow-md">リクルートダイレクトスカウト 公式（無料登録）</a>
+      </div>
+      <p class="mt-4 text-center text-[11px] text-stone-500">PR / 登録後の利用は無料</p>
+    </section>
+
+    <!-- RELATED -->
+    <section class="not-prose mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">関連の編集部記事</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        <li><a href="/categories/it-engineer/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-[var(--color-accent-500)]"><p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">IT エンジニア</p><h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-[var(--color-accent-700)]">IT エンジニア向けエージェント TOP5</h3><p class="mt-2 text-xs leading-6 text-stone-600">レバテック・Geekly・Forkwell・Findy・type IT</p></a></li>
+        <li><a href="/categories/by-income/high-class/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-[var(--color-accent-500)]"><p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">ハイクラス</p><h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-[var(--color-accent-700)]">年収700万円超 ハイクラス TOP5</h3><p class="mt-2 text-xs leading-6 text-stone-600">スカウト型・ヘッドハンター経由</p></a></li>
+        <li><a href="/articles/nurse-agent-ranking/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-[var(--color-accent-500)]"><p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">看護師</p><h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-[var(--color-accent-700)]">看護師 転職エージェント TOP5</h3><p class="mt-2 text-xs leading-6 text-stone-600">マイナビ看護師・レバウェル看護ほか</p></a></li>
+        <li><a href="/articles/sales-agent-ranking/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-[var(--color-accent-500)]"><p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">営業職</p><h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-[var(--color-accent-700)]">営業職 転職エージェント TOP5</h3><p class="mt-2 text-xs leading-6 text-stone-600">SaaS・無形商材含めて4軸比較</p></a></li>
+      </ul>
+    </section>
+
+    <!-- FAQ -->
+    <section class="not-prose mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">よくある質問（FAQ）</h2>
+      <div class="mt-6 space-y-4">
+        {
+          faq.map(q => (
+            <details class="rounded-xl border border-stone-200 bg-white p-5 transition hover:border-stone-400">
+              <summary class="cursor-pointer font-display text-base font-bold text-stone-900">{q.question}</summary>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{q.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- AMAZON -->
+    <aside class="not-prose mt-12 rounded-lg border border-stone-200 bg-stone-50 p-6">
+      <h3 class="text-lg font-bold text-stone-900">Amazon で関連書籍を探す</h3>
+      <p class="mt-2 text-sm text-stone-600">転職市場・キャリア戦略に関する書籍は Amazon でも購入できます。</p>
+      <ul class="mt-4 space-y-2">
+        <li><a href="https://www.amazon.co.jp/s?k=%E8%BB%A2%E8%81%B7+%E5%B8%82%E5%A0%B4&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">転職市場の本 →</a></li>
+        <li><a href="https://www.amazon.co.jp/s?k=%E3%82%AD%E3%83%A3%E3%83%AA%E3%82%A2%E6%88%A6%E7%95%A5&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">キャリア戦略の本 →</a></li>
+        <li><a href="https://www.amazon.co.jp/s?k=%E8%81%B7%E5%8B%99%E7%B5%8C%E6%AD%B4%E6%9B%B8&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">職務経歴書の本 →</a></li>
+      </ul>
+      <p class="mt-4 text-xs text-stone-500">※ Amazon アソシエイトプログラムへの参加サイトとして、商品のリンクから紹介料を受け取ります。</p>
+    </aside>
+
+    <footer class="not-prose mt-12 border-t border-stone-200 pt-6 text-xs leading-6 text-stone-500">
+      <p>本記事は編集部が執筆しました。各エージェントの公開情報および公的統計の参照は 2026-05-19 取得時点のものです。最新情報は必ず公式サイト・各統計の公開ページでご確認ください。</p>
+      <p class="mt-2">本記事はアフィリエイトリンク（PR）を含みます。リンク先での申込により当サイトに報酬が発生する場合がありますが、報酬額は順位・推奨内容に影響しません。職業安定法・景品表示法・ステマ規制に基づき、PR 表記を全件付与しています（編集方針：<a href="/about/" class="underline">運営者情報</a>）。</p>
+    </footer>
+  </article>
+</Layout>

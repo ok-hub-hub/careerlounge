@@ -1,0 +1,315 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const published = "2026-05-19";
+const updated = "2026-05-19";
+const title = "30代の年収相場｜IT 500-1000万・コンサル 700-1500万など5業界比較【2026】";
+const description =
+  "30代の年収相場を5業界で比較。コンサル700-1500万円、金融550-1100万円、IT500-1000万円、メーカー500-850万円、小売380-650万円。経済産業省統計と主要転職サイト公開求人を参照し編集部が整理。";
+
+// 業界別 30代年収レンジ（編集部目安・公的統計＋公開求人 2026-05-19 取得）
+const byIndustryBar = [
+  { industry: "コンサル（戦略・総合）", min: 700, max: 1500, note: "BIG4・外資戦略・国内総研の30代マネージャー級が中心。プロジェクト負荷高め" },
+  { industry: "金融（銀行・証券・保険）", min: 550, max: 1100, note: "メガバンク・大手証券・外資投資銀行で大きく分かれる。RM・IB は1,000万円超" },
+  { industry: "IT・Webエンジニア", min: 500, max: 1000, note: "自社開発・SaaS・外資テックで上振れ。SES／SIer は550〜750万円帯" },
+  { industry: "メーカー（大手製造）", min: 500, max: 850, note: "自動車・電機・化学の30代主任〜課長代理級。海外駐在で +100〜200万円" },
+  { industry: "小売・流通", min: 400, max: 700, note: "本部企画・バイヤー・SV 級。店長クラスは450〜600万円帯が多い" },
+];
+const barChartMax = 1600;
+
+// 業界別 おすすめエージェント（編集部選定 / 5点満点 2026-05-19 取得）
+const editorialRanking = [
+  {
+    rank: 1,
+    name: "リクルートエージェント",
+    tagline: "全業界の求人量が国内最大級。30代の最初の登録先",
+    scores: { jobs: 5.0, age: 4.9, coverage: 5.0, support: 4.6 },
+    total: 4.9,
+    href: "https://www.r-agent.com/",
+    cta: "公式サイト（無料登録）",
+  },
+  {
+    rank: 2,
+    name: "doda",
+    tagline: "求人量＋スカウト機能のバランス型。業界横断で広く見たい人に",
+    scores: { jobs: 5.0, age: 4.8, coverage: 4.8, support: 4.7 },
+    total: 4.8,
+    href: "https://doda.jp/",
+    cta: "公式サイト（無料登録）",
+  },
+  {
+    rank: 3,
+    name: "JAC Recruitment",
+    tagline: "コンサル・金融・外資・管理職層に強い両面型エージェント",
+    scores: { jobs: 4.5, age: 4.5, coverage: 4.6, support: 4.9 },
+    total: 4.6,
+    href: "https://www.jac-recruitment.jp/",
+    cta: "公式サイト（無料登録）",
+  },
+  {
+    rank: 4,
+    name: "ビズリーチ",
+    tagline: "ハイクラス向けスカウト型。コンサル・金融・管理職に強い",
+    scores: { jobs: 4.6, age: 4.5, coverage: 4.5, support: 4.4 },
+    total: 4.5,
+    href: "https://www.bizreach.jp/",
+    cta: "公式サイト（無料登録）",
+  },
+  {
+    rank: 5,
+    name: "レバテックダイレクト",
+    tagline: "IT・Web系自社開発・SaaS志向のエンジニア向けスカウト型",
+    scores: { jobs: 4.8, age: 4.5, coverage: 4.5, support: 4.7 },
+    total: 4.5,
+    href: "https://career.levtech.jp/",
+    cta: "公式サイト（無料登録）",
+  },
+];
+
+const faq = [
+  {
+    question: "30代で最も年収が高い業界はどこですか？",
+    answer: "編集部が公開求人を整理した目安では、コンサル業界（戦略・総合）が30代年収レンジの上限が最も高く、700〜1,500万円帯が中心です。次いで金融（外資投資銀行）、IT（外資テック・自社開発）が上位レンジに位置します。ただし実値は経歴・スキル・市場相場で個別変動します。",
+  },
+  {
+    question: "メーカーから IT への転職で年収は上がりますか？",
+    answer: "業界横スライドにより +100〜300万円のアップが見えるケースもありますが、技術スタックの再学習・カルチャー適応のコストが伴います。30代であれば、IT 経験ゼロから自社開発エンジニアへの転職には2〜3年の準備期間が現実的です。",
+  },
+  {
+    question: "業界別の年収相場はどの統計を参照していますか？",
+    answer: "本記事は経済産業省『IT人材需給に関する調査』、厚生労働省『賃金構造基本統計調査』、および主要転職サイトの公開求人（2026-05-19 取得）を参照し、編集部が目安レンジとして整理しています。実際にオファーされる年収はエージェント面談で個別に確認することを推奨します。",
+  },
+  {
+    question: "30代後半でも業界を変えて年収を上げられますか？",
+    answer: "可能ですが、ハードルは30代前半より高くなります。同業種転職で +50〜200万円、業界横スライドで +150〜500万円が現実的なレンジです。リクルートエージェント・doda・JAC Recruitment など複数社並行登録で市場相場を把握するのが標準的なアプローチです。",
+  },
+  {
+    question: "編集部スコアはどのように評価していますか？",
+    answer: "求人数・対応年代幅・業界カバレッジ・サポート充実度の4軸を、各社公式公開情報（2026-05-19 取得）と公開求人を参照して編集部が5点満点で評価しています。スコアは編集部評価であり、転職成功を保証するものではありません。",
+  },
+];
+
+const breadcrumb = [
+  { name: "トップ", href: "/" },
+  { name: "IT・エンジニア", href: "/categories/it-engineer/" },
+  { name: title, href: Astro.url.pathname },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedAt={published}
+  updatedAt={updated}
+  articleSection="年収・キャリア"
+  breadcrumb={breadcrumb}
+  faq={faq}
+>
+  <article class="prose prose-stone mx-auto max-w-3xl">
+    <div class="not-prose relative mb-8 h-48 sm:h-64 overflow-hidden rounded-2xl bg-gradient-to-br from-amber-100 via-stone-200 to-stone-100 flex items-center justify-center">
+      <img src="/icons/high-income.png" alt="業界別年収比較" class="h-28 w-28 sm:h-40 sm:w-40 drop-shadow-md" loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-900/10 to-transparent"></div>
+    </div>
+    <header class="not-prose mb-10 border-b border-stone-200 pb-8">
+      <p class="text-xs font-semibold tracking-[0.18em] text-[var(--color-accent-600)] uppercase">30代 / 業界別年収相場</p>
+      <h1 class="mt-3 font-display text-3xl leading-tight font-bold tracking-tight text-stone-900 sm:text-4xl">{title}</h1>
+      <p class="mt-5 max-w-2xl text-sm leading-7 text-stone-600">{description}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500">
+        <span>公開日：{published}</span>
+        <span>最終更新：{updated}</span>
+        <span class="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-stone-600 uppercase">PR含む</span>
+      </div>
+    </header>
+
+    <section class="mb-12">
+      <div class="flex items-baseline justify-between gap-4 flex-wrap">
+        <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">業界別 30代年収レンジ（編集部目安）</h2>
+        <span class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">単位：万円 / 編集部レンジ</span>
+      </div>
+      <p class="mt-4 text-sm leading-7 text-stone-700">経済産業省・厚生労働省の統計および主要転職サイトの公開求人を参照し、編集部が30代の業界別年収目安レンジとして整理しました（2026-05-19 取得時点）。実値は経歴・スキル・地域で個別変動します。</p>
+      <div class="not-prose mt-6 rounded-2xl border border-stone-200 bg-white p-5 sm:p-6">
+        <ul class="space-y-4">
+          {
+            byIndustryBar.map((row) => {
+              const leftPct = (row.min / barChartMax) * 100;
+              const widthPct = ((row.max - row.min) / barChartMax) * 100;
+              return (
+                <li>
+                  <div class="flex items-baseline justify-between gap-3 mb-1.5">
+                    <span class="font-display text-sm font-bold text-stone-900 w-32 sm:w-40 flex-shrink-0">{row.industry}</span>
+                    <span class="text-xs text-[var(--color-accent-700)] font-bold">¥{row.min}〜{row.max}万円</span>
+                  </div>
+                  <div class="relative h-6 rounded-full bg-stone-100 overflow-hidden">
+                    <div
+                      class="absolute top-0 h-full rounded-full bg-gradient-to-r from-[var(--color-accent-500)] to-[var(--color-accent-700)] shadow-sm"
+                      style={`left: ${leftPct}%; width: ${widthPct}%;`}
+                    />
+                  </div>
+                  <p class="mt-1.5 text-[11px] text-stone-500 leading-5">{row.note}</p>
+                </li>
+              );
+            })
+          }
+        </ul>
+        <div class="mt-5 flex items-center justify-between text-[10px] text-stone-500 pl-32 sm:pl-40">
+          <span>0万</span>
+          <span>800万</span>
+          <span>1,600万</span>
+        </div>
+      </div>
+      <p class="mt-3 text-[11px] text-stone-500">※ 出典：経済産業省『IT人材需給に関する調査』／厚生労働省『賃金構造基本統計調査』／主要転職サイト公開求人（2026-05-19 取得）を編集部が整理。</p>
+    </section>
+
+    <section class="mb-12">
+      <div class="flex items-baseline justify-between gap-4 flex-wrap">
+        <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">業界別 おすすめ転職エージェント TOP5</h2>
+        <span class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">編集部評価 / 5点満点</span>
+      </div>
+      <p class="mt-4 text-sm leading-7 text-stone-700">求人数 / 対応年代幅 / 業界カバレッジ / サポート充実度の4軸で編集部が評価した、30代の業界別転職に向くエージェントランキングです。スコアは編集部評価で、各社公式公開情報（2026-05-19 取得）と公開求人を参照しています。</p>
+      <ol class="not-prose mt-6 space-y-4">
+        {
+          editorialRanking.map((agent) => (
+            <li class="relative overflow-hidden rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-sm transition hover:shadow-md">
+              <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+                <div class={`flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl text-white shadow-md ${agent.rank === 1 ? "bg-gradient-to-br from-amber-400 to-amber-600" : agent.rank === 2 ? "bg-gradient-to-br from-stone-400 to-stone-500" : agent.rank === 3 ? "bg-gradient-to-br from-amber-700 to-amber-800" : "bg-stone-300"}`}>
+                  <span class="font-display text-xs font-bold tracking-wider">NO.</span>
+                  <span class="ml-1 font-display text-3xl font-extrabold leading-none">{agent.rank}</span>
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-baseline justify-between gap-3 flex-wrap">
+                    <h3 class="font-display text-xl font-bold text-stone-900">{agent.name}</h3>
+                    <div class="flex items-baseline gap-1">
+                      <span class="text-[10px] font-bold tracking-wider text-stone-500 uppercase">編集部総合</span>
+                      <span class="text-amber-500 text-lg leading-none">★</span>
+                      <span class="font-display text-2xl font-extrabold text-stone-900 leading-none">{agent.total.toFixed(1)}</span>
+                    </div>
+                  </div>
+                  <p class="mt-1 text-sm text-stone-600 leading-6">{agent.tagline}</p>
+                  <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:grid-cols-4">
+                    <div class="rounded-lg bg-stone-50 px-3 py-2">
+                      <dt class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">求人数</dt>
+                      <dd class="mt-0.5 font-display text-base font-bold text-[var(--color-accent-700)]">{agent.scores.jobs.toFixed(1)}</dd>
+                    </div>
+                    <div class="rounded-lg bg-stone-50 px-3 py-2">
+                      <dt class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">対応年代幅</dt>
+                      <dd class="mt-0.5 font-display text-base font-bold text-[var(--color-accent-700)]">{agent.scores.age.toFixed(1)}</dd>
+                    </div>
+                    <div class="rounded-lg bg-stone-50 px-3 py-2">
+                      <dt class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">業界カバレッジ</dt>
+                      <dd class="mt-0.5 font-display text-base font-bold text-[var(--color-accent-700)]">{agent.scores.coverage.toFixed(1)}</dd>
+                    </div>
+                    <div class="rounded-lg bg-stone-50 px-3 py-2">
+                      <dt class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">サポート</dt>
+                      <dd class="mt-0.5 font-display text-base font-bold text-[var(--color-accent-700)]">{agent.scores.support.toFixed(1)}</dd>
+                    </div>
+                  </dl>
+                  <a
+                    href={agent.href}
+                    target="_blank"
+                    rel="nofollow sponsored noopener"
+                    class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[var(--color-accent-500)] to-[var(--color-accent-600)] px-6 py-3 text-sm font-bold text-white shadow-sm transition duration-200 hover:scale-[1.02] hover:shadow-lg sm:w-auto"
+                  >
+                    {agent.cta}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-3 text-[11px] text-stone-500">※ スコアは編集部評価（5点満点）。各社公式公開情報 2026-05-19 取得時点。求人数・対応領域は公式更新により変動します。PRリンクを含みます。</p>
+    </section>
+
+    <aside class="not-prose my-8 rounded-xl border-l-4 border-stone-600 bg-stone-50 p-5">
+      <p class="font-bold text-stone-900 flex items-center gap-2">
+        <img src="/icons/tip-bulb.png" alt="ヒント" class="inline-block h-6 w-6 align-middle" /> 編集部のポイント
+      </p>
+      <p class="mt-2 text-sm leading-7 text-stone-700">業界別年収レンジの上限はコンサル＞金融＞IT＞メーカー＞小売の順が編集部が観測する目安です。ただし「業界平均」より「自社のポジションと自分の役割」の方が年収への影響が大きく、同業界内でも300〜500万円の幅が出ます。エージェント面談で個別レンジを確認するのが現実解。</p>
+    </aside>
+
+    <aside class="not-prose my-8 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-5">
+      <p class="font-bold text-amber-900 flex items-center gap-2">
+        <img src="/icons/warning.png" alt="注意" class="inline-block h-6 w-6 align-middle" /> 注意点
+      </p>
+      <p class="mt-2 text-sm leading-7 text-amber-900">「30代は絶対〇〇業界が年収高い」「100%年収アップする業界」を断定する情報は職業安定法・景品表示法のリスクがあり警戒すべきです。本記事のレンジは編集部目安であり、実値は経歴・市場相場・企業ポジションで個別変動します。</p>
+    </aside>
+
+    <section class="mb-12 rounded-2xl border border-stone-200 bg-stone-50 p-6">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">業界別年収把握の標準構成：3社並行登録</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">業界横断で求人量を確保するならリクルートエージェント／doda、コンサル・金融・管理職層に踏み込むなら JAC Recruitment／ビズリーチ。3社並行登録で「業界別オファーレンジ」を比較するのが30代の標準アプローチです。</p>
+      <div class="mt-5 flex flex-col gap-3">
+        <a href="/go/recruit-agent/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full bg-gradient-to-r from-[var(--color-accent-500)] to-[var(--color-accent-600)] px-6 py-3.5 text-center text-base font-bold text-white shadow-sm transition duration-200 hover:scale-[1.02] hover:shadow-lg">リクルートエージェント 公式（無料登録）</a>
+        <a href="/go/doda/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-[var(--color-accent-500)] bg-white px-6 py-3.5 text-center text-base font-bold text-[var(--color-accent-700)] transition duration-200 hover:scale-[1.02] hover:bg-[var(--color-accent-50)] hover:shadow-md">doda 公式（無料登録）</a>
+        <a href="/go/jac-recruitment/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-stone-300 bg-white px-6 py-3.5 text-center text-base font-bold text-stone-800 transition duration-200 hover:scale-[1.02] hover:border-[var(--color-accent-500)] hover:shadow-md">JAC Recruitment 公式（無料登録）</a>
+      </div>
+      <p class="mt-4 text-center text-[11px] text-stone-500">PR / 登録後の利用は無料</p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">よくある質問（FAQ）</h2>
+      <div class="mt-6 not-prose space-y-4">
+        {
+          faq.map((q) => (
+            <details class="rounded-xl border border-stone-200 bg-white p-5 transition hover:border-stone-400">
+              <summary class="cursor-pointer font-display text-base font-bold text-stone-900">{q.question}</summary>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{q.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="mt-12 border-t border-stone-200 pt-8">
+      <h2 class="font-display text-xl font-bold text-stone-900">関連記事</h2>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する編集部の解説記事です。</p>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        <li>
+          <a href="/articles/engineer-salary-30s/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">IT・年収相場</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">30代エンジニアの年収相場</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">役割・技術スタック・業界別レンジと年収アップの現実的ルート4つ。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/levtech-vs-geekly/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">エージェント比較</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">レバテックダイレクト と Geekly</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">IT・Web エンジニア転職での5軸比較と並行登録パターン。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/foreign-company-english-30s/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">外資転職</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">外資転職に必要な英語力は？</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">職種別必要英語ラインと特化型エージェント4社の使い分け。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/jac-30s-no-experience/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">ハイクラス</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">JAC は30代未経験でも使える？</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">向かない4つの理由と代替エージェント3社の使い分け。</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <aside class="mt-12 rounded-lg border border-stone-200 bg-stone-50 p-6">
+      <h3 class="text-lg font-bold text-stone-900">Amazon で関連書籍を探す</h3>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する書籍・教材は Amazon でも購入できます。</p>
+      <ul class="mt-4 space-y-2">
+        <li><a href="https://www.amazon.co.jp/s?k=30%E4%BB%A3+%E5%B9%B4%E5%8F%8E&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">30代 年収アップ本 →</a></li>
+        <li><a href="https://www.amazon.co.jp/s?k=%E6%A5%AD%E7%95%8C%E5%88%86%E6%9E%90&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">業界分析本 →</a></li>
+        <li><a href="https://www.amazon.co.jp/s?k=%E3%82%AD%E3%83%A3%E3%83%AA%E3%82%A2%E6%88%A6%E7%95%A5&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">キャリア戦略書 →</a></li>
+      </ul>
+      <p class="mt-4 text-xs text-stone-500">※ Amazon アソシエイトプログラムへの参加サイトとして、商品のリンクから紹介料を受け取ります。</p>
+    </aside>
+
+    <footer class="mt-12 border-t border-stone-200 pt-6 text-xs leading-6 text-stone-500">
+      <p>本記事の年収レンジは編集部が公的統計・主要転職サイト公開求人を参照した目安です。実際にオファーされる年収は、経歴・スキル・希望企業・市場相場で大きく変動します。エージェント面談での個別確認を強く推奨します。</p>
+      <p class="mt-2">本記事はアフィリエイトリンク（PR）を含みます。リンク先での申込により当サイトに報酬が発生する場合がありますが、報酬額は順位・推奨内容に影響しません（編集方針：<a href="/about/" class="underline">運営者情報</a>）。</p>
+    </footer>
+  </article>
+</Layout>

@@ -3,11 +3,32 @@
 @theme {
   --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
   --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
-  --color-brand-50: oklch(0.97 0.02 245);
-  --color-brand-100: oklch(0.93 0.05 245);
-  --color-brand-500: oklch(0.58 0.15 245);
-  --color-brand-600: oklch(0.5 0.16 245);
-  --color-brand-700: oklch(0.42 0.15 245);
+  --font-display: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+
+  /* Deep navy primary（professional, trust） */
+  --color-brand-50: oklch(0.97 0.01 250);
+  --color-brand-100: oklch(0.92 0.03 250);
+  --color-brand-200: oklch(0.85 0.05 250);
+  --color-brand-300: oklch(0.74 0.08 250);
+  --color-brand-400: oklch(0.60 0.12 250);
+  --color-brand-500: oklch(0.46 0.14 250);
+  --color-brand-600: oklch(0.36 0.12 250);
+  --color-brand-700: oklch(0.28 0.10 250);
+  --color-brand-800: oklch(0.20 0.08 250);
+  --color-brand-900: oklch(0.14 0.05 250);
+
+  /* Orange accent（energy, CTA） */
+  --color-accent-50: oklch(0.97 0.03 55);
+  --color-accent-100: oklch(0.93 0.07 55);
+  --color-accent-300: oklch(0.82 0.14 55);
+  --color-accent-500: oklch(0.70 0.18 50);
+  --color-accent-600: oklch(0.62 0.18 48);
+  --color-accent-700: oklch(0.52 0.16 46);
+
+  /* Cool neutrals */
+  --color-paper-50: oklch(0.99 0.003 250);
+  --color-paper-100: oklch(0.97 0.005 250);
+  --color-paper-200: oklch(0.94 0.008 250);
 }
 
 html {
@@ -17,6 +38,12 @@ html {
 body {
   font-family: var(--font-sans);
   font-feature-settings: "palt";
+  background: var(--color-paper-50);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
 }
 
 .prose-jp p {
@@ -29,7 +56,7 @@ body {
   margin-bottom: 0.5em;
   font-weight: 700;
   font-size: 1.5rem;
-  border-left: 4px solid var(--color-brand-500);
+  border-left: 4px solid var(--color-accent-500);
   padding-left: 0.75rem;
 }
 
@@ -58,11 +85,62 @@ body {
 }
 
 .prose-jp a {
-  color: var(--color-brand-600);
+  color: var(--color-accent-700);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .prose-jp a:hover {
-  color: var(--color-brand-700);
+  color: var(--color-accent-600);
 }
+
+/* Editorial gradient backgrounds */
+.bg-navy-mesh {
+  background:
+    radial-gradient(ellipse at 80% 10%, oklch(0.46 0.14 250 / 0.18), transparent 55%),
+    radial-gradient(ellipse at 20% 80%, oklch(0.70 0.18 50 / 0.12), transparent 55%),
+    linear-gradient(180deg, oklch(0.99 0.003 250), oklch(0.94 0.008 250));
+}
+
+.bg-navy-dark {
+  background: linear-gradient(135deg, oklch(0.20 0.08 250), oklch(0.14 0.05 250));
+}
+
+/* Star rating */
+.star-accent {
+  color: oklch(0.70 0.18 50);
+}
+
+/* Category card gradient thumbnails */
+.thumb-navy {
+  background: linear-gradient(135deg, oklch(0.36 0.12 250), oklch(0.20 0.08 250));
+}
+.thumb-steel {
+  background: linear-gradient(135deg, oklch(0.46 0.14 250), oklch(0.30 0.10 240));
+}
+.thumb-amber {
+  background: linear-gradient(135deg, oklch(0.62 0.18 48), oklch(0.46 0.14 30));
+}
+.thumb-teal {
+  background: linear-gradient(135deg, oklch(0.50 0.12 220), oklch(0.32 0.10 230));
+}
+.thumb-slate {
+  background: linear-gradient(135deg, oklch(0.40 0.06 260), oklch(0.26 0.04 260));
+}
+.thumb-bronze {
+  background: linear-gradient(135deg, oklch(0.55 0.13 45), oklch(0.38 0.08 35));
+}
+
+/* Subtle hover lift */
+.lift {
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 220ms;
+}
+.lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -8px oklch(0.36 0.12 250 / 0.22);
+}
+
+/* Rank badge */
+.rank-medal-1 { background: linear-gradient(135deg, #fbbf24, #d97706); }
+.rank-medal-2 { background: linear-gradient(135deg, #cbd5e1, #64748b); }
+.rank-medal-3 { background: linear-gradient(135deg, #d8a96e, #92400e); }

@@ -1,0 +1,285 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const published = "2026-05-18";
+const updated = "2026-05-18";
+const title = "Web 系自社開発エンジニアへの転職｜SI / SES からの移行戦略・経歴書の書き方・面接で問われる4つの観点";
+const description =
+  "SI / SES から Web 系自社開発エンジニアへ転職するための戦略を編集部が整理。求められる技術スタックの差・経歴書での「自社開発寄り」の書き方・面接で問われる4観点（コードリーディング／設計判断／プロダクト視点／チーム文化適応）・エージェントの使い分けを解説。";
+
+const gapAnalysis = [
+  {
+    axis: "技術スタック",
+    si: "VB.NET / Java EE / Oracle / Windows Server などレガシー寄り",
+    jisha: "React / Vue / Go / Python / TypeScript / クラウドネイティブ",
+    bridge: "個人プロジェクトや副業で TypeScript / React / Go を触り、GitHub に公開",
+  },
+  {
+    axis: "開発プロセス",
+    si: "ウォーターフォール、要件定義書・設計書ベース",
+    jisha: "アジャイル、スクラム、Pull Request ベースのコードレビュー",
+    bridge: "OSS への PR や個人プロジェクトの GitHub 運用で経験を積む",
+  },
+  {
+    axis: "プロダクト関与",
+    si: "顧客要件の実装、業務改善が中心",
+    jisha: "自社プロダクトの企画〜開発〜運用、KPI 改善の関与",
+    bridge: "現職で「業務改善＝何の数値を改善したか」を定量で書ける形に整理",
+  },
+  {
+    axis: "技術選定の自由度",
+    si: "発注元の要件・既存システムに従う",
+    jisha: "チームでのライブラリ・アーキテクチャ選定権あり",
+    bridge: "個人開発で「なぜこの技術を選んだか」を言語化する練習",
+  },
+];
+
+const resumeTips = [
+  {
+    title: "「業務」より「成果と技術選定」を前面に",
+    body: "「○○社の基幹システムを VB.NET で開発」ではなく「年間処理量 N 万件のシステムの応答時間を 1.2 秒→ 0.3 秒に短縮、SQL の N+1 問題を解消するため XX ライブラリを導入」のように、成果＋技術判断を書きます。Web系自社開発企業は「数値で測れる成果」を重視します。",
+  },
+  {
+    title: "GitHub / 個人プロジェクトを明示",
+    body: "経歴書の冒頭に「GitHub: github.com/yourname」「個人プロジェクト：xxxxxx（Next.js + Supabase）」を書きます。コードを公開していることが、Web系自社開発企業ではほぼ前提条件として見られます。プロジェクトが小さくても、コードの質・コミットメッセージ・README を整えれば十分。",
+  },
+  {
+    title: "「学習中の領域」を更新中で書く",
+    body: "「現在学習中：TypeScript（個人プロジェクトで導入）、AWS Lambda（業務でハンズオン中）」のように、現在進行形で書きます。これにより「成長意欲がある」「現職にとどまる予定がない」の両方が伝わります。",
+  },
+  {
+    title: "業務以外の技術活動も含める",
+    body: "勉強会の登壇、技術ブログ、Qiita / Zenn の記事執筆、OSS コントリビュート、Twitter での技術発信などは全て評価対象。「業務だけで Web 系の知識を持っていない」と判断されないよう、社外活動を明示。",
+  },
+];
+
+const interviewAxes = [
+  {
+    title: "コードリーディング（既存コードの理解）",
+    body: "「この関数の目的は？」「なぜこの設計になっていると思いますか？」のように、既存コードを読んで意図を理解できるか問われます。SI出身者は「設計書通りに書く」発想が強く、コードから設計意図を読み解く練習が必要。",
+  },
+  {
+    title: "設計判断（トレードオフの説明）",
+    body: "「マイクロサービスか モノリスか」「SQL か NoSQL か」「同期処理か 非同期処理か」など、トレードオフを伴う判断を、なぜその選択をしたかを説明できるか。「マニュアル通り」ではなく「自分の判断」で答えられるかが評価軸。",
+  },
+  {
+    title: "プロダクト視点（KPI 連動の議論）",
+    body: "「このバグ修正は何の KPI を改善する？」「この機能追加でユーザーの何が変わる？」のような、技術判断とビジネス KPI を紐づける思考力。Web 系自社開発企業ではエンジニアにもこの視点が求められます。",
+  },
+  {
+    title: "チーム文化適応（カジュアル面談を含む）",
+    body: "Web 系自社開発企業は採用にカジュアル面談を多く挟みます。「お酒の場で何を話す人か」のような、技術以外の人間性・チーム文化への適応力も評価軸。SI 文化との差異を理解した上で臨むのが重要。",
+  },
+];
+
+const faq = [
+  {
+    question: "SI / SES から Web 系自社開発に転職できますか？",
+    answer: "可能ですが、技術スタック・開発プロセス・プロダクト関与の3つのギャップを埋める準備が必要です。30代前半なら +50〜200万円の年収アップが現実的なレンジ、30代後半は +100〜300万円の幅も視野に入ります。",
+  },
+  {
+    question: "自社開発企業の面接で問われることは？",
+    answer: "本記事で整理した4観点（コードリーディング・設計判断・プロダクト視点・チーム文化適合）が中心です。SI / SES での実装経験を、自社開発での「プロダクトへの貢献」という観点に翻訳して語れるかが鍵です。",
+  },
+  {
+    question: "ポートフォリオは必要ですか？",
+    answer: "業務委託・OSS コントリビュート歴がない場合は必要なケースが多くあります。GitHub での実装＋ライブで動くデモ＋README での技術選定説明の3点セットが標準で、30代後半でも軽視できない要素です。",
+  },
+  {
+    question: "おすすめのエージェントは？",
+    answer: "Web 系自社開発志望ならレバテックダイレクト（スカウト型）＋Geekly（両面型）の並行登録が編集部の推奨構成です。求人量も確保したい場合はリクルートエージェントを追加登録するのが標準です。",
+  },
+];
+
+const breadcrumb = [
+  { name: "トップ", href: "/" },
+  { name: "IT・エンジニア", href: "/categories/it-engineer/" },
+  { name: title, href: Astro.url.pathname },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedAt={published}
+  updatedAt={updated}
+  articleSection="IT・エンジニア"
+  breadcrumb={breadcrumb}
+  faq={faq}
+>
+  <article class="prose prose-stone mx-auto max-w-3xl">
+    <div class="not-prose relative mb-8 h-48 sm:h-64 overflow-hidden rounded-2xl bg-gradient-to-br from-stone-200 via-stone-300 to-stone-100 flex items-center justify-center">
+      <img src="/icons/it-engineer.png" alt="Web系自社開発エンジニア" class="h-28 w-28 sm:h-40 sm:w-40 drop-shadow-md" loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-900/10 to-transparent"></div>
+    </div>
+    <header class="not-prose mb-10 border-b border-stone-200 pb-8">
+      <p class="text-xs font-semibold tracking-[0.18em] text-[var(--color-accent-600)] uppercase">IT / Web 自社開発 / 30代</p>
+      <h1 class="mt-3 font-display text-3xl leading-tight font-bold tracking-tight text-stone-900 sm:text-4xl">{title}</h1>
+      <p class="mt-5 max-w-2xl text-sm leading-7 text-stone-600">{description}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500">
+        <span>公開日：{published}</span>
+        <span>最終更新：{updated}</span>
+        <span class="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-stone-600 uppercase">PR含む</span>
+      </div>
+    </header>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">SI / SES と Web系自社開発のギャップ4軸</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">転職活動は「ギャップを埋めるブリッジ施策」をどれだけ事前に積み重ねたかで成否が決まります。</p>
+      <aside class="not-prose my-6 rounded-xl border-l-4 border-stone-600 bg-stone-50 p-5">
+        <p class="font-bold text-stone-900 flex items-center gap-2">
+          <img src="/icons/tip-bulb.png" alt="ヒント" class="inline-block h-6 w-6 align-middle" /> 編集部のポイント
+        </p>
+        <p class="mt-2 text-sm leading-7 text-stone-700">SI/SES → Web系自社開発の転職で「業務内で経験できない」要素（モダンスタック・PR運用・プロダクト視点）は、副業・個人開発・OSS で意図的に埋めるのが鉄則。経歴書が「業務だけ」だと書類で詰まる構造です。</p>
+      </aside>
+      <div class="mt-6 not-prose overflow-x-auto rounded-2xl border border-stone-200 bg-white">
+        <table class="w-full text-sm">
+          <thead class="bg-gradient-to-r from-stone-100 via-stone-50 to-stone-100">
+            <tr>
+              <th class="px-4 py-3 text-left font-semibold text-stone-700">軸</th>
+              <th class="px-4 py-3 text-left font-semibold text-stone-700">SI / SES</th>
+              <th class="px-4 py-3 text-left font-semibold text-stone-700">Web系自社開発</th>
+              <th class="px-4 py-3 text-left font-semibold text-stone-700">ブリッジ施策</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              gapAnalysis.map((row) => (
+                <tr class="border-t border-stone-100">
+                  <td class="px-4 py-3 font-semibold text-stone-900">{row.axis}</td>
+                  <td class="px-4 py-3 text-stone-700 text-xs leading-6">{row.si}</td>
+                  <td class="px-4 py-3 text-stone-700 text-xs leading-6">{row.jisha}</td>
+                  <td class="px-4 py-3 text-[var(--color-accent-700)] text-xs leading-6 font-semibold">{row.bridge}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">経歴書の書き方 4つのコツ</h2>
+      <ol class="mt-6 not-prose space-y-5">
+        {
+          resumeTips.map((t, i) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-5">
+              <p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">Tip #{i + 1}</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-stone-900">{t.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{t.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">面接で問われる 4つの観点</h2>
+      <ol class="mt-6 not-prose space-y-5">
+        {
+          interviewAxes.map((a, i) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-5">
+              <p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">Axis #{i + 1}</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-stone-900">{a.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{a.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <aside class="not-prose my-8 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-5">
+      <p class="font-bold text-amber-900 flex items-center gap-2">
+        <img src="/icons/warning.png" alt="注意" class="inline-block h-6 w-6 align-middle" /> 注意点
+      </p>
+      <p class="mt-2 text-sm leading-7 text-amber-900">「SI/SES からは Web系自社開発に絶対転職できる」「年収必ず◯◯万円アップ」を断定する情報源は警戒。技術ギャップ・面接通過要件は個人スキルと企業適合度の複合要素で、確率を保証することはできません。</p>
+    </aside>
+
+    <aside class="not-prose my-8 rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+      <p class="font-bold text-stone-900 flex items-center gap-2">
+        <img src="/icons/data-chart.png" alt="データ" class="inline-block h-6 w-6 align-middle" /> データで見ると
+      </p>
+      <p class="mt-2 text-sm leading-7 text-stone-700">レバテックダイレクト・Geekly はいずれも IT・Web 領域の自社開発企業求人を主力としているサービス。総合型エージェントと比べて、Web系自社開発の求人密度が高い構造が各社公開情報から観測されます（各社公式 2026-05-18 取得）。</p>
+    </aside>
+
+    <section class="mb-12 rounded-2xl border border-stone-200 bg-stone-50 p-6">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">Web 系自社開発に強い 3エージェントの並行登録</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">Web 系自社開発企業の求人は、IT 特化エージェントの方が情報密度が高い傾向。レバテックダイレクト（スカウト型／自社開発寄り）／Geekly（両面型／IT全般）／リクルートエージェント（求人量最大級）の3社並行が標準構成です。</p>
+      <div class="mt-5 flex flex-col gap-3">
+        <a href="https://career.levtech.jp/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full bg-[var(--color-accent-500)] px-6 py-3.5 text-center text-base font-bold text-white transition hover:bg-[var(--color-accent-600)]">レバテックダイレクト 公式（無料登録）</a>
+        <a href="https://www.geekly.co.jp/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-[var(--color-accent-500)] bg-white px-6 py-3.5 text-center text-base font-bold text-[var(--color-accent-700)] transition hover:bg-[var(--color-accent-50)]">Geekly 公式（無料登録）</a>
+        <a href="/go/recruit-agent/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-stone-300 bg-white px-6 py-3.5 text-center text-base font-bold text-stone-800 transition hover:border-[var(--color-accent-500)]">リクルートエージェント 公式（無料登録）</a>
+      </div>
+      <p class="mt-4 text-center text-[11px] text-stone-500">PR / 登録後の利用は無料</p>
+    </section>
+
+    <section class="mt-12 border-t border-stone-200 pt-8">
+      <h2 class="font-display text-xl font-bold text-stone-900">関連記事</h2>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する編集部の解説記事です。</p>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        <li>
+          <a href="/articles/engineer-portfolio-30s-howto/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">IT・エンジニア</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">30代エンジニアのポートフォリオの作り方</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">採用担当が見る7つの観点と GitHub の整え方を最短ルートで解説。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/engineer-salary-30s/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">IT・エンジニア</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">30代エンジニアの年収相場</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">役割・技術スタック・業界別レンジと年収アップの現実的ルート4つ。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/levtech-vs-geekly/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">エージェント比較</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">レバテックダイレクト と Geekly どちらが向く？</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">IT・Web エンジニア転職で2社を使い分ける5軸比較。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/web-engineer-side-business-30s/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">IT・エンジニア</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">30代 Web エンジニアの副業ロードマップ</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">現職と両立する5つの副業パターンと確定申告の最低限。</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <aside class="mt-12 rounded-lg border border-stone-200 bg-stone-50 p-6">
+      <h3 class="text-lg font-bold text-stone-900">Amazon で関連書籍を探す</h3>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する書籍・教材は Amazon でも購入できます。</p>
+      <ul class="mt-4 space-y-2">
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E8%BB%A2%E8%81%B7&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            エンジニア転職本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E3%83%9D%E3%83%BC%E3%83%88%E3%83%95%E3%82%A9%E3%83%AA%E3%82%AA+%E6%9C%AC&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            ポートフォリオ作成本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=IT%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E9%9D%A2%E6%8E%A5&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            ITエンジニア面接対策本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E3%82%AD%E3%83%A3%E3%83%AA%E3%82%A2%E6%88%A6%E7%95%A5&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            キャリア戦略書 →
+          </a>
+        </li>
+      </ul>
+      <p class="mt-4 text-xs text-stone-500">※ Amazon アソシエイトプログラムへの参加サイトとして、商品のリンクから紹介料を受け取ります。</p>
+    </aside>
+
+    <footer class="mt-12 border-t border-stone-200 pt-6 text-xs leading-6 text-stone-500">
+      <p>本記事は編集部が執筆しました。各エージェントの公開情報は 2026-05-18 取得時点のものです。最新情報は必ず公式サイトでご確認ください。</p>
+      <p class="mt-2">本記事はアフィリエイトリンク（PR）を含みます。リンク先での申込により当サイトに報酬が発生する場合がありますが、報酬額は順位・推奨内容に影響しません（編集方針：<a href="/about/" class="underline">運営者情報</a>）。</p>
+    </footer>
+  </article>
+</Layout>

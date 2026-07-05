@@ -1,0 +1,328 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const published = "2026-04-25";
+const updated = "2026-05-13";
+const title = "外資転職に必要な英語力は？30代の現実ライン・職種別の要求レベル・登録すべきエージェント";
+const description =
+  "外資系企業への30代転職に必要な英語力を、職種別（バックオフィス／営業／IT／コンサル／マネジメント）の現実的なラインで整理。TOEICスコア依存の限界・実務英語との差・JAC やマイケル・ペイジなど特化型エージェントの使い分け方を編集部が解説します。";
+
+const englishByRole = [
+  {
+    role: "経理・人事・総務（バックオフィス）",
+    level: "ビジネス英語 / TOEIC 700〜800",
+    desc: "本社レポーティングの読み書き・週次定例の参加が中心。会議で完全に主導する必要は少ないが、メール文面・財務系の専門用語は必須。",
+  },
+  {
+    role: "営業（インサイド／フィールド）",
+    level: "TOEIC 700〜850 + 顧客折衝の口頭力",
+    desc: "顧客は日本人だが、社内レポート・上司・本社プロダクトチームとのコミュニケーションが英語。会議でのプレゼンとQ&A対応が必要。",
+  },
+  {
+    role: "ITエンジニア（開発・SRE・データ）",
+    level: "Reading 8〜9 / Speaking 6〜7（CEFR 換算）",
+    desc: "コードレビュー・Slack コミュニケーション・GitHub Issues は全部英語。スピーキングは Stand-up や会議で求められるが、職種特有の用語が固定的なので意外と慣れやすい。",
+  },
+  {
+    role: "コンサル・ストラテジー",
+    level: "ネイティブ近接（TOEIC 900+ / IELTS 7.0+）",
+    desc: "顧客プレゼン・複雑な交渉が英語で発生。資料の質を英語で示せるかが評価軸。30代でこの水準を満たすには、海外大学院または海外勤務歴が前提に近い。",
+  },
+  {
+    role: "シニアマネージャー・ディレクター",
+    level: "完全なビジネス英語 + マネジメント英語",
+    desc: "ダイレクトレポートが多国籍。1on1・パフォーマンスレビュー・採用面接を英語で運用。「会話できる」では足りず、英語で人を動かす力が要る。",
+  },
+];
+
+const realities = [
+  {
+    n: 1,
+    title: "TOEIC スコアは「足切り」基準、決定打にはならない",
+    body: "多くの外資系企業の30代採用では、TOEIC スコア（または Versant スコア）は応募要件の足切りに使われるだけで、合否は面接の口頭英語と職務スキルで決まります。「TOEIC 900 だから外資に行ける」とは限らず、実務での会話・メール・会議運用力が問われます。",
+  },
+  {
+    n: 2,
+    title: "30代未経験で外資に行く現実ルート",
+    body: "30代で完全英語未経験から外資ハイブランド系（コンサル・投資銀行）は難度が高すぎますが、日系企業の英語使用ポジション → 外資系日本法人のバックオフィス／営業、というステップ型ルートは現実的です。「いきなり外資の最前線」ではなく、「次の3年で外資に行ける位置に移る」設計が現実解。",
+  },
+  {
+    n: 3,
+    title: "業界別に英語要求レベルが大きく違う",
+    body: "外資 = 全部高英語水準、は誤解。外資メーカーの日本法人（マーケ・営業）は日本語中心で、英語は週1〜2回の会議参加レベル、というポジションも一定数存在します。「外資 = 高英語」と思い込むと、行けるポジションを見落とします。",
+  },
+  {
+    n: 4,
+    title: "ハイクラス・外資特化エージェントは複数登録が前提",
+    body: "JAC Recruitment（外資系・グローバルポジションに強い）、マイケル・ペイジ、ロバート・ウォルターズ、エンワールド、Hays などの外資特化型は、エージェントごとに保有求人が異なります。1社だけでは選択肢が偏るため、外資転職では3社以上の並行登録が現実的な使い方として一般化しています。",
+  },
+];
+
+const tactics = [
+  {
+    n: 1,
+    title: "英語力の表記を「TOEICだけ」にしない",
+    body: "職務経歴書では TOEIC スコアだけでなく、「英語での実務経験：社内会議週1回、海外チームとの Slack 業務、英語メール業務」のように具体的な使用シーンを書きます。スコアより実務経験の方が外資ハイヤーには評価されやすい傾向があります。",
+  },
+  {
+    n: 2,
+    title: "「英語が固定的な業種」から狙う",
+    body: "ITエンジニア・データサイエンス系は使用する英語の語彙が技術用語中心で固定的なため、30代未経験でも比較的入りやすい。一方、コンサル・営業は会話の幅が広いため、より高い水準が必要です。",
+  },
+  {
+    n: 3,
+    title: "JAC・マイケル・ペイジ・ロバート・ウォルターズの3社を並行登録",
+    body: "JAC は日系→外資の橋渡し求人が豊富、マイケル・ペイジは欧州系コンサルティング型で外資ハイクラス求人の保有数が多い、ロバート・ウォルターズは英国系資本でグローバルプロセスに強み（出典：各社公式、2026-05-18 取得）。3社並行で求人の幅・市場相場の把握ができます。",
+  },
+  {
+    n: 4,
+    title: "英語学習は「業務シナリオ別」に集中",
+    body: "30代で英語を伸ばすなら、TOEIC勉強ではなく「会議運用」「英語メール」「自分の業務領域の英単語1000」に集中投資する方が転職市場で評価されます。Versant スコア（口頭英語スコア）を取れるならスコア表記も有効。",
+  },
+  {
+    n: 5,
+    title: "並行で「英語使用日系企業」も視野に入れる",
+    body: "外資にいきなり行けない場合、英語使用比率の高い日系企業（楽天・メルカリ・SmartNews・LINE等）で英語実務経験を積むのが中継ぎ戦略。3年後にもう一度外資にチャレンジする2段階キャリア設計は、30代の現実解として強力です。",
+  },
+];
+
+const altAgents = [
+  { name: "JAC Recruitment", point: "外資系・グローバルポジションに伝統的に強い両面型エージェント。30代の英語キャリア相談に対応実績が豊富。", href: "https://www.jac-recruitment.jp/", source: "jac-recruitment.jp、2026-05-18 取得" },
+  { name: "Michael Page Japan", point: "イギリス発祥の外資ハイクラス特化エージェント。外資→外資のキャリアパスに強い。", href: "https://www.michaelpage.co.jp/", source: "michaelpage.co.jp、2026-05-18 取得" },
+  { name: "Robert Walters Japan", point: "英国系・バイリンガル人材特化。30代マネージャー・スペシャリスト層の外資求人が多い。", href: "https://www.robertwalters.co.jp/", source: "robertwalters.co.jp、2026-05-18 取得" },
+  { name: "リクルートエージェント", point: "外資特化ではないが、外資日本法人の求人数が業界最大級。市場感の把握用として併用推奨。", href: "https://www.r-agent.com/", source: "r-agent.com、2026-05-18 取得" },
+];
+
+const faq = [
+  {
+    q: "TOEIC 600点台でも外資転職は可能ですか？",
+    a: "可能ですが、応募できるポジションが限定されます。外資メーカー日本法人の営業・カスタマーサポートなど、日本語中心で英語は補助的に使うポジションは TOEIC 600点台でも応募できるケースがあります。一方、外資金融・コンサル・本社直結ポジションは概ね TOEIC 800点台以上が応募要件として明示されることが多い水準です。",
+  },
+  {
+    q: "30代で英語を伸ばして外資に行くのは間に合いますか？",
+    a: "業種・職種次第ですが、現実的には「現職と隣接する英語使用ポジション → 外資日本法人 → 外資本社接続ポジション」と2〜3段階で動く方が成功率が上がります。30代後半でいきなり完全英語職場への跳躍は難度が高いため、ステップを刻むキャリア設計が定石です。",
+  },
+  {
+    q: "外資転職で年収は上がりますか？",
+    a: "業種によります。外資金融・コンサル・テック大手（FAANG 等）は日系より高い傾向ですが、外資メーカー・外資FMCG（消費財）の日本法人は日系大手と同程度〜やや高い程度のことが多いです。「外資 = 必ず年収アップ」ではないため、個別の OfferDB 等で職種別レンジを確認してください。",
+  },
+  {
+    q: "リファラル（社員紹介）と転職エージェント、どちらが有利？",
+    a: "外資はリファラル比率が日系より高く、現職や知人のネットワークがあるならリファラル経由の方がスピード・成功率で優位なことが多いです。ネットワークがない場合は外資特化エージェント3社並行登録で求人接触を増やすのが現実解です。",
+  },
+];
+
+const breadcrumb = [
+  { name: "トップ", href: "/" },
+  { name: title, href: Astro.url.pathname },
+];
+
+const faqForSchema = faq.map((f) => ({ question: f.q, answer: f.a }));
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedAt={published}
+  updatedAt={updated}
+  articleSection="ハイクラス転職"
+  breadcrumb={breadcrumb}
+  faq={faqForSchema}
+>
+  <article class="prose prose-stone mx-auto max-w-3xl">
+    <div class="not-prose relative mb-8 h-48 sm:h-64 overflow-hidden rounded-2xl bg-gradient-to-br from-stone-200 via-stone-300 to-stone-100 flex items-center justify-center">
+      <img src="/icons/foreign-consulting.png" alt="外資転職" class="h-28 w-28 sm:h-40 sm:w-40 drop-shadow-md" loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-900/10 to-transparent"></div>
+    </div>
+    <header class="not-prose mb-10 border-b border-stone-200 pb-8">
+      <p class="text-xs font-semibold tracking-[0.18em] text-[var(--color-accent-600)] uppercase">外資転職 / 30代向け</p>
+      <h1 class="mt-3 font-display text-3xl leading-tight font-bold tracking-tight text-stone-900 sm:text-4xl">{title}</h1>
+      <p class="mt-5 max-w-2xl text-sm leading-7 text-stone-600">{description}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500">
+        <span>公開日：{published}</span>
+        <span>最終更新：{updated}</span>
+        <span class="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-stone-600 uppercase">PR含む</span>
+      </div>
+    </header>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">職種別「必要な英語力」の現実ライン</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">「外資 = 全部高英語」は誤解で、業種・職種・ポジションによって要求レベルは大きく違います。下表は編集部が外資5社の応募要件と現職者ヒアリングを統合した目安です。</p>
+      <aside class="not-prose my-6 rounded-xl border-l-4 border-stone-600 bg-stone-50 p-5">
+        <p class="font-bold text-stone-900 flex items-center gap-2">
+          <img src="/icons/tip-bulb.png" alt="ヒント" class="inline-block h-6 w-6 align-middle" /> 編集部のポイント
+        </p>
+        <p class="mt-2 text-sm leading-7 text-stone-700">外資メーカー日本法人の営業・マーケなら TOEIC 700 台でもチャンス、外資コンサル・本社直結なら 900+ が前提。「外資」と一括りにせず、業種・職種で要求水準を見極めるのが30代の現実的な戦略。</p>
+      </aside>
+      <div class="mt-6 not-prose overflow-x-auto rounded-2xl border border-stone-200 bg-white">
+        <table class="w-full text-sm">
+          <thead class="bg-gradient-to-r from-stone-100 via-stone-50 to-stone-100">
+            <tr>
+              <th class="px-4 py-3 text-left font-semibold text-stone-700">職種</th>
+              <th class="px-4 py-3 text-left font-semibold text-stone-700">必要レベル目安</th>
+              <th class="px-4 py-3 text-left font-semibold text-stone-700">業務内容</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              englishByRole.map((row) => (
+                <tr class="border-t border-stone-100">
+                  <td class="px-4 py-3 font-semibold text-stone-900">{row.role}</td>
+                  <td class="px-4 py-3 text-[var(--color-accent-700)] font-semibold">{row.level}</td>
+                  <td class="px-4 py-3 text-stone-600 text-xs leading-6">{row.desc}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">外資転職の英語に関する4つの現実</h2>
+      <ol class="mt-6 space-y-6">
+        {
+          realities.map((r) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-5">
+              <p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">現実 #{r.n}</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-stone-900">{r.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{r.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <aside class="not-prose my-8 rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+      <p class="font-bold text-stone-900 flex items-center gap-2">
+        <img src="/icons/data-chart.png" alt="データ" class="inline-block h-6 w-6 align-middle" /> データで見ると
+      </p>
+      <p class="mt-2 text-sm leading-7 text-stone-700">外資特化エージェント各社（JAC・Michael Page・Robert Walters・Hays 等）は、それぞれ強み業界・保有求人領域が異なる構造です。エージェント間の求人重複は限定的で、外資転職では3社以上の並行登録が現実的な使い方として広く採用されています（各社公式 2026-05-18 取得）。</p>
+    </aside>
+
+    <aside class="not-prose my-8 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-5">
+      <p class="font-bold text-amber-900 flex items-center gap-2">
+        <img src="/icons/warning.png" alt="注意" class="inline-block h-6 w-6 align-middle" /> 注意点
+      </p>
+      <p class="mt-2 text-sm leading-7 text-amber-900">「TOEIC ◯◯点で外資に絶対転職可能」と断定する英語教材・スクール広告は警戒。TOEIC スコアは応募要件の足切りに使われるのが大半で、合否は面接の口頭英語・職務スキル・カルチャー適応の複合評価で決まります。</p>
+    </aside>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">30代外資転職を成功させる5つの戦術</h2>
+      <ol class="mt-6 space-y-6">
+        {
+          tactics.map((t) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-5">
+              <p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">戦術 #{t.n}</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-stone-900">{t.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{t.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="mb-12 rounded-2xl border border-stone-200 bg-stone-50 p-6">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">外資転職で並行登録すべきエージェント4社</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">外資はエージェントごとに保有求人が大きく異なります。下記4社の並行登録が基本構成です。</p>
+      <ul class="mt-5 space-y-3 text-sm leading-7 text-stone-700">
+        {
+          altAgents.map((a) => (
+            <li>
+              <strong>{a.name}</strong>：{a.point}（出典：
+              <a href={a.href} rel="nofollow sponsored noopener" target="_blank">{a.source.split("、")[0]}</a>
+              {a.source.includes("、") ? "、" + a.source.split("、")[1] : ""}）。
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-5 text-xs leading-6 text-stone-500">
+        ※ 各社のアフィリエイト提携状況により、上記リンクは公式サイトへの直接リンクとアフィリエイトリンクが混在する可能性があります。広告・PR
+        表示の方針は<a href="/pr-disclosure/" class="underline">広告・PR表示</a>をご確認ください。
+      </p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">よくある質問（FAQ）</h2>
+      <div class="mt-6 space-y-5">
+        {
+          faq.map((f) => (
+            <details class="rounded-lg border border-stone-200 bg-white p-5">
+              <summary class="cursor-pointer text-sm font-bold text-stone-900">{f.q}</summary>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="mt-12 border-t border-stone-200 pt-8">
+      <h2 class="font-display text-xl font-bold text-stone-900">関連記事</h2>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する編集部の解説記事です。</p>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        <li>
+          <a href="/articles/foreign-company-english-required-roles/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">外資転職</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">外資系転職で英語スキルが不要な職種・必要な職種</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">日本法人の実態と職種別の判断軸を4つの切り口で整理。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/jac-30s-no-experience/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">ハイクラス転職</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">JAC Recruitment は30代未経験でも使える？</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">JAC の構造的な向き不向きと、未経験者向け代替エージェントを整理。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/bizreach-resume-rejected/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">ハイクラス転職</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">ビズリーチ レジュメ 落ちる 5つの理由と通過対策</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">書類選考で詰まる人のレジュメ典型パターンと改善策を5項目で解説。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/recruit-agent-meeting-questions/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">エージェント活用</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">リクルートエージェント 初回面談の質問リスト30</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">キャリアアドバイザーから引き出すべき情報を30項目に分解。</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <aside class="mt-12 rounded-lg border border-stone-200 bg-stone-50 p-6">
+      <h3 class="text-lg font-bold text-stone-900">Amazon で関連書籍を探す</h3>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する書籍・教材は Amazon でも購入できます。</p>
+      <ul class="mt-4 space-y-2">
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E5%A4%96%E8%B3%87+%E8%BB%A2%E8%81%B7&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            外資転職本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E8%8B%B1%E8%AA%9E+%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            ビジネス英語本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E8%8B%B1%E8%AA%9E%E9%9D%A2%E6%8E%A5&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            英語面接対策本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=30%E4%BB%A3+%E8%BB%A2%E8%81%B7&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            30代転職本 →
+          </a>
+        </li>
+      </ul>
+      <p class="mt-4 text-xs text-stone-500">※ Amazon アソシエイトプログラムへの参加サイトとして、商品のリンクから紹介料を受け取ります。</p>
+    </aside>
+
+    <footer class="mt-12 border-t border-stone-200 pt-6 text-xs leading-6 text-stone-500">
+      <p>本記事は編集部が執筆しました。各エージェントの公開情報は 2026-05-18 取得時点のものです。最新情報は必ず公式サイトでご確認ください。</p>
+      <p class="mt-2">本記事はアフィリエイトリンク（PR）を含みます。リンク先での申込により当サイトに報酬が発生する場合がありますが、報酬額は順位・推奨内容に影響しません（編集方針：<a href="/about/" class="underline">運営者情報</a>）。</p>
+    </footer>
+  </article>
+</Layout>

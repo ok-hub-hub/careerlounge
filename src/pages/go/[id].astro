@@ -1,0 +1,45 @@
+---
+import { AGENTS } from "../../data/agents";
+
+export async function getStaticPaths() {
+  return AGENTS.map(agent => ({
+    params: { id: agent.id },
+    props: { agent },
+  }));
+}
+
+const { agent } = Astro.props;
+const destination = agent.affiliateUrl ?? agent.officialUrl;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting to {agent.name}...</title>
+    <meta http-equiv="refresh" content={`0; url=${destination}`} />
+    <link rel="canonical" href={destination} />
+    <meta name="robots" content="noindex,nofollow" />
+    <script is:inline define:vars={{ url: destination }}>
+      window.location.replace(url);
+    </script>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 480px;
+        margin: 80px auto;
+        padding: 0 20px;
+        text-align: center;
+        line-height: 1.6;
+        color: #333;
+      }
+      a {
+        color: #0066cc;
+      }
+    </style>
+  </head>
+  <body>
+    <p>{agent.name} へリダイレクト中…</p>
+    <p>自動的に遷移しない場合は <a href={destination}>こちら</a> をクリックしてください。</p>
+  </body>
+</html>

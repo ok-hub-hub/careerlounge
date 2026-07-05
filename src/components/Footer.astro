@@ -1,23 +1,27 @@
 ---
-import { SITE } from "../config";
+import { SITE, EDITORIAL_POLICY } from "../config";
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-20 border-t border-stone-200 bg-white">
-  <div class="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+<footer class="mt-24 border-t border-stone-200 bg-white">
+  <div class="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
     <div class="grid gap-8 md:grid-cols-3">
       <div>
-        <p class="text-base font-bold text-[var(--color-brand-600)]">{SITE.name}</p>
-        <p class="mt-2 max-w-md text-sm leading-6 text-stone-600">
+        <p class="font-display text-xl font-bold tracking-tight text-[var(--color-brand-800)]">{SITE.name}</p>
+        <p class="mt-1 text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-700)] uppercase">Career Media</p>
+        <p class="mt-3 max-w-md text-sm leading-6 text-stone-600">
           {SITE.description}
         </p>
+        <p class="mt-4 text-xs text-stone-500">運営：{SITE.author} 編集部</p>
+        <p class="mt-1 text-xs text-stone-500">編集方針更新日：{EDITORIAL_POLICY.updatedAt}</p>
       </div>
-      <nav aria-label="サイト情報">
-        <p class="text-xs font-semibold tracking-wider text-stone-500 uppercase">サイト情報</p>
+      <nav aria-label="編集方針">
+        <p class="text-xs font-semibold tracking-wider text-stone-500 uppercase">編集方針</p>
         <ul class="mt-3 space-y-1.5 text-sm">
-          <li><a href="/about/" class="text-stone-700 hover:text-[var(--color-brand-600)]">運営者情報</a></li>
+          <li><a href="/about/" class="text-stone-700 hover:text-[var(--color-brand-600)]">運営者情報・編集方針</a></li>
+          <li><a href="/pr-disclosure/" class="text-stone-700 hover:text-[var(--color-brand-600)]">広告・PR表示</a></li>
+          <li><a href="/disclaimer/" class="text-stone-700 hover:text-[var(--color-brand-600)]">免責事項</a></li>
           <li><a href="/contact/" class="text-stone-700 hover:text-[var(--color-brand-600)]">お問い合わせ</a></li>
-          <li><a href="/submit/" class="text-stone-700 hover:text-[var(--color-brand-600)]">投稿ガイドライン</a></li>
         </ul>
       </nav>
       <nav aria-label="法令・規約">
@@ -25,13 +29,16 @@ const year = new Date().getFullYear();
         <ul class="mt-3 space-y-1.5 text-sm">
           <li><a href="/privacy/" class="text-stone-700 hover:text-[var(--color-brand-600)]">プライバシーポリシー</a></li>
           <li><a href="/terms/" class="text-stone-700 hover:text-[var(--color-brand-600)]">利用規約</a></li>
-          <li><a href="/pr-disclosure/" class="text-stone-700 hover:text-[var(--color-brand-600)]">広告・PR表示</a></li>
-          <li><a href="/disclaimer/" class="text-stone-700 hover:text-[var(--color-brand-600)]">免責事項</a></li>
         </ul>
       </nav>
     </div>
-    <p class="mt-10 border-t border-stone-200 pt-6 text-xs text-stone-500">
-      © {year} {SITE.name}（{SITE.author}）. 本サイトはアフィリエイトリンクを含みます。
-    </p>
+    <div class="mt-10 border-t border-stone-200 pt-6 text-xs leading-6 text-stone-500">
+      <p>
+        © {year} {SITE.name}（{SITE.author}）. 本サイトはアフィリエイトリンク（PR）を含みます。求人数・サービス内容は変更されるため、登録前に公式サイトをご確認ください。
+      </p>
+      <p class="mt-2">
+        出典方針：{EDITORIAL_POLICY.sourcePolicy}
+      </p>
+    </div>
   </div>
 </footer>

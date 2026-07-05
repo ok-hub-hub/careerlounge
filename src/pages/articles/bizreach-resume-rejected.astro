@@ -1,0 +1,416 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const published = "2026-05-10";
+const updated = "2026-05-19";
+const title = "ビズリーチで会員登録のレジュメ審査に落ちる 5つの理由と通過対策（2026年版）";
+const description =
+  "ビズリーチの新規会員登録審査（職務経歴を含む登録内容の審査）に落ちる5つの理由と、通過率を上げる具体策を整理。年収・職務経歴書・業界キーワードの3軸から、編集部が公式公表データと利用規約を引用しつつ、代替エージェントへの切り替え判断基準も解説します。";
+
+const reasons = [
+  {
+    n: 1,
+    title: "想定年収レンジが基準を満たしていない",
+    body:
+      "ビズリーチは「即戦力人材」「ハイクラス転職」を掲げており、新規会員登録の申請時に登録した職務経歴（レジュメ）の内容が審査されると編集部は理解しています。ビズリーチ公式の説明では「会員制」と明示され、ハイクラス層向け人材データベースとして設計されています（出典：bizreach.jp トップページ、2026-05-19 取得）。現年収または希望年収がエントリー層（300万円台前半）にとどまる職務経歴書の場合、求人マッチングの見込みが薄いとシステム的に判定され、登録申請が承認されないケースが報告されています。",
+  },
+  {
+    n: 2,
+    title: "業界・職種キーワードが薄い／曖昧",
+    body:
+      "レジュメには担当業務を「営業職」「マーケ」など包括的に書くのではなく、業界用語（例：BtoB SaaS／フィールドセールス／ABM／ARR）を具体的に入れる必要があります。スカウト送信側のヘッドハンターは検索キーワード経由で候補者を探すため、職務経歴書に業界用語が含まれない場合は検索結果に出ません。結果として「アクティブな候補者」と判定されにくく、運営側のレジュメ品質スコアが下がる構造になっています。",
+  },
+  {
+    n: 3,
+    title: "職務経歴書が短すぎる／数値実績がない",
+    body:
+      "「営業を3年やりました」だけのレジュメは、レビュー担当からは「業務内容・成果が判断できない」とみなされます。最低でも各職務に対して「担当領域」「使用ツール／技術スタック」「定量実績（前年比 N%、年間 N 件、年間 N 円規模）」の3要素を盛り込む必要があります。極端に短い／極端に冗長な経歴書はどちらも審査で不利になりやすい傾向があります。",
+  },
+  {
+    n: 4,
+    title: "登録情報の不備（連絡先・氏名カナ等）",
+    body:
+      "登録時の連絡先・氏名カナ・生年月日などの基本情報に不備（半角／全角の混在、ハイフンの位置違い、海外携帯番号など）があると、本人確認段階で承認されない場合があります。これは内容の質ではなく形式的な不備のため、再申請でクリアできるケースがほとんどです。利用規約上、虚偽情報の登録は禁止されているため（出典：bizreach.jp 利用規約、2026-05-17 取得）、修正は虚偽でない範囲で行ってください。",
+  },
+  {
+    n: 5,
+    title: "現在の職務経歴と希望業界がかけ離れている",
+    body:
+      "現職が「事務職」で希望業界が「外資投資銀行（フロント）」のように、職務経歴と希望条件のレンジが大きく乖離している場合、会員登録審査では「マッチ可能性が低い」と判定されることがあります。これは否認というよりも「マッチング難度の高い登録者」として評価が下がる仕組みです。希望業界を1段階下げる（例：投資銀行→アセットマネジメント）か、ステップを刻んだキャリアプランをレジュメに明記する対策が有効です。",
+  },
+];
+
+const tactics = [
+  {
+    n: 1,
+    title: "職務経歴書を「業界用語 × 数値実績」で書き直す",
+    body:
+      "各職務に対して①担当業務②使用ツール／技術③定量実績の3要素を必ず入れます。例：「BtoB SaaS のインサイドセールス（HubSpot／Salesforce 運用、ABM）、前年比 142% の商談化率、ARR 8,200 万円規模の新規案件創出」。業界用語を入れることでヘッドハンターの検索ヒット率が上がります。",
+  },
+  {
+    n: 2,
+    title: "希望年収はレンジで提示する（最低ライン＋目標）",
+    body:
+      "希望年収を1点で書くと「現実離れしている」「妥協余地が見えない」と評価されがちです。最低ライン（現年収を下回らない数字）と目標（現年収＋20〜30%）の2点を明示し、レンジで提示する方が交渉余地のある候補者と判定されます。",
+  },
+  {
+    n: 3,
+    title: "業界経験が浅い場合は「学習中の領域」をレジュメに記載",
+    body:
+      "未経験〜浅い領域への転職を狙う場合、現職経験だけでは不利です。学習中の領域（資格取得・社外プロジェクト・OSS 貢献など）を「現在進行中の取り組み」セクションとして追加することで、ポテンシャルを伝えられます。",
+  },
+  {
+    n: 4,
+    title: "レジュメは「同じヘッドハンターが読む前提」で書く",
+    body:
+      "ビズリーチでは登録ヘッドハンター数 9,700人以上（公式トップ、2026年1月末時点）が登録しており、彼らは1人あたり多数のレジュメを処理します。3秒で経歴の輪郭が掴めるよう、冒頭サマリー（職種／年数／主要実績）を必ず置く構成が有効です。",
+  },
+  {
+    n: 5,
+    title: "落ちた直後は「JAC・リクルートエージェント」併用で実績作り",
+    body:
+      "ビズリーチに通らなかった場合でも、JAC Recruitment（ミドル・ハイクラス特化）やリクルートエージェント（業界最大級の求人数）に登録し、エージェント経由で職務経歴書の改善フィードバックを受ける手があります。一度キャリアアドバイザーに添削してもらった経歴書で再申請すると、通過率が大きく上がるケースが多く報告されています。",
+  },
+];
+
+const faq = [
+  {
+    q: "ビズリーチの会員登録審査に落ちた後、何ヶ月後に再申請できますか？",
+    a: "ビズリーチ公式は明示的な再申請禁止期間を公表していません（2026-05-19 取得時点）。ただし、職務経歴書を改善せずに即座に再申請しても結果は変わらないため、最低でも数週間〜1ヶ月かけて経歴書を改訂してから再申請するのが現実的です。",
+  },
+  {
+    q: "プラチナスカウトとは何ですか？",
+    a: "プラチナスカウトはビズリーチ独自の有料スカウト形式で、企業・ヘッドハンターから直接面談を打診される高優先度のスカウトです。プラチナスカウトを受け取ると「ハイクラス層」として評価されている指標になります。",
+  },
+  {
+    q: "無料会員でも会員登録時に審査はあるのですか？",
+    a: "あります。ビズリーチ公式FAQ（取得日 2026-05-19）によれば、新規会員登録時にはすべてのお客様に対して、登録した職務経歴（レジュメ）の内容を含む登録情報の審査が実施されます。承認後に求人検索・スカウト受信が可能になります。有料プラン（プレミアム）に切り替えると、企業からの直接スカウト返信・公募求人への応募が可能になります。",
+  },
+  {
+    q: "会員登録審査の結果はどれくらいで届きますか？",
+    a: "ビズリーチ公式FAQ（取得日 2026-05-19）によれば、新規会員登録の審査結果は3営業日以内にメールで通知されるとされています。1週間を超えても通知がない場合は、登録メールアドレス（迷惑メールフォルダ含む）を再確認してください。",
+  },
+];
+
+const breadcrumb = [
+  { name: "トップ", href: "/" },
+  { name: "ビズリーチ 会員登録のレジュメ審査に落ちる 理由（2026年版）", href: Astro.url.pathname },
+];
+
+const faqForSchema = faq.map((f) => ({ question: f.q, answer: f.a }));
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedAt={published}
+  updatedAt={updated}
+  articleSection="ハイクラス転職"
+  breadcrumb={breadcrumb}
+  faq={faqForSchema}
+>
+
+  <article class="prose prose-stone mx-auto max-w-3xl">
+    <div class="not-prose relative mb-8 h-48 sm:h-64 overflow-hidden rounded-2xl bg-gradient-to-br from-stone-200 via-stone-300 to-stone-100 flex items-center justify-center">
+      <img src="/icons/data-chart.png" alt="ビズリーチ レジュメ通過対策" class="h-28 w-28 sm:h-40 sm:w-40 drop-shadow-md" loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-900/10 to-transparent"></div>
+    </div>
+    <header class="not-prose mb-10 border-b border-stone-200 pb-8">
+      <p class="text-xs font-semibold tracking-[0.18em] text-[var(--color-accent-600)] uppercase">
+        ハイクラス転職
+      </p>
+      <h1 class="mt-3 font-display text-3xl leading-tight font-bold tracking-tight text-stone-900 sm:text-4xl">
+        {title}
+      </h1>
+      <p class="mt-5 max-w-2xl text-sm leading-7 text-stone-600">
+        {description}
+      </p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500">
+        <span>公開日：{published}</span>
+        <span>最終更新：{updated}</span>
+        <span class="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-stone-600 uppercase">
+          PR含む
+        </span>
+      </div>
+    </header>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">
+        ビズリーチの新規会員登録審査とは
+      </h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">
+        ビズリーチは会員制のハイクラス転職スカウトサービスで、<strong>新規会員登録の申請時に審査があり、提出する職務経歴（レジュメ）の内容が判断材料</strong>となります（出典：<a
+          href="https://www.bizreach.jp/"
+          rel="nofollow sponsored noopener"
+          target="_blank">bizreach.jp</a
+        > 公式FAQ、2026-05-19 取得）。公式トップ（2026年1月末時点）では「年収1,000万円以上求人が5割以上」「導入企業数 41,800社以上（累計）」「登録ヘッドハンター数 9,700人以上」と公表されており（出典：bizreach.jp 2026-05-19 取得）、ハイクラス層向けのデータベースとして設計されています。<strong>新規会員登録の申請時に、登録された職務経歴（レジュメ）の内容を含む登録情報を審査することで</strong>、スカウト送信側（ヘッドハンター・採用企業）の効率を担保する仕組みです。落ちる理由を理解すれば、ほとんどのケースは再申請で通過します。
+      </p>
+
+      <blockquote class="not-prose my-6 rounded-r-xl border-l-4 border-stone-600 bg-stone-50 p-5">
+        <p class="text-sm leading-7 text-stone-800">
+          ビズリーチ公式FAQ（取得日 2026-05-19）によれば、新規会員登録時にはすべてのお客様に対して登録内容の審査が実施され、結果は3営業日以内にメールで通知されます。具体的な審査基準は非公開ですが、ビズリーチ掲載の求人情報の応募条件を満たすキャリアをお持ちであることが基準とされています。
+        </p>
+        <p class="mt-2 text-xs text-stone-500">出典：ビズリーチ公式FAQ（bizreach.jp 2026-05-19 取得）</p>
+      </blockquote>
+
+      <aside class="not-prose my-8 rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+        <p class="font-bold text-stone-900 flex items-center gap-2">
+          <img src="/icons/data-chart.png" alt="データ" class="inline-block h-6 w-6 align-middle" /> データで見ると
+        </p>
+        <p class="mt-2 text-sm leading-7 text-stone-700">ビズリーチ公式トップ（2026年1月末時点）では、年収1,000万円以上求人が5割以上、導入企業数 41,800社以上（累計）、登録ヘッドハンター数 9,700人以上と公表されています（bizreach.jp 2026-05-19 取得）。ハイクラス層向けの会員制データベースという設計が反映された数値構造です。</p>
+      </aside>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">
+        ビズリーチの会員登録審査で落ちる 5つの理由
+      </h2>
+      <ol class="mt-6 space-y-6">
+        {
+          reasons.map((r) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-5">
+              <p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">
+                理由 #{r.n}
+              </p>
+              <h3 class="mt-2 font-display text-lg font-bold text-stone-900">
+                {r.title}
+              </h3>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{r.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <aside class="not-prose my-8 rounded-xl border-l-4 border-stone-600 bg-stone-50 p-5">
+      <p class="font-bold text-stone-900 flex items-center gap-2">
+        <img src="/icons/tip-bulb.png" alt="ヒント" class="inline-block h-6 w-6 align-middle" /> 編集部のポイント
+      </p>
+      <p class="mt-2 text-sm leading-7 text-stone-700">5つの理由のうち、年収・キーワード・数値実績の3点でほとんどのケースが説明できます。書類内容を改善せずに再申請しても結果は同じ、というのが編集部の見立て。</p>
+    </aside>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">
+        通過率を上げる 5つの対策
+      </h2>
+      <ol class="mt-6 space-y-6">
+        {
+          tactics.map((t) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-5">
+              <p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">
+                対策 #{t.n}
+              </p>
+              <h3 class="mt-2 font-display text-lg font-bold text-stone-900">
+                {t.title}
+              </h3>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{t.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <aside class="not-prose my-8 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-5">
+      <p class="font-bold text-amber-900 flex items-center gap-2">
+        <img src="/icons/warning.png" alt="注意" class="inline-block h-6 w-6 align-middle" /> 注意点
+      </p>
+      <p class="mt-2 text-sm leading-7 text-amber-900">レジュメに虚偽の経歴・年収を記載することはビズリーチ利用規約で禁止されています。実態と異なる年収・職務内容を書いても、面接段階で露呈してオファー取り消しになるリスクがあります。事実ベースで書き、表現方法（数値化・業界用語化）で品質を上げる方向で改善してください。</p>
+    </aside>
+
+    <section class="mb-12 rounded-2xl border border-stone-200 bg-stone-50 p-6">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">
+        落ちた場合の代替案：JAC・リクルートエージェント併用
+      </h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">
+        ビズリーチに通らなかった場合でも、転職活動を止める必要はありません。むしろレジュメを他のエージェントで添削・改善してから再挑戦する方が成功率は上がります。編集部おすすめは以下の2社です。
+      </p>
+      <ul class="mt-5 space-y-3 text-sm leading-7 text-stone-700">
+        <li>
+          <strong>JAC Recruitment</strong>：管理・専門職、ミドル・ハイクラス特化。年収600万円以上の求人比率が高く、ビズリーチと並行登録するハイクラス志望者が多い（出典：<a
+            href="https://www.jac-recruitment.jp/"
+            rel="nofollow sponsored noopener"
+            target="_blank">jac-recruitment.jp</a
+          > 2026-05-17 取得）。
+        </li>
+        <li>
+          <strong>リクルートエージェント</strong>：転職支援サービス登録会員数 業界最大級。求人数の幅が広く、まず市場相場を知るための一社目として有用（出典：<a
+            href="https://www.r-agent.com/"
+            rel="nofollow sponsored noopener"
+            target="_blank">r-agent.com</a
+          > 2026-05-17 取得）。
+        </li>
+      </ul>
+      <p class="mt-5 text-xs leading-6 text-stone-500">
+        ※ 各社のアフィリエイト提携状況により、上記リンクは公式サイトへの直接リンクとアフィリエイトリンクが混在する可能性があります。広告・PR
+        表示の方針は<a href="/pr-disclosure/" class="underline">広告・PR表示</a>をご確認ください。
+      </p>
+    </section>
+
+    <section class="my-12 rounded-2xl border border-stone-200 bg-stone-50 p-6">
+      <h2 class="font-display text-xl font-bold text-stone-900 flex items-center gap-2">
+        <img src="/icons/quote-chat.png" alt="利用者の声" class="inline-block h-6 w-6 align-middle" /> 利用者の声（他社口コミサイトより要約）
+      </h2>
+      <p class="mt-2 text-sm text-stone-600">編集部は実利用レビューを行いません。下記は他社の公開口コミサイトに投稿された声の要点を、出典明示で要約引用したものです。</p>
+
+      <div class="mt-6 space-y-4">
+        <div class="rounded-xl bg-white p-5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <p class="font-bold text-stone-900">ビズリーチ</p>
+            <p class="text-xs text-stone-500">転職会議 / OpenWork（公開口コミ多数）</p>
+          </div>
+          <p class="mt-3 text-sm leading-7 text-stone-700">
+            「登録ヘッドハンター数が多くスカウトの母数を確保しやすい」「年収帯の高い求人が比較しやすい」「会員登録時に審査があるため一定の品質感がある」といった声が転職会議や OpenWork に投稿されています。一方で「会員登録の審査が通らずスタート時点で躓いた」「有料プランの判断に迷う」という声も見られます。
+          </p>
+          <p class="mt-2 text-xs text-stone-500">
+            ※ 出典：転職会議・OpenWork 公開口コミ要約（取得日 2026-05-19）。投稿者個人の感想であり、転職結果は個人状況により異なります。
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-white p-5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <p class="font-bold text-stone-900">JAC Recruitment</p>
+            <p class="text-xs text-stone-500">転職会議 / OpenWork（公開口コミ多数）</p>
+          </div>
+          <p class="mt-3 text-sm leading-7 text-stone-700">
+            「ハイクラス・外資系の求人が強い」「コンサルタントの対応が丁寧で職務経歴書の添削に踏み込んでくれた」「英文レジュメの相談がしやすい」といった声が転職会議や OpenWork に投稿されています。「年収レンジが合わないと紹介が少なめ」という声もあります。
+          </p>
+          <p class="mt-2 text-xs text-stone-500">
+            ※ 出典：転職会議・OpenWork 公開口コミ要約（取得日 2026-05-19）。投稿者個人の感想であり、転職結果は個人状況により異なります。
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-white p-5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <p class="font-bold text-stone-900">リクルートエージェント</p>
+            <p class="text-xs text-stone-500">転職会議 / OpenWork（公開口コミ多数）</p>
+          </div>
+          <p class="mt-3 text-sm leading-7 text-stone-700">
+            「公開・非公開求人ともに数が多く、市場相場を把握しやすい」「キャリアアドバイザーの初回面談で経歴の整理がしやすい」「業界横断で比較できる」といった声が転職会議や OpenWork に投稿されています。「担当者により対応差を感じた」という声もあります。
+          </p>
+          <p class="mt-2 text-xs text-stone-500">
+            ※ 出典：転職会議・OpenWork 公開口コミ要約（取得日 2026-05-19）。投稿者個人の感想であり、転職結果は個人状況により異なります。
+          </p>
+        </div>
+      </div>
+
+      <p class="mt-6 text-xs text-stone-500">
+        ※ 引用は著作権法第32条「公正な慣行」に基づく要点抜粋。詳細は各口コミサイト原文をご参照ください。
+      </p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">
+        よくある質問（FAQ）
+      </h2>
+      <div class="mt-6 space-y-5">
+        {
+          faq.map((f) => (
+            <details class="rounded-lg border border-stone-200 bg-white p-5">
+              <summary class="cursor-pointer text-sm font-bold text-stone-900">
+                {f.q}
+              </summary>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="mb-12 border-t border-stone-200 pt-8">
+      <h2 class="font-display text-xl font-bold tracking-tight text-stone-900">
+        更新履歴
+      </h2>
+      <ul class="mt-4 space-y-2 text-sm text-stone-700">
+        <li>
+          <span class="font-mono text-xs text-stone-500">2026-05-19（更新）：</span
+          >「レジュメ単体に審査がある」かのように読み取れる表現を、ビズリーチ公式FAQ（取得日 2026-05-19）に基づき「新規会員登録の申請時に審査があり、登録した職務経歴（レジュメ）の内容が判断材料となる」という事実ベースの表現に全面修正しました（タイトル・H2・本文・FAQ 全体）。
+        </li>
+        <li>
+          <span class="font-mono text-xs text-stone-500">2026-05-17（更新）：</span
+          >初版で記載していた「会員数 8万名以上」「掲載求人数 5,900 件以上」「ヘッドハンター 6,400 名以上」が、ビズリーチ公式トップで現行公表されている数値（年収1,000万円以上求人5割以上 / 導入企業数 41,800社以上 / 登録ヘッドハンター数 9,700人以上、いずれも 2026年1月末時点）と一致しなかったため、公式数値に全件訂正しました。
+        </li>
+        <li>
+          <span class="font-mono text-xs text-stone-500">2026-05-17：</span
+          >初版公開。理由5項目／対策5項目／FAQ 4件／代替案2社を編集部執筆。
+        </li>
+      </ul>
+    </section>
+
+    <section class="mt-12 border-t border-stone-200 pt-8">
+      <h2 class="font-display text-xl font-bold text-stone-900">関連記事</h2>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する編集部の解説記事です。</p>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        <li>
+          <a href="/articles/doda-job-listings-how-to-read/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">求人票の読み方</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">doda の求人票はどう読む？8つのチェックポイント</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">年収レンジ・職務内容・福利厚生から読み取る求人票の読解術。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/jac-30s-no-experience/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">ハイクラス転職</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">JAC Recruitment は30代未経験でも使える？</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">JAC の構造的な向き不向きと、未経験者向け代替エージェントを整理。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/recruit-agent-meeting-questions/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">エージェント活用</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">リクルートエージェント 初回面談の質問リスト30</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">キャリアアドバイザーから引き出すべき情報を30項目に分解。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/foreign-company-english-30s/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">外資転職</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">外資転職に必要な英語力は？30代の現実ライン</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">TOEIC スコアだけでは測れない外資面接の実英語力ラインを整理。</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <aside class="mt-12 rounded-lg border border-stone-200 bg-stone-50 p-6">
+      <h3 class="text-lg font-bold text-stone-900">Amazon で関連書籍を探す</h3>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する書籍・教材は Amazon でも購入できます。</p>
+      <ul class="mt-4 space-y-2">
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E3%83%AC%E3%82%B8%E3%83%A5%E3%83%A1+%E6%9B%B8%E3%81%8D%E6%96%B9&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            レジュメ作成本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E8%81%B7%E5%8B%99%E7%B5%8C%E6%AD%B4%E6%9B%B8&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            職務経歴書テンプレ集 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E3%83%8F%E3%82%A4%E3%82%AF%E3%83%A9%E3%82%B9%E8%BB%A2%E8%81%B7&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            ハイクラス転職本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E3%82%AD%E3%83%A3%E3%83%AA%E3%82%A2%E6%88%A6%E7%95%A5&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            キャリア戦略書 →
+          </a>
+        </li>
+      </ul>
+      <p class="mt-4 text-xs text-stone-500">※ Amazon アソシエイトプログラムへの参加サイトとして、商品のリンクから紹介料を受け取ります。</p>
+    </aside>
+
+    <footer class="mt-12 border-t border-stone-200 pt-6 text-xs leading-6 text-stone-500">
+      <p>
+        本記事は AI Maker Lab 編集部が執筆しました。各エージェントの会員数・求人数・ヘッドハンター数は各社公式サイトの
+        2026-05-19 取得情報です。最新情報は必ず公式サイトでご確認ください。
+      </p>
+      <p class="mt-2">
+        本記事はアフィリエイトリンク（PR）を含みます。リンク先での申込により当サイトに報酬が発生する場合がありますが、報酬額は順位・推奨内容に影響しません（編集方針：<a
+          href="/about/"
+          class="underline">運営者情報</a
+        >）。
+      </p>
+    </footer>
+  </article>
+</Layout>

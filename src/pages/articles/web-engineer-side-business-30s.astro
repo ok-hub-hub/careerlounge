@@ -1,0 +1,282 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const published = "2026-05-08";
+const updated = "2026-05-16";
+const title = "30代 Web エンジニアの副業ロードマップ｜現職と両立する5つのパターン・確定申告の最低限・営業設計";
+const description =
+  "30代 Web エンジニアが現職と両立できる副業の5パターン（受託開発／技術記事／OSS スポンサー／個人プロダクト／メンタリング）を編集部が整理。月3-30万円のリアル収益レンジ、確定申告の最低限、初月の営業設計、副業 NG 規程との折り合いまで解説。";
+
+const patterns = [
+  {
+    n: 1,
+    title: "受託開発（短期スポット案件）",
+    income: "月 3〜30万円",
+    body: "Web 制作・LP 開発・SaaS 個別カスタマイズなど、1案件 5〜50万円規模を月1-3件こなすパターン。週末＋平日夜の20時間で月15〜30万円が現実圏。クライアント獲得は Lancers / クラウドワークス / X / 知人紹介。1年目は単価交渉と納期管理の経験を積む期間と考える。",
+  },
+  {
+    n: 2,
+    title: "技術記事執筆＋アフィリエイト",
+    income: "月 0〜10万円（1年目）",
+    body: "Qiita / Zenn / 個人ブログで技術記事を継続執筆し、検索流入とアフィリエイト収益を作るパターン。初期半年は収益ほぼ0、半年後から月数千円〜数万円に伸びる長期型。エンジニアの自己ブランディングと相性が良く、本業の市場価値向上にも貢献。",
+  },
+  {
+    n: 3,
+    title: "OSS スポンサー / 投げ銭型",
+    income: "月 0〜5万円",
+    body: "GitHub Sponsors / Polar.sh / Buy Me a Coffee などでスポンサーを募るパターン。OSS コントリビュート＋技術発信が前提で、有名ライブラリのメンテナーでない限り収益は限定的。「副業」というより「技術活動の継続性」を支える仕組み。",
+  },
+  {
+    n: 4,
+    title: "個人プロダクト開発＋月額課金",
+    income: "月 0〜20万円（成功時）",
+    body: "SaaS / B2C ツールを個人で開発し、月額課金で収益化するパターン。1年目は MVP 開発と顧客検証のフェーズで収益0が標準、2-3年目から成果が出始める。AI Maker Lab で展開中の Vibe Coding ツールスタックを活用すれば、開発時間を大幅圧縮できる。",
+  },
+  {
+    n: 5,
+    title: "メンタリング / 技術顧問",
+    income: "月 5〜30万円",
+    body: "1on1メンタリング（時給 5,000-15,000円）や、スタートアップ技術顧問（月 10〜30万円）として個人ブランドを売るパターン。30代でマネジメント経験・特定領域専門性があると単価が上がりやすい。MENTA / TechMentor などのプラットフォームから始めるのが定石。",
+  },
+];
+
+const taxBasics = [
+  {
+    title: "副業収入 年20万円超で確定申告",
+    body: "給与所得以外の所得（副業含む）が年20万円を超えると確定申告が必須。会社にバレるリスク対策として「住民税を自分で納付」を選択する。",
+  },
+  {
+    title: "経費として認められる項目",
+    body: "PC・モニター・ソフトウェア・書籍・勉強会参加費・通信費・自宅オフィス費（家賃の按分）・電気代の一部。領収書・クレカ明細を保管。",
+  },
+  {
+    title: "開業届と青色申告",
+    body: "副業収入が安定したら（年100万円〜）開業届＋青色申告承認申請書を提出。青色申告で最大65万円控除が使える（電子申告必須）。",
+  },
+  {
+    title: "副業先からの源泉徴収",
+    body: "受託開発の場合、報酬から源泉徴収（10.21%）が引かれて支払われることが多い。確定申告で還付請求できる場合あり。",
+  },
+];
+
+const firstMonth = [
+  {
+    week: "Week 1",
+    plan: "副業ジャンル決定＋現職規程確認：副業 OK か / 競業 NG 規程の有無 / 知財権の帰属 / 報告義務 を就業規則で確認。GitHub / Twitter プロフィール更新。",
+  },
+  {
+    week: "Week 2",
+    plan: "営業導線整備：個人サイト（または GitHub Pages）に「お仕事の相談」フォーム設置 / Lancers / クラウドワークスにプロフィール登録 / 価格表を用意（時給制 or プロジェクト制）。",
+  },
+  {
+    week: "Week 3",
+    plan: "最初の3クライアント獲得：知人紹介＋クラウドソーシングで最初の小さい案件を取る。単価より「実績作り」優先で、3万円〜10万円規模を3件受注。納期厳守＋クオリティ高く。",
+  },
+  {
+    week: "Week 4",
+    plan: "振り返り＋単価調整：時給換算で実際のコストを把握 / 次回案件の単価を15-30%アップして交渉 / SNS で実績を可視化（公開可能なら）。",
+  },
+];
+
+const faq = [
+  {
+    question: "副業は会社の就業規則で禁止されていますが大丈夫ですか？",
+    answer: "就業規則違反のリスクがあります。本記事の5パターンを開始する前に、就業規則の副業規定を必ず確認してください。許可制の場合は事前申請、原則禁止の場合は人事への相談を推奨します。本記事は副業推進ではなく、法令・就業規則遵守を前提とした情報整理です。",
+  },
+  {
+    question: "副業収入の確定申告はいくらから必要ですか？",
+    answer: "給与所得者の場合、副業収入が年間20万円を超えると確定申告が必要です（国税庁公開情報）。20万円以下でも住民税の申告は別途必要です。詳細は税務署・税理士に確認してください。",
+  },
+  {
+    question: "5パターンのうちどれが初心者に向きますか？",
+    answer: "現職と両立しやすい順に、技術記事執筆＞メンタリング＞受託開発＞OSSスポンサー＞個人プロダクトの順とされます。技術記事は時間制約が緩く、メンタリングは1時間単位で売れるため、最初の副業として始めやすい構成です。",
+  },
+  {
+    question: "副業収入の目安はどの程度ですか？",
+    answer: "本記事の5パターンの収益レンジ目安は、技術記事3〜10万円/月、メンタリング5〜20万円/月、受託開発10〜50万円/月、OSSスポンサー1〜10万円/月、個人プロダクト0〜50万円/月とされます。実値は経験・営業力・市場相場で個別変動します。",
+  },
+];
+
+const breadcrumb = [
+  { name: "トップ", href: "/" },
+  { name: "IT・エンジニア", href: "/categories/it-engineer/" },
+  { name: title, href: Astro.url.pathname },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedAt={published}
+  updatedAt={updated}
+  articleSection="IT・エンジニア"
+  breadcrumb={breadcrumb}
+  faq={faq}
+>
+  <article class="prose prose-stone mx-auto max-w-3xl">
+    <div class="not-prose relative mb-8 h-48 sm:h-64 overflow-hidden rounded-2xl bg-gradient-to-br from-stone-200 via-stone-300 to-stone-100 flex items-center justify-center">
+      <img src="/icons/tip-bulb.png" alt="Web エンジニアの副業" class="h-28 w-28 sm:h-40 sm:w-40 drop-shadow-md" loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-900/10 to-transparent"></div>
+    </div>
+    <header class="not-prose mb-10 border-b border-stone-200 pb-8">
+      <p class="text-xs font-semibold tracking-[0.18em] text-[var(--color-accent-600)] uppercase">IT / 副業 / 30代</p>
+      <h1 class="mt-3 font-display text-3xl leading-tight font-bold tracking-tight text-stone-900 sm:text-4xl">{title}</h1>
+      <p class="mt-5 max-w-2xl text-sm leading-7 text-stone-600">{description}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500">
+        <span>公開日：{published}</span>
+        <span>最終更新：{updated}</span>
+        <span class="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-stone-600 uppercase">PR含む</span>
+      </div>
+    </header>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">30代 Web エンジニアの副業 5パターン</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">「副業」とまとめがちですが、収益化までの期間・期待値・必要スキルは大きく異なります。自分のキャリア戦略と整合する型を選んでください。</p>
+      <aside class="not-prose my-8 rounded-xl border-l-4 border-stone-600 bg-stone-50 p-5">
+        <p class="font-bold text-stone-900 flex items-center gap-2">
+          <img src="/icons/tip-bulb.png" alt="ヒント" class="inline-block h-6 w-6 align-middle" /> 編集部のポイント
+        </p>
+        <p class="mt-2 text-sm leading-7 text-stone-700">「副業＝時給労働の追加」ではなく、「本業の市場価値を上げる材料」として組み立てるのが30代の王道。技術記事・OSS・個人プロダクトは短期収益は小さいが、長期的に転職市場での単価を底上げします。</p>
+      </aside>
+      <ol class="mt-6 not-prose space-y-5">
+        {
+          patterns.map((p) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-5">
+              <div class="flex items-baseline justify-between gap-3">
+                <div class="flex items-baseline gap-3">
+                  <span class="font-display text-2xl font-bold text-[var(--color-accent-700)]">{String(p.n).padStart(2, "0")}</span>
+                  <h3 class="font-display text-lg font-bold text-stone-900">{p.title}</h3>
+                </div>
+                <span class="shrink-0 rounded-full bg-stone-100 px-3 py-1 text-xs font-bold text-stone-700">{p.income}</span>
+              </div>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{p.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">確定申告の最低限 4項目</h2>
+      <ul class="mt-6 not-prose grid gap-4 sm:grid-cols-2">
+        {
+          taxBasics.map((t) => (
+            <li class="rounded-2xl border border-stone-200 bg-white p-5">
+              <h3 class="font-bold text-stone-900">{t.title}</h3>
+              <p class="mt-2 text-sm leading-7 text-stone-700">{t.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <aside class="not-prose my-8 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-5">
+      <p class="font-bold text-amber-900 flex items-center gap-2">
+        <img src="/icons/warning.png" alt="注意" class="inline-block h-6 w-6 align-middle" /> 注意点
+      </p>
+      <p class="mt-2 text-sm leading-7 text-amber-900">副業開始前に現職の就業規則を必ず確認。副業禁止規程・競業避止義務・知財権の帰属の3点を見落とすと、本業との両立が破綻するリスクがあります。「絶対稼げる副業」を断定する情報源は警戒し、税務処理は国税庁の最新情報で確認してください。</p>
+    </aside>
+
+    <aside class="not-prose my-8 rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+      <p class="font-bold text-stone-900 flex items-center gap-2">
+        <img src="/icons/data-chart.png" alt="データ" class="inline-block h-6 w-6 align-middle" /> データで見ると
+      </p>
+      <p class="mt-2 text-sm leading-7 text-stone-700">副業収入が年20万円超で確定申告が必須（国税庁公開情報 2026-05-18 取得）。青色申告承認申請書を提出済みで電子申告を行うと最大65万円の特別控除が適用可能で、開業届とセットで提出するのが定型ルートです。</p>
+    </aside>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">最初の1ヶ月の営業設計</h2>
+      <ol class="mt-6 not-prose space-y-5">
+        {
+          firstMonth.map((f) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-5">
+              <p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">{f.week}</p>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{f.plan}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="mb-12 rounded-2xl border border-stone-200 bg-stone-50 p-6">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">「本業の市場価値を上げる」副業の組み立て</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">副業を「単なる時給労働」にせず、本業の市場価値を上げる材料として組み立てるのが30代の王道。「副業で実装した技術スタックを本業で導入」「副業で得た顧客折衝経験で本業の昇進材料」「副業の収益で本業をやめずに学習時間を確保」など、転職・キャリアパスと組み合わせて考えると効率が上がります。</p>
+      <p class="mt-4 text-sm leading-7 text-stone-700">本業の市場価値を上げる転職活動は、レバテックダイレクト・Geekly・リクルートエージェントの3社並行登録が標準。副業実績は職務経歴書の「現在進行中の取り組み」セクションで明示しましょう。</p>
+      <div class="mt-5 flex flex-col gap-3">
+        <a href="https://career.levtech.jp/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full bg-[var(--color-accent-500)] px-6 py-3.5 text-center text-base font-bold text-white transition hover:bg-[var(--color-accent-600)]">レバテックダイレクト 公式（無料登録）</a>
+        <a href="https://www.geekly.co.jp/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-[var(--color-accent-500)] bg-white px-6 py-3.5 text-center text-base font-bold text-[var(--color-accent-700)] transition hover:bg-[var(--color-accent-50)]">Geekly 公式（無料登録）</a>
+        <a href="/go/recruit-agent/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-stone-300 bg-white px-6 py-3.5 text-center text-base font-bold text-stone-800 transition hover:border-[var(--color-accent-500)]">リクルートエージェント 公式（無料登録）</a>
+      </div>
+      <p class="mt-4 text-center text-[11px] text-stone-500">PR / 登録後の利用は無料</p>
+    </section>
+
+    <section class="mt-12 border-t border-stone-200 pt-8">
+      <h2 class="font-display text-xl font-bold text-stone-900">関連記事</h2>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する編集部の解説記事です。</p>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        <li>
+          <a href="/articles/engineer-salary-30s/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">IT・エンジニア</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">30代エンジニアの年収相場</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">役割・技術スタック・業界別レンジと年収アップの現実的ルート4つ。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/engineer-portfolio-30s-howto/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">IT・エンジニア</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">30代エンジニアのポートフォリオの作り方</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">採用担当が見る7つの観点と GitHub の整え方を最短ルートで解説。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/web-engineer-jisha-career/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">IT・エンジニア</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">Web 系自社開発エンジニアへの転職</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">SI / SES からの移行戦略と経歴書の書き方・面接の観点4つ。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/levtech-vs-geekly/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">エージェント比較</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">レバテックダイレクト と Geekly どちらが向く？</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">IT・Web エンジニア転職で2社を使い分ける5軸比較。</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <aside class="mt-12 rounded-lg border border-stone-200 bg-stone-50 p-6">
+      <h3 class="text-lg font-bold text-stone-900">Amazon で関連書籍を探す</h3>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する書籍・教材は Amazon でも購入できます。</p>
+      <ul class="mt-4 space-y-2">
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2+%E5%89%AF%E6%A5%AD&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            エンジニア副業本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E3%83%95%E3%83%AA%E3%83%BC%E3%83%A9%E3%83%B3%E3%82%B9+%E5%A7%8B%E3%82%81%E6%96%B9&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            フリーランス転向本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E8%BB%A2%E8%81%B7&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            エンジニア転職本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E3%82%AD%E3%83%A3%E3%83%AA%E3%82%A2%E6%88%A6%E7%95%A5&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            キャリア戦略書 →
+          </a>
+        </li>
+      </ul>
+      <p class="mt-4 text-xs text-stone-500">※ Amazon アソシエイトプログラムへの参加サイトとして、商品のリンクから紹介料を受け取ります。</p>
+    </aside>
+
+    <footer class="mt-12 border-t border-stone-200 pt-6 text-xs leading-6 text-stone-500">
+      <p>本記事は編集部が執筆しました。各エージェント・税制度情報は 2026-05-18 取得時点のものです。最新情報は必ず公式サイト・国税庁等でご確認ください。</p>
+      <p class="mt-2">本記事はアフィリエイトリンク（PR）を含みます。リンク先での申込により当サイトに報酬が発生する場合がありますが、報酬額は順位・推奨内容に影響しません（編集方針：<a href="/about/" class="underline">運営者情報</a>）。</p>
+    </footer>
+  </article>
+</Layout>

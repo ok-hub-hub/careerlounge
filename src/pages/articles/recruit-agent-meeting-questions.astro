@@ -1,0 +1,278 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const published = "2026-05-01";
+const updated = "2026-05-14";
+const title = "リクルートエージェント 初回面談の質問リスト30｜キャリアアドバイザーから引き出すべき情報";
+const description =
+  "リクルートエージェントの初回面談（キャリア面談）で必ず確認すべき30個の質問を、市場価値把握・求人精度・選考対策・条件交渉の4カテゴリで整理。面談の所要時間・準備物・服装・電話/対面/オンラインの違いまで編集部が解説します。";
+
+const beforeMeeting = [
+  {
+    title: "職務経歴書・履歴書は事前提出を済ませる",
+    body: "事前に職務経歴書を提出しておくと、面談時に「経歴の読み合わせ」を省略でき、求人提案や市場価値の話に時間を多く使えます。提出は登録から2〜3日以内が目安。",
+  },
+  {
+    title: "「希望条件の優先順位」を3つに絞っておく",
+    body: "年収・職種・業界・勤務地・働き方・社風など、希望条件を全部出してから「絶対譲れない3つ」を選んで持っていきます。優先順位が決まっていないとアドバイザーが具体的な求人を出せず、面談効率が悪くなります。",
+  },
+  {
+    title: "現職での「定量的な実績」を3つ用意",
+    body: "「営業の場合：前年比 N%・年間 N 件・年間 N 円規模の案件数」など、数値で示せる実績を3つ持っていきます。アドバイザーが企業に推薦する際の「ストーリー」素材になり、応募求人の幅が広がります。",
+  },
+  {
+    title: "服装・場所：オンラインなら背景・通信を確認",
+    body: "オンライン面談（Zoom／Google Meet）が現在の標準。背景は無地の壁・本棚・公式背景画像など落ち着いた構成に、Wi-Fi 接続の安定を事前確認。対面の場合はスーツでなくてもオフィスカジュアル程度で問題ありません。",
+  },
+];
+
+const questionsByCategory = [
+  {
+    category: "市場価値・年収レンジの把握",
+    list: [
+      "私の経歴で、現在の市場価値（想定年収レンジ）はどれくらいですか？",
+      "同年代・同業界の人の年収中央値はいくらですか？",
+      "希望年収（◯◯万円）は現実的ですか？高すぎ／低すぎませんか？",
+      "今より年収を上げる場合、転職先候補としてどんな業界・職種が現実的ですか？",
+      "年収を下げて未経験業界に転換する場合、何年で取り戻せそうですか？",
+      "外資・スタートアップ・大手の年収レンジはどう違いますか？",
+    ],
+  },
+  {
+    category: "求人の精度・選び方",
+    list: [
+      "私の経歴に最もマッチする求人を、業界別に3〜5件まず見せてください。",
+      "公開求人と非公開求人の比率はどれくらい違いますか？",
+      "応募前に「面談後すぐ落ちる」「書類落ちが続く」企業の特徴を教えてください。",
+      "推薦企業の社風・働き方・離職率はどう確認できますか？",
+      "求人票には書かれていない「現場のリアル」はどう聞き出せますか？",
+      "急募求人と通常求人の違いと、それぞれの選考スピード・通過率は？",
+    ],
+  },
+  {
+    category: "選考対策・書類添削",
+    list: [
+      "職務経歴書のどこを改善すれば書類通過率が上がりますか？具体的に。",
+      "業界用語・キーワードを増やすべき領域はどこですか？",
+      "面接で必ず聞かれる質問トップ5と、回答の組み立て方を教えてください。",
+      "私の経歴で「弱み」になりやすい部分はどこで、どう補強しますか？",
+      "面接対策の模擬面接は何回受けられますか？費用は無料ですか？",
+      "リファレンスチェック（前職への確認）が入るタイミングと対策は？",
+    ],
+  },
+  {
+    category: "条件交渉・内定後のサポート",
+    list: [
+      "内定時の年収交渉はどの程度可能ですか？相場交渉と比較してどれくらい？",
+      "希望条件（リモート可・残業制限・出社頻度）の交渉は内定前？内定後？",
+      "複数社内定が出た場合、決定プロセスはどう進めれば失敗しませんか？",
+      "退職交渉のサポートはどこまで対応してくれますか？",
+      "入社後3ヶ月以内のミスマッチ時の対応制度はありますか？",
+      "ボーナス・株式報酬・退職金・確定拠出年金の条件は内定前に確認できますか？",
+    ],
+  },
+  {
+    category: "並行登録・他社エージェント",
+    list: [
+      "他のエージェント（doda・マイナビ・JAC 等）と並行登録しても問題ありませんか？",
+      "他社経由で進んでいる選考と被ったときの対応ルールは？",
+      "他社で出ていない非公開求人があれば優先的に見せてください。",
+      "今後のスケジュール（次回面談・求人提案頻度・連絡手段）の希望を擦り合わせたい。",
+      "担当アドバイザーが合わなかった場合、変更は可能ですか？",
+      "面談を受けるだけ受けて、今は転職時期未定でも問題ありませんか？",
+    ],
+  },
+];
+
+const faq = [
+  {
+    question: "リクルートエージェント 初回面談ではどんなことを聞かれますか？",
+    answer: "経歴・希望条件・転職時期・年収レンジ・現職の不満が代表的です。本記事では市場価値・求人精度・選考対策・条件交渉・並行登録の5カテゴリで質問テンプレ30個を整理しています。",
+  },
+  {
+    question: "初回面談で年収希望を高めに伝えても問題ありませんか？",
+    answer: "適正レンジ＋50〜100万円程度の希望は問題ない範囲とされますが、明らかな相場乖離はマッチング精度を下げます。エージェントから自分の市場価値レンジを聞き出した上で、希望年収を設定するのが標準的です。",
+  },
+  {
+    question: "並行登録していることは正直に伝えるべきですか？",
+    answer: "編集部の推奨は伝えることです。複数エージェントに同一求人で重複応募するとトラブルになるため、正直に伝えて重複防止することがエージェント・求職者双方にとって合理的です。",
+  },
+  {
+    question: "リクルートエージェント 単独でも十分ですか？",
+    answer: "求人量だけなら国内最大級ですが、編集部の推奨は doda／JAC Recruitment／レバテックダイレクト等2〜3社の並行登録です。エージェントごとに保有非公開求人・サポート密度が異なるため、選択肢の幅を担保するのが現実的です。",
+  },
+];
+
+const breadcrumb = [
+  { name: "トップ", href: "/" },
+  { name: title, href: Astro.url.pathname },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedAt={published}
+  updatedAt={updated}
+  articleSection="ハイクラス転職"
+  breadcrumb={breadcrumb}
+  faq={faq}
+>
+  <article class="prose prose-stone mx-auto max-w-3xl">
+    <div class="not-prose relative mb-8 h-48 sm:h-64 overflow-hidden rounded-2xl bg-gradient-to-br from-stone-200 via-stone-300 to-stone-100 flex items-center justify-center">
+      <img src="/icons/quote-chat.png" alt="リクルートエージェント 初回面談" class="h-28 w-28 sm:h-40 sm:w-40 drop-shadow-md" loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-900/10 to-transparent"></div>
+    </div>
+    <header class="not-prose mb-10 border-b border-stone-200 pb-8">
+      <p class="text-xs font-semibold tracking-[0.18em] text-[var(--color-accent-600)] uppercase">転職エージェント / 初回面談</p>
+      <h1 class="mt-3 font-display text-3xl leading-tight font-bold tracking-tight text-stone-900 sm:text-4xl">{title}</h1>
+      <p class="mt-5 max-w-2xl text-sm leading-7 text-stone-600">{description}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500">
+        <span>公開日：{published}</span>
+        <span>最終更新：{updated}</span>
+        <span class="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-stone-600 uppercase">PR含む</span>
+      </div>
+    </header>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">初回面談 の基本情報</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">
+        リクルートエージェントの初回面談（キャリア面談）は、登録後にキャリアアドバイザーが希望条件・経歴・市場価値を擦り合わせる面談です。所要時間は概ね60〜90分、オンラインまたは対面（東京・名古屋・大阪等の拠点）から選択可（出典：<a
+          href="https://www.r-agent.com/"
+          rel="nofollow sponsored noopener"
+          target="_blank">r-agent.com</a
+        > 2026-05-18 取得）。準備不足のまま臨むと「経歴の読み合わせ」だけで終わり、求人提案までいかないこともあります。下記4点を事前に整えて臨むと効率が大きく上がります。
+      </p>
+
+      <aside class="not-prose my-6 rounded-xl border-l-4 border-stone-600 bg-stone-50 p-5">
+        <p class="font-bold text-stone-900 flex items-center gap-2">
+          <img src="/icons/tip-bulb.png" alt="ヒント" class="inline-block h-6 w-6 align-middle" /> 編集部のポイント
+        </p>
+        <p class="mt-2 text-sm leading-7 text-stone-700">初回面談を「アドバイザーから情報を引き出す場」として捉えるかどうかで、その後の求人提案の質が大きく変わります。下記30個の質問を全部聞ききれなくとも、優先カテゴリから順に質問する設計が効きます。</p>
+      </aside>
+      <ul class="mt-6 not-prose grid gap-4 sm:grid-cols-2">
+        {
+          beforeMeeting.map((b) => (
+            <li class="rounded-2xl border border-stone-200 bg-white p-5">
+              <h3 class="font-bold text-stone-900">{b.title}</h3>
+              <p class="mt-2 text-sm leading-7 text-stone-700">{b.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">初回面談で確認すべき質問30個（5カテゴリ）</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">面談を「アドバイザーから情報を引き出す場」と捉えると、求人精度と内定後のキャリアが大きく変わります。全部聞ききれなくても、自分の優先カテゴリから順に質問してください。</p>
+      <div class="mt-6 not-prose space-y-8">
+        {
+          questionsByCategory.map((qc, ci) => (
+            <div class="rounded-2xl border border-stone-200 bg-white p-6">
+              <p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">カテゴリ #{ci + 1}</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-stone-900">{qc.category}</h3>
+              <ol class="mt-4 list-decimal space-y-2 pl-5 text-sm leading-7 text-stone-700">
+                {qc.list.map((q) => <li>{q}</li>)}
+              </ol>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <aside class="not-prose my-8 rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+      <p class="font-bold text-stone-900 flex items-center gap-2">
+        <img src="/icons/data-chart.png" alt="データ" class="inline-block h-6 w-6 align-middle" /> データで見ると
+      </p>
+      <p class="mt-2 text-sm leading-7 text-stone-700">リクルートエージェントは公式サイトで公開求人約50万件・非公開求人を含め国内最多水準を訴求しています。並行登録に関する制限は利用規約に明記されておらず、複数社並行登録は転職市場の一般的な使い方として整理可能です（r-agent.com / 各社利用規約 2026-05-18 取得）。</p>
+    </aside>
+
+    <aside class="not-prose my-8 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-5">
+      <p class="font-bold text-amber-900 flex items-center gap-2">
+        <img src="/icons/warning.png" alt="注意" class="inline-block h-6 w-6 align-middle" /> 注意点
+      </p>
+      <p class="mt-2 text-sm leading-7 text-amber-900">「リクルートエージェントを使えば必ず内定」を断定する情報源は警戒。アドバイザー側にも担当の専門領域・保有求人の偏りがあり、相性や担当変更の交渉が必要になるケースもあります。質問リストを使って情報を引き出すだけでなく、合わなければ並行登録した他社へ重心を移すのが現実解です。</p>
+    </aside>
+
+    <section class="mb-12 rounded-2xl border border-stone-200 bg-stone-50 p-6">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">面談前にリクルートエージェントへ登録する</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">
+        リクルートエージェントは公開求人数が業界最大級で、面談前のキャリア面談だけでも市場価値と求人レンジの把握ができます。並行で doda（業界2位）・JAC Recruitment（ミドル・ハイクラス特化）を併用するのが定石です（出典：<a href="https://www.r-agent.com/" rel="nofollow sponsored noopener" target="_blank">r-agent.com</a> / <a href="https://doda.jp/" rel="nofollow sponsored noopener" target="_blank">doda.jp</a> / <a href="https://www.jac-recruitment.jp/" rel="nofollow sponsored noopener" target="_blank">jac-recruitment.jp</a> 2026-05-18 取得）。
+      </p>
+      <div class="mt-5 flex flex-col gap-3">
+        <a href="/go/recruit-agent/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full bg-[var(--color-accent-500)] px-6 py-3.5 text-center text-base font-bold text-white transition hover:bg-[var(--color-accent-600)]">リクルートエージェント 公式（無料登録）</a>
+        <a href="/go/doda/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-[var(--color-accent-500)] bg-white px-6 py-3.5 text-center text-base font-bold text-[var(--color-accent-700)] transition hover:bg-[var(--color-accent-50)]">doda 公式（無料登録）</a>
+      </div>
+      <p class="mt-4 text-center text-[11px] text-stone-500">PR / 登録後の利用は無料</p>
+    </section>
+
+    <section class="mt-12 border-t border-stone-200 pt-8">
+      <h2 class="font-display text-xl font-bold text-stone-900">関連記事</h2>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する編集部の解説記事です。</p>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        <li>
+          <a href="/articles/doda-job-listings-how-to-read/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">求人票の読み方</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">doda の求人票はどう読む？8つのチェックポイント</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">年収レンジ・職務内容・福利厚生から読み取る求人票の読解術。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/jac-30s-no-experience/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">ハイクラス転職</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">JAC Recruitment は30代未経験でも使える？</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">JAC の構造的な向き不向きと、未経験者向け代替エージェントを整理。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/bizreach-resume-rejected/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">ハイクラス転職</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">ビズリーチ 会員登録のレジュメ審査に落ちる 5つの理由</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">新規会員登録時に提出するレジュメで詰まる人の典型パターンと改善策を5項目で解説。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/second-new-grad-mynavi-vs-recruit/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">第二新卒</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">第二新卒、マイナビとリクルートどちらを使う？</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">在職中の時間制約と求人選択肢を踏まえた2社の使い分けを整理。</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <aside class="mt-12 rounded-lg border border-stone-200 bg-stone-50 p-6">
+      <h3 class="text-lg font-bold text-stone-900">Amazon で関連書籍を探す</h3>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する書籍・教材は Amazon でも購入できます。</p>
+      <ul class="mt-4 space-y-2">
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=30%E4%BB%A3+%E8%BB%A2%E8%81%B7&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            30代転職本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E9%9D%A2%E6%8E%A5%E5%AF%BE%E7%AD%96&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            面接対策本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E8%81%B7%E5%8B%99%E7%B5%8C%E6%AD%B4%E6%9B%B8&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            職務経歴書テンプレ集 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E3%82%AD%E3%83%A3%E3%83%AA%E3%82%A2%E6%88%A6%E7%95%A5&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            キャリア戦略書 →
+          </a>
+        </li>
+      </ul>
+      <p class="mt-4 text-xs text-stone-500">※ Amazon アソシエイトプログラムへの参加サイトとして、商品のリンクから紹介料を受け取ります。</p>
+    </aside>
+
+    <footer class="mt-12 border-t border-stone-200 pt-6 text-xs leading-6 text-stone-500">
+      <p>本記事は編集部が執筆しました。各エージェントの公開情報は 2026-05-18 取得時点のものです。最新情報は必ず公式サイトでご確認ください。</p>
+      <p class="mt-2">本記事はアフィリエイトリンク（PR）を含みます。リンク先での申込により当サイトに報酬が発生する場合がありますが、報酬額は順位・推奨内容に影響しません（編集方針：<a href="/about/" class="underline">運営者情報</a>）。</p>
+    </footer>
+  </article>
+</Layout>

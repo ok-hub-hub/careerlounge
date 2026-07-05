@@ -1,0 +1,247 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const published = "2026-05-12";
+const updated = "2026-05-17";
+const title = "30代の面接で落ちる理由 7つと対策｜書類は通るのに面接で落ちる人がやっていること";
+const description =
+  "30代の転職活動で「書類は通るのに面接で落ちる」7つの典型理由を編集部が整理。志望動機の弱さ・年収交渉のタイミングミス・マネジメント経験の語り方・カルチャー適応の伝え方など、面接で抜け落ちやすい観点と、エージェント面談を活用した対策方法を解説します。";
+
+const rejectionReasons = [
+  {
+    n: 1,
+    title: "志望動機が「現職への不満」中心になっている",
+    body: "「現職が残業多いので」「上司と合わないので」など、現職への不満から転職理由を組み立てると、面接官には「この人もうちの会社でも不満を持って辞めるだろう」と評価されます。志望動機は「自分が何を成し遂げたいか」「なぜこの会社・このポジションで成し遂げたいか」の2軸で組み立てるのが定石。",
+  },
+  {
+    n: 2,
+    title: "年収交渉のタイミングを誤る",
+    body: "30代の面接で「希望年収はおいくらですか？」と聞かれた時、初回面接で具体的な金額を出すのはリスクがあります。「市場相場と御社のレンジを踏まえて、最終面接で擦り合わせさせてください」のような回答が無難。エージェント経由なら、年収交渉はエージェントが代理で行う仕組みなので、本人は「現年収を維持または上げたい」程度の表現にとどめる。",
+  },
+  {
+    n: 3,
+    title: "マネジメント経験を「人数」だけで語る",
+    body: "「10人のチームをマネジメントしました」だけでは弱く、「採用に何人関わったか」「メンバーの評価・昇格に何人寄与したか」「離職率はどう改善したか」「目標達成率はどう変化したか」といった定量的な実績を伴う形で語る必要があります。30代後半でマネジメント職を狙うほど重要に。",
+  },
+  {
+    n: 4,
+    title: "「過去の成功体験」を語りすぎる",
+    body: "30代のミスは「これまでの実績をアピールしすぎて、入社後の働き方が見えない」こと。面接官は「これから何をしてくれるか」を最も知りたいので、過去の話は1/3、今後の話を2/3 で組み立てる方が好印象。とくに「貴社で最初の3か月で何をするか」を具体的に語れると強い。",
+  },
+  {
+    n: 5,
+    title: "「短期離職の理由」が説明できない",
+    body: "在職期間が短い職歴がある場合、「なぜ短期で離職したか」を抽象的に答えると不信を持たれます。「環境変化に弱い」「コミュニケーションが苦手」などの自己否定でなく、「事業ピボット時の役割変更がキャリアと合わなかったため」「家族の事情で勤務地を変える必要があった」など、客観的・前向きに説明できる準備が必要。",
+  },
+  {
+    n: 6,
+    title: "カルチャー適応への質問で具体性が薄い",
+    body: "面接終盤の「弊社のカルチャーに合うと思いますか？」のような質問に「合うと思います」とだけ答えると、面接官の判断材料がありません。「御社の◯◯という価値観は、私の◯◯という経験と合致します」のように、相手のカルチャー・バリューと自分の具体的経験を結びつける回答が必要。事前の企業リサーチが効きます。",
+  },
+  {
+    n: 7,
+    title: "逆質問で「条件確認」だけしてしまう",
+    body: "面接終盤の逆質問で「給与」「残業」「リモート」だけ聞くと「条件しか興味ない人」と見られます。事業戦略・チーム構成・1年後の期待値・スキルアップ機会など、入社後に活躍する意思が伝わる質問を最低3つ用意。条件系の質問は1つに絞り、エージェント経由で確認するのが上策。",
+  },
+];
+
+const preparation = [
+  {
+    title: "エージェント面談で「企業ごとの面接傾向」を聞く",
+    body: "リクルートエージェント・doda・JAC など、各社のキャリアアドバイザーは過去に同じ企業へ送り込んだ事例を持っています。「この企業の面接では何を問われやすいか」「過去通過した人の特徴」を聞くと、対策が具体化します。",
+  },
+  {
+    title: "「最初の3か月で何をするか」を3パターン用意",
+    body: "面接でほぼ必ず聞かれる「入社後何をしますか」に対して、「会社の現状」「自分の強み」「業界トレンド」の3軸で答えを3パターン用意。応募企業の状況に合わせて使い分けます。",
+  },
+  {
+    title: "模擬面接で「言い回し」をブラッシュアップ",
+    body: "頭で分かっていても口に出すと詰まる箇所が必ずあります。模擬面接で実際に話すと「言い回しの硬さ」「間の取り方」「アイコンタクト」が修正できます。エージェント経由なら無料で受けられるサービスが多い。",
+  },
+  {
+    title: "逆質問は事業×チーム×成長機会の3軸で3個",
+    body: "「貴社の◯◯事業の今後3年の戦略を教えてください」「私が配属されるチームの構成と、最近の取り組みを教えてください」「30代でこのポジションから将来のキャリアパスはどう描けますか」など、事業・チーム・成長の3軸で質問を準備。",
+  },
+];
+
+const faq = [
+  {
+    question: "30代の面接で書類は通るのに落ちる理由は何ですか？",
+    answer: "本記事で整理した7つの典型理由（志望動機の浅さ・年収交渉の不適切なタイミング・マネジメント経験の曖昧さ・カルチャー適応の不足・逆質問の質・退職理由の整理不足・キャリアの一貫性）が代表的です。書類は経歴で通っても、面接では「30代として何を語るか」が問われます。",
+  },
+  {
+    question: "30代の面接対策で最も重要な準備は何ですか？",
+    answer: "志望動機の3段構造（事業理解＋自分の経験＋貢献仮説）、逆質問の事業・チーム・成長3軸での準備、模擬面接の3点が編集部の推奨です。リクルートエージェント等のエージェント面談で模擬面接を活用するのが効率的です。",
+  },
+  {
+    question: "30代で年収交渉はいつ切り出すべきですか？",
+    answer: "一次・二次面接で先に年収を切り出すと「条件偏重」と評価されるリスクがあります。最終面接後または内定時のオファー面談で、エージェント経由で交渉するのが標準的です。",
+  },
+  {
+    question: "マネジメント経験がない30代は面接で不利ですか？",
+    answer: "必ずしも不利ではありません。マネジメント経験がない場合、「テックリード経験」「プロジェクト推進経験」「メンタリング経験」など、マネジメントに準ずる経験を具体的に語れるかが重要です。",
+  },
+];
+
+const breadcrumb = [
+  { name: "トップ", href: "/" },
+  { name: title, href: Astro.url.pathname },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedAt={published}
+  updatedAt={updated}
+  articleSection="面接対策"
+  breadcrumb={breadcrumb}
+  faq={faq}
+>
+  <article class="prose prose-stone mx-auto max-w-3xl">
+    <div class="not-prose relative mb-8 h-48 sm:h-64 overflow-hidden rounded-2xl bg-gradient-to-br from-stone-200 via-stone-300 to-stone-100 flex items-center justify-center">
+      <img src="/icons/quote-chat.png" alt="面接対策" class="h-28 w-28 sm:h-40 sm:w-40 drop-shadow-md" loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-900/10 to-transparent"></div>
+    </div>
+    <header class="not-prose mb-10 border-b border-stone-200 pb-8">
+      <p class="text-xs font-semibold tracking-[0.18em] text-[var(--color-accent-600)] uppercase">面接対策 / 30代向け</p>
+      <h1 class="mt-3 font-display text-3xl leading-tight font-bold tracking-tight text-stone-900 sm:text-4xl">{title}</h1>
+      <p class="mt-5 max-w-2xl text-sm leading-7 text-stone-600">{description}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500">
+        <span>公開日：{published}</span>
+        <span>最終更新：{updated}</span>
+        <span class="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-stone-600 uppercase">PR含む</span>
+      </div>
+    </header>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">30代の面接で落ちる 7つの典型理由</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">「書類は通るのに、面接で落ちる」が多発するのは、30代特有の評価軸を理解できていないケースが多くあります。下記7理由のうち、自分が陥っていそうな項目から優先的に対策してください。</p>
+      <aside class="not-prose my-8 rounded-xl border-l-4 border-stone-600 bg-stone-50 p-5">
+        <p class="font-bold text-stone-900 flex items-center gap-2">
+          <img src="/icons/tip-bulb.png" alt="ヒント" class="inline-block h-6 w-6 align-middle" /> 編集部のポイント
+        </p>
+        <p class="mt-2 text-sm leading-7 text-stone-700">30代の面接は「過去の実績」より「入社後何をするか」が評価軸の中心。過去2/3・未来1/3で組み立てる従来型の話法は通用しにくくなっています。</p>
+      </aside>
+      <ol class="mt-6 not-prose space-y-5">
+        {
+          rejectionReasons.map((r) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-5">
+              <p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">Reason #{r.n}</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-stone-900">{r.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{r.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <aside class="not-prose my-8 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-5">
+      <p class="font-bold text-amber-900 flex items-center gap-2">
+        <img src="/icons/warning.png" alt="注意" class="inline-block h-6 w-6 align-middle" /> 注意点
+      </p>
+      <p class="mt-2 text-sm leading-7 text-amber-900">「絶対通過」「100%内定」を謳う面接対策サービスや情報源は、職業安定法・景品表示法の観点で問題のある表現を含む場合があります。面接通過率は本人のスキル・準備量・企業適合度の複合要素で、確率を断定することはできません。</p>
+    </aside>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">面接通過率を上げる 4つの準備</h2>
+      <ul class="mt-6 not-prose grid gap-4 sm:grid-cols-2">
+        {
+          preparation.map((p) => (
+            <li class="rounded-2xl border border-stone-200 bg-white p-5">
+              <h3 class="font-bold text-stone-900">{p.title}</h3>
+              <p class="mt-2 text-sm leading-7 text-stone-700">{p.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <aside class="not-prose my-8 rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+      <p class="font-bold text-stone-900 flex items-center gap-2">
+        <img src="/icons/data-chart.png" alt="データ" class="inline-block h-6 w-6 align-middle" /> データで見ると
+      </p>
+      <p class="mt-2 text-sm leading-7 text-stone-700">リクルートエージェント・doda・JAC Recruitment の3社いずれも公式サイトで「無料の模擬面接・想定問答フィードバック」を登録者向けサービスとして案内しています（各社公式 2026-05-18 取得）。3社並行登録で計3回の独立したフィードバックが得られる構造です。</p>
+    </aside>
+
+    <section class="mb-12 rounded-2xl border border-stone-200 bg-stone-50 p-6">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">エージェントの模擬面接を活用する</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">面接対策の最短ルートは、エージェントの模擬面接サービスを使うこと。リクルートエージェント・doda・JAC など主要エージェントは、登録者向けに無料の模擬面接・想定問答のフィードバックを提供しています。3社並行登録すれば、それぞれの視点で計3回のフィードバックを得られます。</p>
+      <div class="mt-5 flex flex-col gap-3">
+        <a href="/go/recruit-agent/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full bg-[var(--color-accent-500)] px-6 py-3.5 text-center text-base font-bold text-white transition hover:bg-[var(--color-accent-600)]">リクルートエージェント 公式（無料登録）</a>
+        <a href="/go/doda/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-[var(--color-accent-500)] bg-white px-6 py-3.5 text-center text-base font-bold text-[var(--color-accent-700)] transition hover:bg-[var(--color-accent-50)]">doda 公式（無料登録）</a>
+        <a href="/go/jac-recruitment/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-stone-300 bg-white px-6 py-3.5 text-center text-base font-bold text-stone-800 transition hover:border-[var(--color-accent-500)]">JAC Recruitment 公式（ミドル・ハイクラス）</a>
+      </div>
+      <p class="mt-4 text-center text-[11px] text-stone-500">PR / 登録後の利用は無料</p>
+    </section>
+
+    <section class="mt-12 border-t border-stone-200 pt-8">
+      <h2 class="font-display text-xl font-bold text-stone-900">関連記事</h2>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する編集部の解説記事です。</p>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        <li>
+          <a href="/articles/30s-interview-reverse-questions/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">面接対策</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">30代の面接で使える「逆質問」テンプレ24</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">事業／チーム／成長機会／処遇 4軸で逆質問を組み立てるテンプレ集。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/recruit-agent-meeting-questions/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">エージェント活用</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">リクルートエージェント 初回面談の質問リスト30</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">キャリアアドバイザーから引き出すべき情報を30項目に分解。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/doda-job-listings-how-to-read/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">求人票の読み方</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">doda の求人票はどう読む？8つのチェックポイント</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">年収レンジ・職務内容・福利厚生から読み取る求人票の読解術。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/bizreach-resume-rejected/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">書類対策</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">ビズリーチ レジュメ 落ちる 5つの理由と通過対策</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">書類選考で詰まる人のレジュメ典型パターンと改善策を5項目で解説。</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <aside class="mt-12 rounded-lg border border-stone-200 bg-stone-50 p-6">
+      <h3 class="text-lg font-bold text-stone-900">Amazon で関連書籍を探す</h3>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する書籍・教材は Amazon でも購入できます。</p>
+      <ul class="mt-4 space-y-2">
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E9%9D%A2%E6%8E%A5%E5%AF%BE%E7%AD%96&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            面接対策本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=30%E4%BB%A3+%E8%BB%A2%E8%81%B7&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            30代転職本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E9%9D%A2%E6%8E%A5%E8%B3%AA%E5%95%8F%E9%9B%86&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            面接質問集 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E9%80%86%E8%B3%AA%E5%95%8F&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            逆質問テンプレ集 →
+          </a>
+        </li>
+      </ul>
+      <p class="mt-4 text-xs text-stone-500">※ Amazon アソシエイトプログラムへの参加サイトとして、商品のリンクから紹介料を受け取ります。</p>
+    </aside>
+
+    <footer class="mt-12 border-t border-stone-200 pt-6 text-xs leading-6 text-stone-500">
+      <p>本記事は編集部が執筆しました。各エージェントの公開情報は 2026-05-18 取得時点のものです。最新情報は必ず公式サイトでご確認ください。</p>
+      <p class="mt-2">本記事はアフィリエイトリンク（PR）を含みます。リンク先での申込により当サイトに報酬が発生する場合がありますが、報酬額は順位・推奨内容に影響しません（編集方針：<a href="/about/" class="underline">運営者情報</a>）。</p>
+    </footer>
+  </article>
+</Layout>

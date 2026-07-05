@@ -1,0 +1,309 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const published = "2026-05-19";
+const updated = "2026-05-19";
+const title = "第二新卒 IT 業界転職 おすすめエージェント ランキング｜20代後半の編集部選定 TOP6";
+const description =
+  "第二新卒（20代後半）でIT業界への転職を目指す人向けに、求人数 / サポート密度 / 未経験対応 / 年代適合の4軸で編集部がエージェントをランキング。第二新卒の現実的な転職ルートと、エージェント別の使い分け方も整理しています。";
+
+// 編集部スコア（5点満点・公式公開情報 2026-05-19 取得時点）
+const editorialRanking = [
+  {
+    rank: 1,
+    name: "リクルートエージェント",
+    tagline: "公開求人約50万件・国内最多水準（r-agent.com 2026-05-19 取得）。第二新卒のIT未経験求人も豊富",
+    scores: { jobs: 5.0, support: 4.6, unexp: 4.7, age: 4.9 },
+    total: 4.8,
+    href: "https://www.r-agent.com/",
+    cta: "公式サイト（無料登録）",
+  },
+  {
+    rank: 2,
+    name: "doda",
+    tagline: "求人量＋スカウト機能。第二新卒向け特集ページも充実",
+    scores: { jobs: 5.0, support: 4.7, unexp: 4.6, age: 4.8 },
+    total: 4.8,
+    href: "https://doda.jp/",
+    cta: "公式サイト（無料登録）",
+  },
+  {
+    rank: 3,
+    name: "マイナビエージェント",
+    tagline: "20代・第二新卒層に強い両面型。サポート密度が高い",
+    scores: { jobs: 4.6, support: 4.9, unexp: 4.7, age: 5.0 },
+    total: 4.8,
+    href: "https://mynavi-agent.jp/",
+    cta: "公式サイト（無料登録）",
+  },
+  {
+    rank: 4,
+    name: "ワークポート",
+    tagline: "IT・Web業界の未経験転職に強い両面型エージェント",
+    scores: { jobs: 4.5, support: 4.8, unexp: 4.9, age: 4.7 },
+    total: 4.7,
+    href: "https://www.workport.co.jp/",
+    cta: "公式サイト（無料登録）",
+  },
+  {
+    rank: 5,
+    name: "レバテックダイレクト",
+    tagline: "ITエンジニア経験者向けスカウト型。第二新卒経験者の足掛かりに",
+    scores: { jobs: 4.8, support: 4.7, unexp: 3.5, age: 4.5 },
+    total: 4.4,
+    href: "https://career.levtech.jp/",
+    cta: "公式サイト（無料登録）",
+  },
+  {
+    rank: 6,
+    name: "Geekly",
+    tagline: "IT・Web・ゲーム業界特化の両面型。経験者層が中心",
+    scores: { jobs: 4.6, support: 4.6, unexp: 3.7, age: 4.5 },
+    total: 4.4,
+    href: "https://www.geekly.co.jp/",
+    cta: "公式サイト（無料登録）",
+  },
+];
+
+const careerRoutes = [
+  {
+    title: "ルート1：第二新卒 IT 未経験 → 自社開発エンジニア",
+    body: "プログラミングスクール卒業＋ポートフォリオ作成で、自社開発企業（SaaS・スタートアップ）のジュニアエンジニア枠を狙うルート。ワークポート・マイナビエージェントが該当求人を保有しやすい構成です。",
+  },
+  {
+    title: "ルート2：第二新卒 IT 未経験 → SI / SES",
+    body: "未経験からの最も入りやすいルート。研修制度のある大手 SIer・中堅 SES でまずは3年経験を積み、その後自社開発・Web系に移るのが現実的。マイナビエージェント・リクルートエージェントが豊富に求人を保有。",
+  },
+  {
+    title: "ルート3：第二新卒 IT 経験者 → Web系自社開発",
+    body: "新卒で SIer・SES に入って1〜3年経験を積んだ第二新卒層が、Web系自社開発に転職するルート。レバテックダイレクト・Geekly が現実的な選択肢で、年収レンジは450〜650万円帯が中心。",
+  },
+  {
+    title: "ルート4：他業界 → IT営業・カスタマーサクセス",
+    body: "プログラミング経験なしでIT業界に入る場合、IT営業（SaaS インサイドセールス・フィールドセールス）またはカスタマーサクセス職が現実的。doda・リクルートエージェントが求人を多く保有。",
+  },
+];
+
+const faq = [
+  {
+    question: "第二新卒でも本当にIT業界に転職できますか？",
+    answer: "可能です。第二新卒層は新卒採用に近いポテンシャル枠での採用が一般的で、未経験OKのIT求人も多数あります。ただし「絶対に転職成功」と断定する情報は警戒すべきで、本人のスキル・転職市場の状況・希望年収との整合性によって難易度は変動します。",
+  },
+  {
+    question: "未経験から自社開発エンジニアになる方法は？",
+    answer: "プログラミング学習＋ポートフォリオ作成＋ワークポート／マイナビエージェント等の未経験対応エージェント経由での応募が標準ルートです。本記事の編集部スコアでは未経験対応の高さで「ワークポート」「マイナビエージェント」が上位に来ます。",
+  },
+  {
+    question: "第二新卒の転職で年収は下がりますか？",
+    answer: "業界・職種を大きく変える場合、初年度は新卒時年収と同等または若干下がるケースが多いとされます。ただし1〜3年で実装力をつければ、レバテックダイレクト等の経験者枠で500〜700万円帯への上振れが視野に入ります。",
+  },
+  {
+    question: "エージェントは何社登録すべきですか？",
+    answer: "第二新卒の場合、求人量を確保するため2〜3社の並行登録が現実的です。リクルートエージェント／doda の大手2社＋未経験特化のワークポートまたはマイナビエージェントの組み合わせが編集部の推奨構成です。",
+  },
+  {
+    question: "編集部スコアはどう評価していますか？",
+    answer: "求人数 / サポート密度 / 未経験対応 / 年代適合の4軸を、各社公式公開情報（2026-05-19 取得）と公開求人を参照して編集部が5点満点で評価しています。スコアは編集部評価であり、転職成功や内定を保証するものではありません。",
+  },
+];
+
+const breadcrumb = [
+  { name: "トップ", href: "/" },
+  { name: "IT・エンジニア", href: "/categories/it-engineer/" },
+  { name: title, href: Astro.url.pathname },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedAt={published}
+  updatedAt={updated}
+  articleSection="第二新卒"
+  breadcrumb={breadcrumb}
+  faq={faq}
+>
+  <article class="prose prose-stone mx-auto max-w-3xl">
+    <div class="not-prose relative mb-8 h-48 sm:h-64 overflow-hidden rounded-2xl bg-gradient-to-br from-amber-200 via-stone-200 to-stone-100 flex items-center justify-center">
+      <img src="/icons/second-new-grad.png" alt="第二新卒 IT エージェント" class="h-28 w-28 sm:h-40 sm:w-40 drop-shadow-md" loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-900/10 to-transparent"></div>
+    </div>
+    <header class="not-prose mb-10 border-b border-stone-200 pb-8">
+      <p class="text-xs font-semibold tracking-[0.18em] text-[var(--color-accent-600)] uppercase">第二新卒 / 20代後半 / IT転職</p>
+      <h1 class="mt-3 font-display text-3xl leading-tight font-bold tracking-tight text-stone-900 sm:text-4xl">{title}</h1>
+      <p class="mt-5 max-w-2xl text-sm leading-7 text-stone-600">{description}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500">
+        <span>公開日：{published}</span>
+        <span>最終更新：{updated}</span>
+        <span class="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-stone-600 uppercase">PR含む</span>
+      </div>
+    </header>
+
+    <section class="mb-12">
+      <div class="flex items-baseline justify-between gap-4 flex-wrap">
+        <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">編集部ランキング TOP6（第二新卒 IT 転職）</h2>
+        <span class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">編集部評価 / 5点満点</span>
+      </div>
+      <p class="mt-4 text-sm leading-7 text-stone-700">求人数 / サポート密度 / 未経験対応 / 年代適合の4軸で編集部が評価しました。スコアは編集部評価であり、各社公式公開情報（2026-05-19 取得）と公開求人を参照しています。</p>
+      <ol class="not-prose mt-6 space-y-4">
+        {
+          editorialRanking.map((agent) => (
+            <li class="relative overflow-hidden rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-sm transition hover:shadow-md">
+              <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+                <div class={`flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl text-white shadow-md ${agent.rank === 1 ? "bg-gradient-to-br from-amber-400 to-amber-600" : agent.rank === 2 ? "bg-gradient-to-br from-stone-400 to-stone-500" : agent.rank === 3 ? "bg-gradient-to-br from-amber-700 to-amber-800" : "bg-stone-300"}`}>
+                  <span class="font-display text-xs font-bold tracking-wider">NO.</span>
+                  <span class="ml-1 font-display text-3xl font-extrabold leading-none">{agent.rank}</span>
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-baseline justify-between gap-3 flex-wrap">
+                    <h3 class="font-display text-xl font-bold text-stone-900">{agent.name}</h3>
+                    <div class="flex items-baseline gap-1">
+                      <span class="text-[10px] font-bold tracking-wider text-stone-500 uppercase">編集部総合</span>
+                      <span class="text-amber-500 text-lg leading-none">★</span>
+                      <span class="font-display text-2xl font-extrabold text-stone-900 leading-none">{agent.total.toFixed(1)}</span>
+                    </div>
+                  </div>
+                  <p class="mt-1 text-sm text-stone-600 leading-6">{agent.tagline}</p>
+                  <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:grid-cols-4">
+                    <div class="rounded-lg bg-stone-50 px-3 py-2">
+                      <dt class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">求人数</dt>
+                      <dd class="mt-0.5 font-display text-base font-bold text-[var(--color-accent-700)]">{agent.scores.jobs.toFixed(1)}</dd>
+                    </div>
+                    <div class="rounded-lg bg-stone-50 px-3 py-2">
+                      <dt class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">サポート</dt>
+                      <dd class="mt-0.5 font-display text-base font-bold text-[var(--color-accent-700)]">{agent.scores.support.toFixed(1)}</dd>
+                    </div>
+                    <div class="rounded-lg bg-stone-50 px-3 py-2">
+                      <dt class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">未経験対応</dt>
+                      <dd class="mt-0.5 font-display text-base font-bold text-[var(--color-accent-700)]">{agent.scores.unexp.toFixed(1)}</dd>
+                    </div>
+                    <div class="rounded-lg bg-stone-50 px-3 py-2">
+                      <dt class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">年代適合</dt>
+                      <dd class="mt-0.5 font-display text-base font-bold text-[var(--color-accent-700)]">{agent.scores.age.toFixed(1)}</dd>
+                    </div>
+                  </dl>
+                  <a
+                    href={agent.href}
+                    target="_blank"
+                    rel="nofollow sponsored noopener"
+                    class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[var(--color-accent-500)] to-[var(--color-accent-600)] px-6 py-3 text-sm font-bold text-white shadow-sm transition duration-200 hover:scale-[1.02] hover:shadow-lg sm:w-auto"
+                  >
+                    {agent.cta}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-3 text-[11px] text-stone-500">※ スコアは編集部評価（5点満点）。各社公式公開情報 2026-05-19 取得時点。求人数・対応領域は公式更新により変動します。PRリンクを含みます。</p>
+    </section>
+
+    <aside class="not-prose my-8 rounded-xl border-l-4 border-stone-600 bg-stone-50 p-5">
+      <p class="font-bold text-stone-900 flex items-center gap-2">
+        <img src="/icons/tip-bulb.png" alt="ヒント" class="inline-block h-6 w-6 align-middle" /> 編集部のポイント
+      </p>
+      <p class="mt-2 text-sm leading-7 text-stone-700">第二新卒のIT転職では、求人量を確保するための大手2社（リクルートエージェント／doda）＋年代適合とサポート密度を確保するためのマイナビエージェントまたはワークポートの3社並行登録が、編集部が推奨する標準構成です。IT経験者なら追加でレバテック・Geekly。</p>
+    </aside>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">第二新卒の IT 転職ルート4つ</h2>
+      <ol class="mt-6 not-prose space-y-5">
+        {
+          careerRoutes.map((r, i) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-5">
+              <p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">Route #{i + 1}</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-stone-900">{r.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{r.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <aside class="not-prose my-8 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-5">
+      <p class="font-bold text-amber-900 flex items-center gap-2">
+        <img src="/icons/warning.png" alt="注意" class="inline-block h-6 w-6 align-middle" /> 注意点
+      </p>
+      <p class="mt-2 text-sm leading-7 text-amber-900">「第二新卒なら絶対IT転職成功」「100%内定獲得」を断定する情報は職業安定法・景品表示法のリスクがあり警戒すべきです。本記事の編集部スコア・ルート整理は目安であり、実際の転職難易度はスキル・市場・希望条件で個別変動します。</p>
+    </aside>
+
+    <section class="mb-12 rounded-2xl border border-stone-200 bg-stone-50 p-6">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">第二新卒 IT 転職の標準構成：3社並行登録</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">求人量を確保する大手＋20代・未経験対応に強い特化型の組み合わせで、選択肢の幅を最大化するのが現実解です。</p>
+      <div class="mt-5 flex flex-col gap-3">
+        <a href="/go/recruit-agent/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full bg-gradient-to-r from-[var(--color-accent-500)] to-[var(--color-accent-600)] px-6 py-3.5 text-center text-base font-bold text-white shadow-sm transition duration-200 hover:scale-[1.02] hover:shadow-lg">リクルートエージェント 公式（無料登録）</a>
+        <a href="/go/mynavi-agent/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-[var(--color-accent-500)] bg-white px-6 py-3.5 text-center text-base font-bold text-[var(--color-accent-700)] transition duration-200 hover:scale-[1.02] hover:bg-[var(--color-accent-50)] hover:shadow-md">マイナビエージェント 公式（無料登録）</a>
+        <a href="https://www.workport.co.jp/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-stone-300 bg-white px-6 py-3.5 text-center text-base font-bold text-stone-800 transition duration-200 hover:scale-[1.02] hover:border-[var(--color-accent-500)] hover:shadow-md">ワークポート 公式（無料登録）</a>
+      </div>
+      <p class="mt-4 text-center text-[11px] text-stone-500">PR / 登録後の利用は無料</p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">よくある質問（FAQ）</h2>
+      <div class="mt-6 not-prose space-y-4">
+        {
+          faq.map((q) => (
+            <details class="rounded-xl border border-stone-200 bg-white p-5 transition hover:border-stone-400">
+              <summary class="cursor-pointer font-display text-base font-bold text-stone-900">{q.question}</summary>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{q.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="mt-12 border-t border-stone-200 pt-8">
+      <h2 class="font-display text-xl font-bold text-stone-900">関連記事</h2>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する編集部の解説記事です。</p>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        <li>
+          <a href="/articles/second-new-grad-mynavi-vs-recruit/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">第二新卒</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">マイナビ vs リクルート</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">第二新卒のための6軸比較と併用すべき理由。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/30s-no-experience-engineer-reality/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">未経験エンジニア</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">30代未経験エンジニア転職は可能か</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">公開求人で見る現実と4つの現実的ルート。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/engineer-salary-30s/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">IT・年収相場</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">30代エンジニアの年収相場</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">役割・技術スタック・業界別レンジを整理。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/levtech-vs-geekly/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">エージェント比較</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">レバテックダイレクト と Geekly</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">IT・Web エンジニア転職での5軸比較。</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <aside class="mt-12 rounded-lg border border-stone-200 bg-stone-50 p-6">
+      <h3 class="text-lg font-bold text-stone-900">Amazon で関連書籍を探す</h3>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する書籍・教材は Amazon でも購入できます。</p>
+      <ul class="mt-4 space-y-2">
+        <li><a href="https://www.amazon.co.jp/s?k=%E7%AC%AC%E4%BA%8C%E6%96%B0%E5%8D%92+%E8%BB%A2%E8%81%B7&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">第二新卒 転職本 →</a></li>
+        <li><a href="https://www.amazon.co.jp/s?k=IT%E6%9C%AA%E7%B5%8C%E9%A8%93+%E8%BB%A2%E8%81%B7&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">IT 未経験転職本 →</a></li>
+        <li><a href="https://www.amazon.co.jp/s?k=20%E4%BB%A3+%E3%82%AD%E3%83%A3%E3%83%AA%E3%82%A2&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">20代キャリア本 →</a></li>
+      </ul>
+      <p class="mt-4 text-xs text-stone-500">※ Amazon アソシエイトプログラムへの参加サイトとして、商品のリンクから紹介料を受け取ります。</p>
+    </aside>
+
+    <footer class="mt-12 border-t border-stone-200 pt-6 text-xs leading-6 text-stone-500">
+      <p>本記事は編集部が執筆しました。各エージェントの公開情報は 2026-05-19 取得時点のものです。最新情報は必ず公式サイトでご確認ください。</p>
+      <p class="mt-2">本記事はアフィリエイトリンク（PR）を含みます。リンク先での申込により当サイトに報酬が発生する場合がありますが、報酬額は順位・推奨内容に影響しません（編集方針：<a href="/about/" class="underline">運営者情報</a>）。</p>
+    </footer>
+  </article>
+</Layout>

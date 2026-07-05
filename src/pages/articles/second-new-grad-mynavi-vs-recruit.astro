@@ -1,0 +1,256 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const published = "2026-05-09";
+const updated = "2026-05-16";
+const title = "第二新卒の転職、マイナビエージェントとリクルートエージェントどちらを使う？併用すべき理由と使い分け";
+const description =
+  "第二新卒（社会人1〜3年目）の転職活動で、マイナビエージェントとリクルートエージェントを併用すべき理由と使い分けを編集部が解説。求人数・サポート密度・面談の質・第二新卒向け求人比率の4軸で比較し、書類落ち対策・希望年収の現実ライン・最初の1社目の選び方まで整理。";
+
+const comparison = [
+  { axis: "求人数（公開）", mynavi: "中規模・成長企業中心", recruit: "業界最大級（全体最多）" },
+  { axis: "第二新卒向け求人比率", mynavi: "若手向けが厚い", recruit: "幅広いがハイクラス寄り" },
+  { axis: "サポート密度", mynavi: "20代・30代に寄り添う伴走型", recruit: "効率重視・自走支援型" },
+  { axis: "面談の頻度", mynavi: "やや密に何度も提案", recruit: "コアな求人を一気に提示" },
+  { axis: "面接対策", mynavi: "丁寧、模擬面接の機会あり", recruit: "標準的、テンプレ＋ピンポイント対応" },
+  { axis: "書類添削", mynavi: "詳細な添削、何度も改善" },
+];
+
+// Re-build the comparison with `recruit` for the last row
+const comparisonFull = comparison.map((row, i) => {
+  if (i === comparison.length - 1) {
+    return { ...row, recruit: "ポイント絞った添削、応募スピード優先" };
+  }
+  return row;
+});
+
+const usageCases = [
+  {
+    title: "在職中で時間が限られる人 → マイナビエージェント主軸",
+    body: "マイナビエージェントの伴走型サポートは、職務経歴書の改善・面接準備にも時間をかけてくれるため、転職活動が初めてで何から手を付けていいか分からない第二新卒に向いています。在職中で活動時間が限られる人は、自走を求められるエージェントより、提案を丁寧に出してくれるタイプの方が機能します。",
+  },
+  {
+    title: "求人の選択肢を広く見たい人 → リクルートエージェント主軸",
+    body: "リクルートエージェントは公開求人数が業界最大級（出典：r-agent.com、2026-05-18 取得）。第二新卒向け以外も含めて求人レンジを広く見たい、市場相場を掴みたい、複数業界を比較したい場合は、まずリクルートで全体感を掴むのが効率的です。",
+  },
+  {
+    title: "両方並行登録が基本構成",
+    body: "第二新卒の転職は「最初の1社目で大失敗を繰り返さない」ことが何より重要です。エージェントごとに保有非公開求人・推し求人の傾向が違うため、1社だけだと選択肢が偏ります。両社の特徴を活かす並行登録が第二新卒の定石です。",
+  },
+];
+
+const failurePatterns = [
+  { title: "1社目だけで決めて視野が狭まる", body: "「最初に登録したエージェントから出てきた求人」を比較対象なしに選ぶと、自分の市場価値を低く見積もったまま決断してしまうことがあります。最低でも2社、できれば3社の求人を見比べてから判断してください。" },
+  { title: "希望年収を下げすぎる", body: "第二新卒は経験浅い分、年収が下がる前提で動く人が多いですが、現職と同等以上を維持できるケースもあります。希望年収を最初から下げすぎず、エージェントに「現実的なレンジ」を聞いてから設定してください。" },
+  { title: "面談前の準備不足", body: "「職務経歴書の自己 PR が一行」「希望条件が未整理」のまま面談に臨むと、紹介求人の質が下がります。短くてもいいので、自己PR・希望条件・希望業界を3行ずつ書いてから面談に臨んでください。" },
+  { title: "在職中の活動を会社に隠せていない", body: "転職活動を現職に隠せていないと、退職交渉が複雑になります。エージェントには「在職中なので電話は平日19時以降、メール対応希望」など、具体的な連絡時間帯を最初に伝えてください。" },
+];
+
+const faq = [
+  {
+    question: "第二新卒はマイナビとリクルートどちらを使うべきですか？",
+    answer: "編集部の推奨は併用です。マイナビエージェントは20代・第二新卒向けサポート密度が高く、リクルートエージェントは求人量が国内最大級。両者を並行登録することで、サポートと求人量の両立が可能になります。",
+  },
+  {
+    question: "マイナビとリクルートで紹介される求人は被りますか？",
+    answer: "公開求人は重複しますが、非公開求人は各社で異なります。同一求人への重複応募はNGなので、エージェント面談で「他社で紹介された求人」を共有して重複を避けるのが標準的なマナーです。",
+  },
+  {
+    question: "第二新卒で年収アップは現実的ですか？",
+    answer: "業界・職種を維持する場合は +30〜80万円が現実的なレンジ、業界横スライドの場合は初年度は横ばいまたは若干ダウンするケースもあります。実値はエージェント面談で個別確認を推奨します。",
+  },
+  {
+    question: "在職中で時間がない場合どちらが向きますか？",
+    answer: "両社とも夜間・土日面談が可能ですが、マイナビエージェントの方がサポート密度が高くスケジュール調整に柔軟と編集部は評価しています。求人量を確保するためリクルートエージェントも並行登録するのが現実解です。",
+  },
+];
+
+const breadcrumb = [
+  { name: "トップ", href: "/" },
+  { name: title, href: Astro.url.pathname },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedAt={published}
+  updatedAt={updated}
+  articleSection="第二新卒"
+  breadcrumb={breadcrumb}
+  faq={faq}
+>
+  <article class="prose prose-stone mx-auto max-w-3xl">
+    <div class="not-prose relative mb-8 h-48 sm:h-64 overflow-hidden rounded-2xl bg-gradient-to-br from-stone-200 via-stone-300 to-stone-100 flex items-center justify-center">
+      <img src="/icons/second-new-grad.png" alt="第二新卒・20代向け" class="h-28 w-28 sm:h-40 sm:w-40 drop-shadow-md" loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-900/10 to-transparent"></div>
+    </div>
+    <header class="not-prose mb-10 border-b border-stone-200 pb-8">
+      <p class="text-xs font-semibold tracking-[0.18em] text-[var(--color-accent-600)] uppercase">第二新卒 / 20代向け</p>
+      <h1 class="mt-3 font-display text-3xl leading-tight font-bold tracking-tight text-stone-900 sm:text-4xl">{title}</h1>
+      <p class="mt-5 max-w-2xl text-sm leading-7 text-stone-600">{description}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500">
+        <span>公開日：{published}</span>
+        <span>最終更新：{updated}</span>
+        <span class="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-stone-600 uppercase">PR含む</span>
+      </div>
+    </header>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">マイナビエージェント vs リクルートエージェント 6軸比較</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">どちらが「優れている」かではなく、第二新卒のフェーズで「使い分け」できるかがポイントです。両社の特徴を理解して、自分の状況にフィットする使い方をしてください。</p>
+      <aside class="not-prose my-6 rounded-xl border-l-4 border-stone-600 bg-stone-50 p-5">
+        <p class="font-bold text-stone-900 flex items-center gap-2">
+          <img src="/icons/tip-bulb.png" alt="ヒント" class="inline-block h-6 w-6 align-middle" /> 編集部のポイント
+        </p>
+        <p class="mt-2 text-sm leading-7 text-stone-700">第二新卒の転職活動で最も避けたいのは「1社目だけで決断する」こと。マイナビ（伴走型）とリクルート（求人量）は補完関係で、どちらか一方ではなく両方の特徴を活かす並行登録が定石です。</p>
+      </aside>
+      <div class="mt-6 not-prose overflow-x-auto rounded-2xl border border-stone-200 bg-white">
+        <table class="w-full text-sm">
+          <thead class="bg-gradient-to-r from-stone-100 via-stone-50 to-stone-100">
+            <tr>
+              <th class="px-4 py-3 text-left font-semibold text-stone-700">比較軸</th>
+              <th class="px-4 py-3 text-left font-semibold text-stone-900">マイナビエージェント <span class="text-amber-500">★</span></th>
+              <th class="px-4 py-3 text-left font-semibold text-stone-900">リクルートエージェント <span class="text-amber-500">★</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              comparisonFull.map((row) => (
+                <tr class="border-t border-stone-100">
+                  <td class="px-4 py-3 font-semibold text-stone-900">{row.axis}</td>
+                  <td class="px-4 py-3 text-stone-700 text-xs leading-6">{row.mynavi}</td>
+                  <td class="px-4 py-3 text-stone-700 text-xs leading-6">{row.recruit}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-xs text-stone-500">出典：<a href="https://mynavi-agent.jp/" rel="nofollow sponsored noopener" target="_blank">mynavi-agent.jp</a> / <a href="https://www.r-agent.com/" rel="nofollow sponsored noopener" target="_blank">r-agent.com</a> 2026-05-18 取得</p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">第二新卒の使い分けパターン</h2>
+      <ol class="mt-6 not-prose space-y-5">
+        {
+          usageCases.map((u, i) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-5">
+              <p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">Pattern #{i + 1}</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-stone-900">{u.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{u.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">第二新卒が陥りがちな4つの失敗パターン</h2>
+      <ul class="mt-6 not-prose grid gap-4 sm:grid-cols-2">
+        {
+          failurePatterns.map((f) => (
+            <li class="rounded-2xl border border-stone-200 bg-white p-5">
+              <h3 class="font-bold text-stone-900">{f.title}</h3>
+              <p class="mt-2 text-sm leading-7 text-stone-700">{f.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <aside class="not-prose my-8 rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+      <p class="font-bold text-stone-900 flex items-center gap-2">
+        <img src="/icons/data-chart.png" alt="データ" class="inline-block h-6 w-6 align-middle" /> データで見ると
+      </p>
+      <p class="mt-2 text-sm leading-7 text-stone-700">リクルートエージェントは公開求人数が業界最大級、マイナビエージェントは若手向け求人比率が高い構造を公式サイトで訴求しています（各社公式 2026-05-18 取得）。エージェントごとの保有非公開求人は重複が限定的で、並行登録が選択肢の幅を担保する基本構成です。</p>
+    </aside>
+
+    <aside class="not-prose my-8 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-5">
+      <p class="font-bold text-amber-900 flex items-center gap-2">
+        <img src="/icons/warning.png" alt="注意" class="inline-block h-6 w-6 align-middle" /> 注意点
+      </p>
+      <p class="mt-2 text-sm leading-7 text-amber-900">「第二新卒は誰でも転職成功」「絶対に年収アップ」を断定する情報源は警戒。第二新卒の市場価値・通過率は本人の経歴・在職期間・希望業種で個別に変動し、確率を保証することはできません。</p>
+    </aside>
+
+    <section class="mb-12 rounded-2xl border border-stone-200 bg-stone-50 p-6">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">第二新卒の並行登録：3社が基本構成</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">「マイナビエージェント（伴走型）」と「リクルートエージェント（求人量）」を主軸に、3社目として「doda（スカウト型併用）」を加えると、第二新卒の転職活動は完成形に近づきます。</p>
+      <div class="mt-5 flex flex-col gap-3">
+        <a href="/go/mynavi-agent/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full bg-[var(--color-accent-500)] px-6 py-3.5 text-center text-base font-bold text-white transition hover:bg-[var(--color-accent-600)]">マイナビエージェント 公式（無料登録）</a>
+        <a href="/go/recruit-agent/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-[var(--color-accent-500)] bg-white px-6 py-3.5 text-center text-base font-bold text-[var(--color-accent-700)] transition hover:bg-[var(--color-accent-50)]">リクルートエージェント 公式（無料登録）</a>
+        <a href="/go/doda/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-stone-300 bg-white px-6 py-3.5 text-center text-base font-bold text-stone-800 transition hover:border-[var(--color-accent-500)]">doda 公式（無料登録）</a>
+      </div>
+      <p class="mt-4 text-center text-[11px] text-stone-500">PR / 登録後の利用は無料</p>
+    </section>
+
+    <section class="mt-12 border-t border-stone-200 pt-8">
+      <h2 class="font-display text-xl font-bold text-stone-900">関連記事</h2>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する編集部の解説記事です。</p>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        <li>
+          <a href="/articles/recruit-agent-meeting-questions/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">エージェント活用</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">リクルートエージェント 初回面談の質問リスト30</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">キャリアアドバイザーから引き出すべき情報を30項目に分解。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/doda-job-listings-how-to-read/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">求人票の読み方</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">doda の求人票はどう読む？8つのチェックポイント</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">年収レンジ・職務内容・福利厚生から読み取る求人票の読解術。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/30s-interview-rejection-reasons/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">面接対策</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">面接で落ちる理由 7つと対策</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">書類は通るのに面接で落ちる人がやっている7つの典型パターン。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/30s-no-experience-engineer-reality/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">IT・エンジニア</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">未経験エンジニア転職は本当に可能か</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">公開求人データで見る現実と、現実的な転職ルート4つ。</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <aside class="mt-12 rounded-lg border border-stone-200 bg-stone-50 p-6">
+      <h3 class="text-lg font-bold text-stone-900">Amazon で関連書籍を探す</h3>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する書籍・教材は Amazon でも購入できます。</p>
+      <ul class="mt-4 space-y-2">
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E7%AC%AC%E4%BA%8C%E6%96%B0%E5%8D%92+%E8%BB%A2%E8%81%B7&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            第二新卒本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E6%96%B0%E5%8D%92+%E3%82%AD%E3%83%A3%E3%83%AA%E3%82%A2&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            新卒キャリア本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E9%9D%A2%E6%8E%A5%E5%AF%BE%E7%AD%96&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            面接対策本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E3%82%AD%E3%83%A3%E3%83%AA%E3%82%A2%E6%88%A6%E7%95%A5&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            キャリア戦略書 →
+          </a>
+        </li>
+      </ul>
+      <p class="mt-4 text-xs text-stone-500">※ Amazon アソシエイトプログラムへの参加サイトとして、商品のリンクから紹介料を受け取ります。</p>
+    </aside>
+
+    <footer class="mt-12 border-t border-stone-200 pt-6 text-xs leading-6 text-stone-500">
+      <p>本記事は編集部が執筆しました。各エージェントの公開情報は 2026-05-18 取得時点のものです。最新情報は必ず公式サイトでご確認ください。</p>
+      <p class="mt-2">本記事はアフィリエイトリンク（PR）を含みます。リンク先での申込により当サイトに報酬が発生する場合がありますが、報酬額は順位・推奨内容に影響しません（編集方針：<a href="/about/" class="underline">運営者情報</a>）。</p>
+    </footer>
+  </article>
+</Layout>

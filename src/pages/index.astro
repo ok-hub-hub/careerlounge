@@ -2,102 +2,119 @@
 import Layout from "../layouts/Layout.astro";
 import { SITE } from "../config";
 
-const heroTagline = "他の人が、実際に転職した結果を見てから決める。";
+const heroTagline = "自分に近い立場の比較から、転職エージェント選びを始める。";
 
 const categories = [
-  { name: "ハイクラス転職", href: "/categories/highclass/", desc: "ビズリーチ・JAC・リクルートダイレクトスカウト", emoji: "👔" },
-  { name: "IT エンジニア", href: "/categories/it-engineer/", desc: "レバテック・Forkwell・Geekly・type IT 系", emoji: "💻" },
-  { name: "営業職", href: "/categories/sales/", desc: "営業特化エージェント・ハイクラス営業向け", emoji: "📈" },
-  { name: "コンサル・金融", href: "/categories/consulting-finance/", desc: "アクシスコンサルティング・コトラ系", emoji: "📊" },
-  { name: "第二新卒・20代", href: "/categories/young/", desc: "マイナビジョブ20's・UZUZ・キャリアスタート", emoji: "🌱" },
-  { name: "外資・グローバル", href: "/categories/global/", desc: "ロバート・ウォルターズ・JAC・ヘイズ", emoji: "🌏" },
+  { name: "ITエンジニア", href: "/categories/it-engineer/", desc: "レバテック・Geekly・Forkwell・Findy・type IT 系", emoji: "💻" },
+  { name: "ハイクラス（年収700万円超）", href: "/categories/by-income/high-class/", desc: "ビズリーチ・JAC・リクルートダイレクトスカウト・doda X", emoji: "👔" },
+  { name: "20代・第二新卒", href: "/categories/by-age/20s/", desc: "マイナビエージェント・リクルート・doda・ワークポート", emoji: "🌱" },
+  { name: "30代", href: "/categories/by-age/30s/", desc: "キャリアアップ・年収UP志向の転職エージェント比較", emoji: "📈" },
+  { name: "40代", href: "/categories/by-age/40s/", desc: "マネジメント・専門職向け転職エージェント比較", emoji: "🧭" },
+];
+
+const featuredArticles = [
+  { href: "/articles/recruit-agent-complete-review-2026/", tag: "総合型", title: "リクルートエージェント 完全レビュー", excerpt: "公開求人約50万件・業界最大水準を編集部が整理", icon: "medal-1" },
+  { href: "/articles/doda-complete-review-2026/", tag: "総合型", title: "doda 完全レビュー", excerpt: "エージェント＋スカウト＋サイトの3機能統合型", icon: "data-chart" },
+  { href: "/articles/bizreach-complete-review-2026/", tag: "ハイクラス", title: "ビズリーチ 完全レビュー", excerpt: "年収1,000万円超求人5割以上・スカウト型", icon: "high-income" },
+  { href: "/articles/sales-agent-ranking/", tag: "営業職", title: "営業職向け転職エージェント TOP5", excerpt: "営業特化・ハイクラス営業向けを比較", icon: "sales" },
+  { href: "/articles/nurse-agent-ranking/", tag: "看護師", title: "看護師向け転職エージェント比較", excerpt: "レバウェル看護・マイナビ看護師など", icon: "nurse" },
+  { href: "/articles/women-career-agent-ranking/", tag: "女性のキャリア", title: "女性のキャリア向け転職エージェント", excerpt: "女の転職type・マイナビ ウーマンウィルなど", icon: "women-career" },
+  { href: "/articles/foreign-consulting-agent-ranking/", tag: "外資・コンサル", title: "外資・コンサル エージェント TOP5", excerpt: "英語力・ハイクラス軸で比較", icon: "foreign-consulting" },
+  { href: "/articles/second-new-grad-it-agent-ranking/", tag: "第二新卒 IT", title: "第二新卒 IT業界エージェント TOP6", excerpt: "未経験エンジニア志望の20代向け", icon: "second-new-grad" },
 ];
 
 const compareFeatures = [
   {
-    title: "実体験ベースの口コミ",
-    body: "提供品・タイアップではなく、実際に登録・利用した転職者の体験をモデレーションして公開します。",
+    title: "公式公開情報ベースで編集部が整理",
+    body: "各エージェントの求人数・特徴・料金は、公式サイトの公開情報を取得日を明記した上で整理しています。誇張・断定表現を避け、最新情報は必ず公式サイトでの確認を案内します。",
   },
   {
-    title: "年代・業界・職種で絞れる",
-    body: "20 代後半 IT エンジニア、30 代営業職、第二新卒コンサルなど、自分に近い条件の口コミだけ抽出可能を設計中。",
+    title: "年代・業界・職種で絞れる比較記事",
+    body: "20代・30代・40代、ITエンジニア・営業職・看護師・外資コンサルなど、自分に近い条件のエージェント比較記事を用意しています。",
   },
   {
-    title: "年収口コミは時期と業界をセットで",
-    body: "「○○年に転職して年収 X 万 → Y 万」を、時期・業界・職種・地域とセットで表示。誇張・偏向を抑制します。",
+    title: "PR表示を明確化",
+    body: "アフィリエイトリンクを含む記事にはPR表記を明示し、広告掲載がランキング順位・評価内容に影響しないことを編集方針として掲げています。",
   },
 ];
 ---
 
-<Layout>
+<Layout title={undefined} description={SITE.description}>
   <section class="rounded-2xl bg-gradient-to-br from-sky-100 via-blue-50 to-white p-8 shadow-sm sm:p-12">
-    <p class="text-xs font-bold tracking-widest text-[var(--color-brand-600)] uppercase">Phase 1 構築中 · 2026 開設</p>
-    <h1 class="mt-3 text-3xl leading-tight font-bold text-stone-900 sm:text-4xl">
+    <p class="text-xs font-bold tracking-widest text-[var(--color-brand-600)] uppercase">Career Media · 2026</p>
+    <h1 class="mt-3 font-display text-3xl leading-tight font-bold text-stone-900 sm:text-4xl">
       {heroTagline}
     </h1>
     <p class="mt-4 max-w-2xl text-base leading-7 text-stone-700 sm:text-lg">
-      {SITE.name} は、転職エージェント・転職体験談・年収口コミを、実体験ベースで集める UGC プラットフォームです。
-      ハイクラス・IT・営業・コンサル・第二新卒・外資など、職種と年代を横断して使える「同じ立場の人の決断」を可視化します。
+      {SITE.name} は、転職エージェント・転職サイトを実際の公式公開情報にもとづいて比較する転職メディアです。
+      ハイクラス・IT・営業・コンサル・第二新卒・外資など、職種と年代を横断して使える判断材料を整理します。
     </p>
     <div class="mt-6 flex flex-wrap gap-3">
-      <a
-        href="/submit/"
-        class="inline-flex items-center rounded-lg bg-[var(--color-brand-600)] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--color-brand-700)]"
-      >
-        体験談を投稿する（準備中）
+      <a href="/categories/it-engineer/" class="rounded-full bg-[var(--color-accent-600)] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[var(--color-accent-700)]">
+        ITエンジニア向けを見る
       </a>
-      <a
-        href="/compare/"
-        class="inline-flex items-center rounded-lg border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-stone-700 transition hover:border-[var(--color-brand-600)] hover:text-[var(--color-brand-600)]"
-      >
-        エージェント比較を見る（準備中）
+      <a href="/categories/by-income/high-class/" class="rounded-full border border-stone-300 bg-white px-5 py-3 text-sm font-bold text-stone-800 transition hover:border-[var(--color-brand-400)] hover:text-[var(--color-brand-700)]">
+        ハイクラス向けを見る
       </a>
+    </div>
+    <p class="mt-5 text-xs leading-6 text-stone-500">
+      ※ 本サイトはアフィリエイトリンク（PR）を含みます。求人数・サービス内容は変更されるため、登録前に必ず公式サイトをご確認ください。
+    </p>
+  </section>
+
+  <section class="mt-16">
+    <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">カテゴリから探す</h2>
+    <p class="mt-2 text-sm text-stone-600">年代・職種で絞り込んで、自分に近い立場のエージェント比較記事を読めます。</p>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        categories.map((c) => (
+          <a href={c.href} class="group block h-full rounded-2xl border border-stone-200 bg-white p-6 transition hover:border-[var(--color-accent-500)] hover:shadow-lg">
+            <span class="text-3xl">{c.emoji}</span>
+            <h3 class="mt-3 font-display text-lg font-bold text-stone-900 group-hover:text-[var(--color-accent-700)]">{c.name}</h3>
+            <p class="mt-2 text-sm leading-6 text-stone-600">{c.desc}</p>
+          </a>
+        ))
+      }
     </div>
   </section>
 
-  <section class="mt-14">
-    <h2 class="text-xl font-bold tracking-tight text-stone-900 sm:text-2xl">カテゴリ</h2>
-    <p class="mt-1 text-sm text-stone-600">Phase 1 ではカテゴリ構造の枠だけを公開しています。記事・口コミは順次追加予定です。</p>
-    <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  <section class="mt-16">
+    <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">注目の比較記事</h2>
+    <p class="mt-2 text-sm text-stone-600">総合型エージェントの完全レビューから、職種別・属性別の比較記事まで。</p>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {
-        categories.map(cat => (
-          <li>
-            <a
-              href={cat.href}
-              class="block h-full rounded-xl border border-stone-200 bg-white p-5 transition hover:border-[var(--color-brand-500)] hover:shadow-sm"
-            >
-              <div class="flex items-center gap-2">
-                <span class="text-2xl" aria-hidden="true">{cat.emoji}</span>
-                <span class="text-base font-semibold text-stone-900">{cat.name}</span>
-              </div>
-              <p class="mt-2 text-sm leading-6 text-stone-600">{cat.desc}</p>
-              <p class="mt-3 text-xs text-stone-400">準備中</p>
-            </a>
-          </li>
+        featuredArticles.map((a) => (
+          <a href={a.href} class="group block h-full overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:border-[var(--color-accent-500)] hover:shadow-lg">
+            <div class="relative flex h-28 items-center justify-center bg-gradient-to-br from-sky-100 via-blue-50 to-stone-100">
+              <img src={`/icons/${a.icon}.png`} alt={a.title} class="h-14 w-14 drop-shadow-md" loading="lazy" />
+            </div>
+            <div class="p-4">
+              <p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">{a.tag}</p>
+              <h3 class="mt-2 font-display text-sm font-bold leading-snug text-stone-900 group-hover:text-[var(--color-accent-700)]">{a.title}</h3>
+              <p class="mt-2 text-xs leading-5 text-stone-600">{a.excerpt}</p>
+            </div>
+          </a>
         ))
       }
-    </ul>
+    </div>
   </section>
 
-  <section class="mt-14 rounded-xl border border-stone-200 bg-white p-6 sm:p-8">
-    <h2 class="text-xl font-bold tracking-tight text-stone-900 sm:text-2xl">{SITE.name} の設計</h2>
-    <ul class="mt-6 grid gap-6 sm:grid-cols-3">
-      {
-        compareFeatures.map(p => (
-          <li>
-            <p class="text-sm font-bold text-[var(--color-brand-600)]">{p.title}</p>
-            <p class="mt-2 text-sm leading-6 text-stone-700">{p.body}</p>
-          </li>
-        ))
-      }
-    </ul>
+  <section class="mt-16 grid gap-6 sm:grid-cols-3">
+    {
+      compareFeatures.map((f) => (
+        <div class="rounded-2xl border border-stone-200 bg-white p-6">
+          <h3 class="font-display text-lg font-bold text-stone-900">{f.title}</h3>
+          <p class="mt-3 text-sm leading-7 text-stone-700">{f.body}</p>
+        </div>
+      ))
+    }
   </section>
 
-  <section class="mt-14 rounded-xl border border-amber-300 bg-amber-50 p-5 text-sm leading-7 text-amber-900">
-    <p class="font-semibold">Phase 1 のお知らせ</p>
-    <p class="mt-1">
-      現在サイトは基盤構築フェーズです。投稿フォーム・エージェント一覧・比較記事・口コミ一覧は順次公開します。
-      準備状況は <a href="/about/" class="underline">運営者情報</a> をご覧ください。
+  <section class="mt-16 rounded-2xl border border-stone-200 bg-stone-50 p-6 text-xs leading-6 text-stone-500">
+    <p>
+      本サイトに掲載の転職エージェント紹介リンクは、成果報酬型広告（PR）の対象となる場合があります。広告掲載はランキング順位・評価内容に影響しません。
+      詳細は <a href="/pr-disclosure/" class="font-semibold text-[var(--color-accent-700)] underline">PR表示について</a> をご覧ください。
+      各エージェントの公開求人数・特徴は取得日時点の情報であり、最新情報は必ず公式サイトでご確認ください。実際の転職活動結果は個別の職務経歴・希望条件により異なります。
     </p>
   </section>
 </Layout>

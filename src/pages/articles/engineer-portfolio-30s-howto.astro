@@ -1,0 +1,270 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const published = "2026-05-11";
+const updated = "2026-05-17";
+const title = "30代エンジニアのポートフォリオの作り方｜採用担当が見る7つの観点・GitHub の整え方・最短ルート";
+const description =
+  "30代エンジニアが転職活動で提出するポートフォリオの作り方を編集部が整理。採用担当が実際に見る7つの観点・GitHub プロフィールの整え方・経歴3年以上に必要な「設計判断の見える化」・最短2週間で作る現実的ルートを解説。";
+
+const checkpoints = [
+  {
+    n: 1,
+    title: "コードの読みやすさと一貫性",
+    body: "採用担当はまず「コードが読みやすいか」を見ます。命名規則・関数の長さ・コメントの粒度・型定義の徹底度。1〜2ヶ月で書いた即席コードでは、コードの一貫性が崩れていないか確認されます。",
+  },
+  {
+    n: 2,
+    title: "READMEの質",
+    body: "「何ができるか」「なぜ作ったか」「使用技術」「インストール方法」「デモURL」を整理。30代エンジニアの場合「設計判断の説明」も必須。「なぜこのライブラリを選んだか」「なぜこのアーキテクチャか」を1段落ずつ書きます。",
+  },
+  {
+    n: 3,
+    title: "コミット履歴の質",
+    body: "「first commit」「fix」「update」だけのコミットメッセージはNG。Conventional Commits（feat / fix / docs / refactor / test）を使い、各コミットメッセージで「何を変えたか」「なぜ変えたか」が分かるように。30代エンジニアはチーム開発経験が問われるので、コミット履歴は重要な評価軸。",
+  },
+  {
+    n: 4,
+    title: "技術選定の理由",
+    body: "「React を使った理由は？」「なぜ Next.js でなく Remix にしたか？」など、技術選定の理由を README または別ドキュメントに記載。「流行っているから」ではなく「このユースケースで XX が有利だから」という説明が必要。",
+  },
+  {
+    n: 5,
+    title: "テストカバレッジ",
+    body: "テストコードがあるかは、品質意識の指標。「テストは書きませんでした」より「ユニットテストで XX%、E2Eで主要フロー3本」のほうが好印象。",
+  },
+  {
+    n: 6,
+    title: "デプロイ・運用設計",
+    body: "「ローカルでだけ動く」より「Vercel / Cloudflare Pages にデプロイ済み」「GitHub Actions で CI/CD 設定」のほうが評価される。30代では「動かす」だけでなく「運用」できる視点が問われます。",
+  },
+  {
+    n: 7,
+    title: "業務との接続性",
+    body: "現職や前職の経験と、ポートフォリオの内容が接続できると、面接で「自分はこういう開発スタイルでチームに貢献できる」と語りやすい。逆に業務とまったく無関係なジャンルだと「趣味の延長」と見られます。",
+  },
+];
+
+const minimalStack = [
+  {
+    title: "フロントエンド：Next.js + TypeScript",
+    body: "求人票での要求頻度が高い構成。React 単独学習より、Next.js でルーティング・データフェッチを実装する方が「実務に近い」と見られます。",
+  },
+  {
+    title: "バックエンド：Hono / Express / FastAPI",
+    body: "シンプルな API サーバを別立てにすると、フロントエンド・バックエンドの両方の設計判断を見せられます。",
+  },
+  {
+    title: "データベース：Supabase / Cloudflare D1 / Neon",
+    body: "PostgreSQL 互換。「DB設計」「マイグレーション」「型生成」までを実装すると、本格的な開発スキルを示せます。",
+  },
+  {
+    title: "デプロイ：Vercel / Cloudflare Pages",
+    body: "デプロイ済みのURLを README に貼ること。デプロイされていないコードは「動くことが確認できないコード」と見られます。",
+  },
+  {
+    title: "CI/CD：GitHub Actions",
+    body: "main へのマージで自動デプロイ、PR でテスト実行などを設定。30代向けの評価ポイント。",
+  },
+];
+
+const minRoute = [
+  {
+    week: "Week 1",
+    plan: "テーマ決定＋設計：「業務で困っている課題を解決するツール」「個人の趣味と業務スキルが接続するツール」のどちらかでテーマ決定。3日でDB設計＋画面設計＋技術スタック決定。残り4日でフロント・バック両方の雛形を構築。",
+  },
+  {
+    week: "Week 2",
+    plan: "主要機能実装＋README執筆＋デプロイ：核心機能を1つ実装する（CRUD でいい）。テスト書く。デプロイ。README で技術選定・設計判断を1ページに整理。GitHub にPR履歴を整える。",
+  },
+];
+
+const faq = [
+  {
+    question: "30代エンジニアのポートフォリオに最低限必要なものは何ですか？",
+    answer: "本記事で整理した7観点（コード品質・README・コミット履歴・技術選定の理由・テスト・運用観点・業務接続）を満たす成果物が1〜2本あれば、書類選考の通過率は大きく上がります。30代では「業務接続」（前職スキルを活かしたWebアプリ）が差別化ポイントです。",
+  },
+  {
+    question: "ポートフォリオは何週間で作れますか？",
+    answer: "編集部の推奨は最短2週間構成。Week1で要件定義＋技術選定、Week2で実装＋README整備＋デプロイ。業務知識を活かす場合はテーマ選びにさらに1週間程度かけるのが現実的です。",
+  },
+  {
+    question: "GitHub のアカウントだけでも十分ですか？",
+    answer: "30代では不十分なケースが多いとされます。GitHub のコード＋ライブで動くデモURL＋README での技術選定説明の3点セットが標準で、特に未経験〜2年経験層では実動デモの有無で書類通過率が変わります。",
+  },
+  {
+    question: "ポートフォリオで使う技術スタックは何が無難ですか？",
+    answer: "応募先企業の技術スタックに寄せるのが基本です。Web系自社開発志望なら React/Next.js + Node/Go + AWS、データ系志望なら Python + BigQuery/Snowflake が標準。レバテックダイレクト等のエージェント面談で志望企業のスタックを確認するのを推奨。",
+  },
+];
+
+const breadcrumb = [
+  { name: "トップ", href: "/" },
+  { name: "IT・エンジニア", href: "/categories/it-engineer/" },
+  { name: title, href: Astro.url.pathname },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedAt={published}
+  updatedAt={updated}
+  articleSection="IT・エンジニア"
+  breadcrumb={breadcrumb}
+  faq={faq}
+>
+  <article class="prose prose-stone mx-auto max-w-3xl">
+    <div class="not-prose relative mb-8 h-48 sm:h-64 overflow-hidden rounded-2xl bg-gradient-to-br from-stone-200 via-stone-300 to-stone-100 flex items-center justify-center">
+      <img src="/icons/it-engineer.png" alt="エンジニアポートフォリオ" class="h-28 w-28 sm:h-40 sm:w-40 drop-shadow-md" loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-900/10 to-transparent"></div>
+    </div>
+    <header class="not-prose mb-10 border-b border-stone-200 pb-8">
+      <p class="text-xs font-semibold tracking-[0.18em] text-[var(--color-accent-600)] uppercase">IT / エンジニア / 30代向け</p>
+      <h1 class="mt-3 font-display text-3xl leading-tight font-bold tracking-tight text-stone-900 sm:text-4xl">{title}</h1>
+      <p class="mt-5 max-w-2xl text-sm leading-7 text-stone-600">{description}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500">
+        <span>公開日：{published}</span>
+        <span>最終更新：{updated}</span>
+        <span class="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-stone-600 uppercase">PR含む</span>
+      </div>
+    </header>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">採用担当が見る 7つの観点</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">30代のポートフォリオは、技術スタックを揃えるだけでなく「設計判断・コミット履歴・運用設計」など、チーム開発・運用視点での評価軸が増えます。</p>
+      <aside class="not-prose my-8 rounded-xl border-l-4 border-stone-600 bg-stone-50 p-5">
+        <p class="font-bold text-stone-900 flex items-center gap-2">
+          <img src="/icons/tip-bulb.png" alt="ヒント" class="inline-block h-6 w-6 align-middle" /> 編集部のポイント
+        </p>
+        <p class="mt-2 text-sm leading-7 text-stone-700">20代の「動くものを作った」で十分だったポートフォリオ評価は、30代では「なぜそう設計したか」「どう運用するか」まで問われます。README に設計判断を1ページ書く、が最も効くテコ入れ。</p>
+      </aside>
+      <ol class="mt-6 not-prose space-y-5">
+        {
+          checkpoints.map((c) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-5">
+              <p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">観点 #{c.n}</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-stone-900">{c.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{c.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">最小構成スタック（2026年版）</h2>
+      <ul class="mt-6 not-prose grid gap-4 sm:grid-cols-2">
+        {
+          minimalStack.map((s) => (
+            <li class="rounded-2xl border border-stone-200 bg-white p-5">
+              <h3 class="font-bold text-stone-900">{s.title}</h3>
+              <p class="mt-2 text-sm leading-7 text-stone-700">{s.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">最短2週間で作る現実的ルート</h2>
+      <ol class="mt-6 not-prose space-y-5">
+        {
+          minRoute.map((r) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-5">
+              <p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">{r.week}</p>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{r.plan}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <aside class="not-prose my-8 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-5">
+      <p class="font-bold text-amber-900 flex items-center gap-2">
+        <img src="/icons/warning.png" alt="注意" class="inline-block h-6 w-6 align-middle" /> 注意点
+      </p>
+      <p class="mt-2 text-sm leading-7 text-amber-900">「ポートフォリオを作れば必ず転職成功」を断定するスクール広告・アフィリエイト記事は警戒。ポートフォリオは書類通過率を上げる要素の一つで、最終的な転職可否は経歴・面接・企業適合度の複合要因で決まります。</p>
+    </aside>
+
+    <section class="mb-12 rounded-2xl border border-stone-200 bg-stone-50 p-6">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">ポートフォリオが整ったらエージェントへ</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">ポートフォリオが完成したら、IT特化のエージェント（レバテックダイレクト・Geekly）と総合型（リクルートエージェント）の3社並行登録が標準。エージェント側でレジュメ・ポートフォリオを添削してもらいながら、市場価値と求人レンジを把握しましょう。</p>
+      <div class="mt-5 flex flex-col gap-3">
+        <a href="https://career.levtech.jp/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full bg-[var(--color-accent-500)] px-6 py-3.5 text-center text-base font-bold text-white transition hover:bg-[var(--color-accent-600)]">レバテックダイレクト 公式（無料登録）</a>
+        <a href="https://www.geekly.co.jp/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-[var(--color-accent-500)] bg-white px-6 py-3.5 text-center text-base font-bold text-[var(--color-accent-700)] transition hover:bg-[var(--color-accent-50)]">Geekly 公式（無料登録）</a>
+        <a href="/go/recruit-agent/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-stone-300 bg-white px-6 py-3.5 text-center text-base font-bold text-stone-800 transition hover:border-[var(--color-accent-500)]">リクルートエージェント 公式（無料登録）</a>
+      </div>
+      <p class="mt-4 text-center text-[11px] text-stone-500">PR / 登録後の利用は無料</p>
+    </section>
+
+    <section class="mt-12 border-t border-stone-200 pt-8">
+      <h2 class="font-display text-xl font-bold text-stone-900">関連記事</h2>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する編集部の解説記事です。</p>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        <li>
+          <a href="/articles/web-engineer-jisha-career/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">IT・エンジニア</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">Web 系自社開発エンジニアへの転職</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">SI / SES からの移行戦略と経歴書の書き方・面接の観点4つ。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/engineer-salary-30s/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">IT・エンジニア</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">30代エンジニアの年収相場</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">役割・技術スタック・業界別レンジと年収アップの現実的ルート4つ。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/levtech-vs-geekly/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">エージェント比較</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">レバテックダイレクト と Geekly どちらが向く？</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">IT・Web エンジニア転職で2社を使い分ける5軸比較。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/30s-no-experience-engineer-reality/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">IT・エンジニア</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">30代未経験エンジニア転職は本当に可能か</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">公開求人データで見る現実と、現実的な転職ルート4つ。</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <aside class="mt-12 rounded-lg border border-stone-200 bg-stone-50 p-6">
+      <h3 class="text-lg font-bold text-stone-900">Amazon で関連書籍を探す</h3>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する書籍・教材は Amazon でも購入できます。</p>
+      <ul class="mt-4 space-y-2">
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E3%83%9D%E3%83%BC%E3%83%88%E3%83%95%E3%82%A9%E3%83%AA%E3%82%AA+%E6%9C%AC&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            ポートフォリオ作成本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E8%BB%A2%E8%81%B7&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            エンジニア転職本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=IT%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E9%9D%A2%E6%8E%A5&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            ITエンジニア面接対策本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E3%82%AD%E3%83%A3%E3%83%AA%E3%82%A2%E6%88%A6%E7%95%A5&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            キャリア戦略書 →
+          </a>
+        </li>
+      </ul>
+      <p class="mt-4 text-xs text-stone-500">※ Amazon アソシエイトプログラムへの参加サイトとして、商品のリンクから紹介料を受け取ります。</p>
+    </aside>
+
+    <footer class="mt-12 border-t border-stone-200 pt-6 text-xs leading-6 text-stone-500">
+      <p>本記事は編集部が執筆しました。各エージェントの公開情報は 2026-05-18 取得時点のものです。最新情報は必ず公式サイトでご確認ください。</p>
+      <p class="mt-2">本記事はアフィリエイトリンク（PR）を含みます。リンク先での申込により当サイトに報酬が発生する場合がありますが、報酬額は順位・推奨内容に影響しません（編集方針：<a href="/about/" class="underline">運営者情報</a>）。</p>
+    </footer>
+  </article>
+</Layout>

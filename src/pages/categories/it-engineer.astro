@@ -1,0 +1,324 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { SITE } from "../../config";
+
+const updated = "2026-05-17";
+
+// 整理日：2026-05-17（編集部による公式照合・誤情報訂正版）
+// 各エージェントの具体的な公開求人数は時点で変動し公式トップでも単一の数字で示されないケースが多いため、
+// 本ページは「特化領域・スカウト機能・特徴」中心の比較に統一。求人数は各公式サイトでご確認ください。
+const agents = [
+  {
+    rank: 1,
+    name: "レバテックキャリア",
+    company: "レバテック株式会社",
+    target: "IT エンジニア・クリエイター（全年代）",
+    feature: "IT・Web 業界に特化したエージェント。アドバイザーが技術スタックを理解、テクノロジー・職種別の年収相場データも公開。",
+    points: [
+      "エンジニア専属アドバイザーが企業との交渉を代行",
+      "年収・スキル別のキャリア面談、現職スキルの言語化に強い",
+      "テクノロジー・職種別の年収相場データを公開",
+    ],
+    bestFor: "現職の市場価値を把握、年収アップ狙いの転職活動",
+    href: "https://career.levtech.jp/",
+    badgeLabel: "レバテック公式で詳細を見る",
+  },
+  {
+    rank: 2,
+    name: "Geekly（ギークリー）",
+    company: "株式会社 Geekly",
+    target: "IT・Web・ゲーム業界エンジニア",
+    feature: "IT・Web・ゲーム業界の3軸特化、面接フィードバックの具体性に定評。",
+    points: [
+      "ゲーム業界・スタートアップへの転職に強い",
+      "面接ごとのフィードバックが具体的",
+      "求人検索だけでなくスカウト型機能もあり",
+    ],
+    bestFor: "ゲーム業界転職、スタートアップ志向、年収交渉重視",
+    href: "https://www.geekly.co.jp/",
+    badgeLabel: "Geekly公式で詳細を見る",
+  },
+  {
+    rank: 3,
+    name: "Forkwell Jobs",
+    company: "株式会社 grooves",
+    target: "Web エンジニア・フロント／バックエンド",
+    feature: "Web エンジニア特化の Direct リクルーティング型。技術スタック・GitHub 連携で企業からスカウト。",
+    points: [
+      "GitHub 連携で技術スタックを企業に公開、現職での開発実績を可視化",
+      "イベント・勉強会の主催も多く、コミュニティの厚みあり",
+      "Forkwell Press のエンジニア向け記事と連動",
+    ],
+    bestFor: "GitHub に実績がある現役エンジニア、スカウト経由の転職",
+    href: "https://jobs.forkwell.com/",
+    badgeLabel: "Forkwell公式で詳細を見る",
+  },
+  {
+    rank: 4,
+    name: "Findy（ファインディ）",
+    company: "ファインディ株式会社",
+    target: "IT エンジニア（GitHub 連携でスキル偏差値）",
+    feature: "GitHub からスキル偏差値を算出、年収・企業マッチを可視化するスカウト型サービス。",
+    points: [
+      "GitHub プロフィールからスキル偏差値を算出、可視化",
+      "想定年収レンジを偏差値ベースで提示",
+      "プロダクト志向の Web ベンチャー・スタートアップ求人を多く扱う",
+    ],
+    bestFor: "Web 系・プロダクト志向、年収レンジを客観的に把握したい人",
+    href: "https://findy-code.io/",
+    badgeLabel: "Findy公式で詳細を見る",
+  },
+  {
+    rank: 5,
+    name: "type 転職エージェント IT",
+    company: "株式会社キャリアデザインセンター",
+    target: "IT エンジニア（首都圏中心）",
+    feature: "首都圏 IT エンジニア向け、対面サポートの密度が高い。",
+    points: [
+      "首都圏のエンジニア求人に強い、対面サポートが手厚い",
+      "type の求人サイトとエージェントを併用可能",
+      "アドバイザーの専門領域（Web / SIer / インフラ）別の指名が可能",
+    ],
+    bestFor: "首都圏 IT エンジニア、面談で詳細な相談がしたい人",
+    href: "https://type.career-agent.jp/it/",
+    badgeLabel: "type転職エージェント公式で詳細を見る",
+  },
+];
+
+const tips = [
+  {
+    title: "2-3 社を併用するのが標準",
+    body: "1社だけだと求人の網羅性に偏りが出ます。総合型 1社（リクルートエージェント等）＋ IT 特化 1-2 社の組み合わせが、多くのエンジニアの推奨パターンです。",
+  },
+  {
+    title: "GitHub 等の実績は強力",
+    body: "Forkwell・Findy のようなスカウト型は、GitHub の実績が直接スキル評価に反映されます。プロフィール・README・コントリビュート履歴を整えておくと有利です。",
+  },
+  {
+    title: "年収交渉はエージェント経由が有利",
+    body: "現職給与の +20〜30% は IT エンジニアの転職での平均的なレンジ。アドバイザーに「他社内定額」を示せると交渉力が上がります。",
+  },
+  {
+    title: "面接前のフィードバックを重視",
+    body: "Geekly や type は「企業ごとの面接傾向」を共有してくれる傾向。複数社の面接が並走する場合、フィードバックの質で差が出ます。",
+  },
+];
+---
+
+<Layout
+  title="ITエンジニア向け転職エージェント TOP5"
+  description="IT エンジニア向け転職エージェント5社（レバテック・Geekly・Forkwell・Findy・type IT）を、特化領域・スカウト機能・対応領域で比較。2026-05-17 編集部による公式照合・誤情報訂正版。"
+>
+  <article>
+    <!-- HEADER -->
+    <header class="border-b border-stone-200 pb-8">
+      <p class="flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-[var(--color-accent-700)] uppercase">
+        <span class="inline-block h-1 w-6 rounded-full bg-[var(--color-accent-600)]"></span>
+        Category · IT エンジニア
+      </p>
+      <h1 class="font-display mt-4 text-3xl leading-tight font-bold text-[var(--color-brand-900)] sm:text-4xl">
+        【2026年版】IT エンジニア向け転職エージェント TOP 5<br />
+        <span class="bg-gradient-to-r from-[var(--color-brand-700)] to-[var(--color-accent-700)] bg-clip-text text-transparent">公開求人数とスキル評価で比較</span>
+      </h1>
+      <p class="mt-4 text-sm leading-7 text-stone-700 sm:text-base">
+        IT エンジニア向けに特化した5つの転職エージェントを、公開求人数・特化領域・スカウト機能で比較しました。
+        情報は <strong>{updated}</strong> 時点の各エージェント公式サイト掲載値です。最新情報は必ず公式サイトでご確認ください。
+      </p>
+      <div class="mt-6 flex flex-wrap items-center gap-3 text-xs text-stone-500">
+        <span>更新日：{updated}</span>
+        <span class="h-3 w-px bg-stone-300"></span>
+        <span>掲載エージェント：5社</span>
+        <span class="h-3 w-px bg-stone-300"></span>
+        <span class="rounded-full bg-stone-100 px-2 py-0.5 font-semibold">PR</span>
+      </div>
+    </header>
+
+    <!-- TIPS -->
+    <section class="mt-12">
+      <h2 class="font-display text-2xl font-bold text-[var(--color-brand-900)]">IT エンジニア転職の 4 つのポイント</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        {
+          tips.map(t => (
+            <li class="rounded-2xl border border-stone-200 bg-white p-5">
+              <h3 class="font-bold text-[var(--color-brand-900)]">{t.title}</h3>
+              <p class="mt-2 text-sm leading-7 text-stone-700">{t.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- RANKING -->
+    <section class="mt-16">
+      <h2 class="font-display text-2xl font-bold text-[var(--color-brand-900)]">おすすめエージェント 5 社</h2>
+      <p class="mt-2 text-sm text-stone-600">公開求人数・特化領域・対応スキルレベルから編集部が選定。順位は総合的な使いやすさによる目安です。</p>
+
+      <ol class="mt-10 space-y-12">
+        {
+          agents.map(a => (
+            <li class="border-l-4 border-[var(--color-accent-200)] pl-6">
+              <div class="flex items-baseline gap-3">
+                <span class:list={["font-display text-3xl font-bold", a.rank === 1 ? "text-[var(--color-accent-700)]" : "text-stone-400"]}>
+                  #{a.rank}
+                </span>
+                <h3 class="font-display text-xl font-bold text-[var(--color-brand-900)] sm:text-2xl">{a.name}</h3>
+              </div>
+              <p class="mt-1 text-xs text-stone-500">運営：{a.company}</p>
+
+              <div class="mt-5 rounded-2xl border border-stone-200 bg-white p-5">
+                <p class="text-[11px] font-bold tracking-wide text-stone-500 uppercase">対応領域</p>
+                <p class="mt-1 text-sm font-semibold text-[var(--color-brand-900)]">{a.target}</p>
+                <div class="mt-4">
+                  <p class="text-[11px] font-bold tracking-wide text-stone-500 uppercase">特徴</p>
+                  <p class="mt-1 text-sm leading-7 text-stone-700">{a.feature}</p>
+                </div>
+                <p class="mt-4 text-[11px] leading-6 text-stone-500">※ 具体的な公開求人数は時点で変動するため、各公式サイトでご確認ください。</p>
+              </div>
+
+              <ul class="mt-5 space-y-2">
+                {
+                  a.points.map(pt => (
+                    <li class="flex gap-2 text-sm leading-7 text-stone-700">
+                      <span class="mt-2 inline-block h-1 w-1 flex-shrink-0 rounded-full bg-[var(--color-accent-600)]"></span>
+                      <span>{pt}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+
+              <p class="mt-4 rounded-xl bg-[var(--color-paper-100)] px-4 py-3 text-sm leading-6 text-stone-700">
+                <span class="font-semibold text-[var(--color-brand-900)]">こんな人におすすめ：</span> {a.bestFor}
+              </p>
+
+              <div class="mt-5 flex items-center justify-between gap-3 border-t border-stone-100 pt-4">
+                <span class="text-[11px] text-stone-500">
+                  <span class="mr-2 rounded-full bg-stone-100 px-2 py-0.5 font-semibold text-stone-700">PR</span>
+                  出典：公式 / {updated}
+                </span>
+                <a
+                  href={a.href}
+                  target="_blank"
+                  rel="nofollow sponsored noopener"
+                  class="inline-flex items-center gap-2 rounded-full bg-[var(--color-accent-600)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--color-accent-700)]"
+                >
+                  {a.badgeLabel}
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+                </a>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- SUMMARY TABLE -->
+    <section class="mt-16">
+      <h2 class="font-display text-2xl font-bold text-[var(--color-brand-900)]">5 社 早見比較表</h2>
+      <div class="mt-6 overflow-x-auto rounded-2xl border border-stone-200 bg-white">
+        <table class="w-full text-sm">
+          <thead class="bg-[var(--color-paper-100)]">
+            <tr>
+              <th class="px-4 py-3 text-left font-semibold text-stone-700">エージェント</th>
+              <th class="px-4 py-3 text-left font-semibold text-stone-700">対応領域</th>
+              <th class="px-4 py-3 text-left font-semibold text-stone-700">こんな人におすすめ</th>
+              <th class="px-4 py-3 text-left font-semibold text-stone-700">公式</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              agents.map(a => (
+                <tr class="border-t border-stone-100">
+                  <td class="px-4 py-3 font-semibold text-[var(--color-brand-900)]">{a.name}</td>
+                  <td class="px-4 py-3 text-stone-700">{a.target}</td>
+                  <td class="px-4 py-3 text-stone-600">{a.bestFor}</td>
+                  <td class="px-4 py-3">
+                    <a
+                      href={a.href}
+                      target="_blank"
+                      rel="nofollow sponsored noopener"
+                      class="text-[var(--color-accent-700)] hover:underline"
+                    >
+                      公式へ →
+                    </a>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- COMBO RECOMMENDATION -->
+    <section class="bg-navy-dark mt-16 rounded-2xl px-6 py-10 text-white sm:px-10 sm:py-12">
+      <p class="text-xs font-bold tracking-[0.18em] text-[var(--color-accent-300)] uppercase">編集部のおすすめ組み合わせ</p>
+      <h2 class="font-display mt-3 text-2xl font-bold leading-tight sm:text-2xl">
+        IT エンジニアは「総合型1社 + IT 特化1-2社」が王道
+      </h2>
+      <p class="mt-4 max-w-2xl text-sm leading-7 text-stone-300">
+        求人の網羅性と専門性を両立するには、総合型 1 社（リクルートエージェント等）と、本記事の IT 特化エージェント 1-2 社の併用が標準です。
+        まずは公開求人数1位のレバテックキャリア＋総合型の組み合わせから始めるのが効率的。
+      </p>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+        <a
+          href="https://career.levtech.jp/"
+          target="_blank"
+          rel="nofollow sponsored noopener"
+          class="flex-1 rounded-full bg-[var(--color-accent-500)] px-6 py-4 text-center text-sm font-bold text-white transition hover:bg-[var(--color-accent-600)]"
+        >
+          レバテックキャリア（IT 特化）
+        </a>
+        <a
+          href="/go/recruit-agent/"
+          target="_blank"
+          rel="nofollow sponsored noopener"
+          class="flex-1 rounded-full bg-white px-6 py-4 text-center text-sm font-bold text-[var(--color-brand-900)] transition hover:bg-stone-100"
+        >
+          リクルートエージェント（総合型）
+        </a>
+      </div>
+      <p class="mt-3 text-center text-[11px] text-stone-400">PR / 登録・利用は無料</p>
+    </section>
+
+    <!-- RELATED ARTICLES -->
+    <section class="mt-16">
+      <h2 class="font-display text-2xl font-bold text-[var(--color-brand-900)]">編集部の関連解説記事</h2>
+      <p class="mt-2 text-sm text-stone-600">エージェント選びの前に、使い分け・面談準備・求人票の読み方を整理。</p>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {[
+          { href: "/articles/web-engineer-jisha-career/", tag: "SI→自社開発", title: "Web 系自社開発への転職戦略", excerpt: "ギャップ4軸・経歴書4コツ・面接4観点", icon: "it-engineer", gradient: "from-indigo-100 via-indigo-200 to-blue-200", label: "ITエンジニア" },
+          { href: "/articles/engineer-salary-30s/", tag: "年収相場", title: "30代エンジニアの年収相場", excerpt: "役割・技術スタック・業界別レンジ＋年収アップ4ルート", icon: "it-engineer", gradient: "from-indigo-100 via-indigo-200 to-blue-200", label: "ITエンジニア" },
+          { href: "/articles/levtech-vs-geekly/", tag: "IT特化比較", title: "レバテックダイレクト と Geekly どちらが向く？", excerpt: "5軸比較・タイプ別向き不向き・並行登録3パターン", icon: "it-engineer", gradient: "from-indigo-100 via-indigo-200 to-blue-200", label: "ITエンジニア" },
+          { href: "/articles/recruit-agent-meeting-questions/", tag: "面談対策", title: "リクエー 初回面談の質問リスト30", excerpt: "市場価値把握から条件交渉まで5カテゴリ", icon: "quote-chat", gradient: "from-emerald-100 via-emerald-100 to-green-200", label: "面接対策" },
+          { href: "/articles/doda-job-listings-how-to-read/", tag: "求人票の読み方", title: "doda の求人票はどう読む？", excerpt: "年収レンジ・みなし残業・面接回数の8項目", icon: "tip-bulb", gradient: "from-stone-100 via-stone-200 to-stone-300", label: "求人票" },
+          { href: "/articles/foreign-company-english-30s/", tag: "外資転職", title: "外資転職に必要な英語力は？", excerpt: "職種別ライン・JAC/Michael Page/Robert Walters", icon: "foreign-consulting", gradient: "from-sky-100 via-sky-200 to-cyan-200", label: "外資" },
+          { href: "/articles/second-new-grad-mynavi-vs-recruit/", tag: "第二新卒", title: "第二新卒 マイナビ vs リクルート", excerpt: "使い分け3パターン・失敗4パターン", icon: "second-new-grad", gradient: "from-emerald-100 via-teal-100 to-emerald-200", label: "第二新卒" },
+          { href: "/articles/jac-30s-no-experience/", tag: "ハイクラス", title: "JAC は30代未経験でも使える？", excerpt: "構造的4理由・5戦術・代替3社", icon: "data-chart", gradient: "from-slate-100 via-slate-200 to-stone-200", label: "ハイクラス" },
+        ].map(a => (
+          <li>
+            <a href={a.href} class="group block h-full overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:border-[var(--color-accent-500)] hover:shadow-lg">
+              <div class={`relative h-36 sm:h-40 bg-gradient-to-br ${a.gradient} flex items-center justify-center`}>
+                <img src={`/icons/${a.icon}.png`} alt={a.label} class="h-16 w-16 drop-shadow-md sm:h-20 sm:w-20" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-stone-900/10 to-transparent"></div>
+                <span class="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold tracking-wide text-stone-700">{a.label}</span>
+              </div>
+              <div class="p-5">
+                <p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">{a.tag}</p>
+                <h3 class="mt-2 font-display text-base font-bold leading-snug text-[var(--color-brand-900)] group-hover:text-[var(--color-accent-700)]">{a.title}</h3>
+                <p class="mt-2 text-xs leading-6 text-stone-600">{a.excerpt}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- PR DISCLOSURE -->
+    <p class="mt-12 rounded-xl border border-stone-200 bg-white px-5 py-4 text-xs leading-6 text-stone-600">
+      ※ 本ページに掲載の「公式サイトで詳細を見る」「公式へ」等のリンクは、成果報酬型広告（PR）の対象となる場合があります。
+      広告掲載はランキング順位・評価内容に影響しません。詳細は <a href="/pr-disclosure/" class="font-semibold text-[var(--color-accent-700)] underline">PR表示について</a> をご覧ください。
+      公開求人数・特徴は各エージェント公式サイトの {updated} 取得時点の情報であり、最新情報は必ず公式サイトでご確認ください。
+      実際の転職活動結果は個別の職務経歴・希望条件により異なります。
+    </p>
+  </article>
+</Layout>

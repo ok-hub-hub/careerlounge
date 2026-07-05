@@ -1,0 +1,313 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const published = "2026-05-11";
+const updated = "2026-05-18";
+const title = "30代未経験エンジニア転職は本当に可能か｜公開求人データで見る現実と、現実的なルート4つ";
+const description =
+  "「30代未経験からエンジニアに転職できるか」を、主要転職エージェント・求人サイトの公開求人数で客観的に整理。年齢×未経験を許容する求人の存在感、職種別の入りやすさ（インフラ／QA／社内SE／フロント等）、現実的なルート4つを編集部が解説します。";
+
+const jobData = [
+  {
+    source: "リクルートエージェント",
+    target: "「未経験OK」かつ年齢条件30代まで含むIT系公開求人",
+    note: "母数が業界最大級。未経験OK枠は社内SE・QA・テクニカルサポート系が中心で、純粋な開発職は相対的に少ない傾向（公開求人検索条件のスナップショット、2026-05-18 取得）。",
+  },
+  {
+    source: "doda",
+    target: "「未経験歓迎」タグ付きIT・インターネット系公開求人",
+    note: "求人検索のフィルタで「未経験歓迎」を選ぶと一定数のヒットがあり、SES系・サポート系・テスト系の比率が比較的高い構成（2026-05-18 取得）。",
+  },
+  {
+    source: "マイナビIT AGENT",
+    target: "「未経験可」かつ20代後半〜30代前半向けIT求人",
+    note: "20代後半メイン、30代前半までは射程内とされる求人が継続的に掲載。30代後半は厳しめ（2026-05-18 取得）。",
+  },
+  {
+    source: "type / @type",
+    target: "「未経験可」IT・ものづくり系の公開求人",
+    note: "首都圏中心。インフラ・ヘルプデスク系の未経験募集が一定数。30代向けには「ITに関連する周辺業務経験」を求める案件が多め（2026-05-18 取得）。",
+  },
+];
+
+const realityPoints = [
+  {
+    n: 1,
+    title: "「30代未経験で開発職」は可能だが、ルートが限定される",
+    body: "経済産業省『IT人材需給に関する調査』（2019年）以降、IT人材不足は構造的に続いており、30代未経験を採用する企業は一定数存在します。ただし、主要エージェントの公開求人を眺めると、純粋な開発職（自社開発のフロント／バックエンド）の未経験募集は20代向けが中心で、30代になると『社内SE』『QA／テスター』『インフラ運用』『テクニカルサポート』『SES経由でのアサイン』など、開発周辺ポジションからスタートするルートが現実的な選択肢になります。",
+  },
+  {
+    n: 2,
+    title: "30代前半と30代後半で難度が大きく違う",
+    body: "30〜33歳までは「ポテンシャル枠」として未経験採用枠が残っている案件があります。34〜36歳になると、未経験OK表記の求人でも、書類段階で前職での『近接スキル』（プロジェクト管理経験、データ分析経験、業務系SE的な役割等）が暗黙の前提になっているケースが増えます。37歳以上の完全未経験での開発職転職は、難度がさらに上がる傾向です（出典：主要エージェント公開求人の年齢条件記載のスナップショット、2026-05-18 取得）。",
+  },
+  {
+    n: 3,
+    title: "「100%成功」「絶対転職可能」を謳う情報源は警戒",
+    body: "プログラミングスクールの広告やアフィリエイト記事には、「30代未経験でも100%エンジニアになれる」「絶対転職可能」と断定する表現が散見されますが、これは職業安定法・景品表示法の観点で問題のある表現を含むことがあります。実際の転職成功は、本人の前職スキル・学習投入時間・地域・年齢・希望年収など複数要素に依存し、確率を断定することはできません。",
+  },
+  {
+    n: 4,
+    title: "年収は『一旦下がる』前提で設計するのが現実的",
+    body: "30代未経験で開発職に入る場合、初年度の年収は前職より下がるケースが多い構造です。SES系で年収350〜450万円、社内SE経由で年収400〜500万円スタートが多く、3〜5年でキャッチアップして前職水準に戻す、というキャリア設計が現実的。エージェントから提示されるオファー年収を、市場相場と複数社で比較することが重要になります。",
+  },
+];
+
+const routes = [
+  {
+    title: "ルート1：社内SE・情シスから入る",
+    body: "事業会社の情シス・社内SEは、ヘルプデスクや業務システムの保守運用から始められる職種。完全未経験よりは「前職で業務システムに関わった経験」「Excel／SQL に触れた経験」があると入りやすい傾向。開発スキルを業務時間外で並行学習し、3〜5年で開発寄りに役割をシフトしていくルートが現実的です。",
+  },
+  {
+    title: "ルート2：QA／テストエンジニアから入る",
+    body: "QAエンジニア・テストエンジニアは、開発職と比べて未経験から入りやすいルートの一つ。自動テスト（Playwright / Cypress 等）を学習すれば、テスト自動化の領域でテックリード方向に伸ばすキャリアパスがあります。SES系・受託系で30代未経験募集が一定数。",
+  },
+  {
+    title: "ルート3：インフラ／クラウド運用から入る",
+    body: "AWS / Azure / GCP の認定資格を取得し、インフラ運用ポジションから入るルート。Linux 基礎・ネットワーク基礎・クラウド資格の3点セットがあれば、30代未経験でも応募できる求人が一定数存在します。SRE方向に伸ばせば年収レンジも高くなる傾向。",
+  },
+  {
+    title: "ルート4：SES経由でアサインを積む",
+    body: "SES（システムエンジニアリングサービス）系の会社に未経験入社し、クライアント先で経験を積むルート。年収が低めに始まる・希望と異なる現場にアサインされるリスクがあり、契約条件・アサイン主導権・教育体制を入社前に必ず確認するのが必須。3〜5年で実務経験を蓄えてから自社開発に転職するのが定石的なパス。",
+  },
+];
+
+const agents = [
+  { name: "リクルートエージェント", point: "総合型最大級。未経験OKのIT求人を一括検索する用途として、まず登録すべき1社。", href: "https://www.r-agent.com/", source: "r-agent.com、2026-05-18 取得" },
+  { name: "doda", point: "総合型2番手。エージェントサービスと求人検索を併用できる構造。未経験歓迎タグでの絞り込みが効きやすい。", href: "https://doda.jp/", source: "doda.jp、2026-05-18 取得" },
+  { name: "マイナビIT AGENT", point: "IT特化型。20代後半〜30代前半の未経験〜実務3年クラス向け求人が比較的多い。", href: "https://mynavi-agent.jp/it/", source: "mynavi-agent.jp/it/、2026-05-18 取得" },
+  { name: "レバテックキャリア", point: "経験者向けIT特化だが、市場相場の感覚を掴むためにエージェント面談だけ受ける用途で並行登録の価値あり。", href: "https://career.levtech.jp/", source: "career.levtech.jp、2026-05-18 取得" },
+];
+
+const faq = [
+  {
+    q: "30代後半（35歳以上）の完全未経験でも開発職になれますか？",
+    a: "可能性はゼロではありませんが、年齢が上がるほど未経験OK求人の母数が減るのが公開求人ベースで観測できる傾向です。35歳以上の場合は、純粋な開発職よりも、QA／インフラ運用／社内SE／PdM 補助など、前職スキルが活きる隣接職種から入るルートの方が成功率が上がりやすいと整理できます。",
+  },
+  {
+    q: "プログラミングスクールに通う必要はありますか？",
+    a: "必須ではありません。スクール費用（30〜80万円程度）は短期間で学習効率を上げる選択肢ですが、独学＋ポートフォリオ作成で転職に成功している事例も一定数あります。スクール選定では「転職成功率○○%」表記が景品表示法上の合理的根拠を備えているかを確認するのが重要です。",
+  },
+  {
+    q: "ポートフォリオはどの程度のものを作ればいいですか？",
+    a: "30代未経験の場合、TodoアプリやCRUDのサンプルだけでは差別化が難しいケースが多くあります。前職の業務知識を活かしたWebアプリ（業務改善・社内ツール・実在のニッチ課題を解くツール等）を、技術選定の理由・実装の判断ポイントとともに説明できる状態に仕上げるのが目安。詳細は別記事『30代未経験エンジニア転職のポートフォリオ作り方』で扱っています。",
+  },
+  {
+    q: "未経験OK求人なのに書類で落ちます。何が原因ですか？",
+    a: "『未経験OK』は応募要件であって、書類選考の通過要件ではないことが多い構造です。書類段階では『なぜエンジニアになりたいか』『なぜこの会社か』『前職スキルがどう活きるか』の3点の文章品質と、ポートフォリオの実在性で評価されます。応募社数を増やして母数を確保することも有効です。",
+  },
+];
+
+const breadcrumb = [
+  { name: "トップ", href: "/" },
+  { name: title, href: Astro.url.pathname },
+];
+
+const faqForSchema = faq.map((f) => ({ question: f.q, answer: f.a }));
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedAt={published}
+  updatedAt={updated}
+  articleSection="IT・エンジニア"
+  breadcrumb={breadcrumb}
+  faq={faqForSchema}
+>
+  <article class="prose prose-stone mx-auto max-w-3xl">
+    <div class="not-prose relative mb-8 h-48 sm:h-64 overflow-hidden rounded-2xl bg-gradient-to-br from-stone-200 via-stone-300 to-stone-100 flex items-center justify-center">
+      <img src="/icons/it-engineer.png" alt="ITエンジニア" class="h-28 w-28 sm:h-40 sm:w-40 drop-shadow-md" loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-900/10 to-transparent"></div>
+    </div>
+    <header class="not-prose mb-10 border-b border-stone-200 pb-8">
+      <p class="text-xs font-semibold tracking-[0.18em] text-[var(--color-accent-600)] uppercase">IT / エンジニア / 30代未経験</p>
+      <h1 class="mt-3 font-display text-3xl leading-tight font-bold tracking-tight text-stone-900 sm:text-4xl">{title}</h1>
+      <p class="mt-5 max-w-2xl text-sm leading-7 text-stone-600">{description}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500">
+        <span>公開日：{published}</span>
+        <span>最終更新：{updated}</span>
+        <span class="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-stone-600 uppercase">PR含む</span>
+      </div>
+    </header>
+
+    <section class="mb-12 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-amber-900">
+      <strong>編集方針：</strong>本記事は職業安定法・景品表示法の観点から、「100%成功」「絶対転職可能」等の断定表現を避け、公開求人データで観測できる傾向と現実的なルートを中立に整理します。求人数は時期により変動するため、最新情報は各エージェント公式サイトでご確認ください。
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">主要エージェントの「30代未経験」求人の存在感</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">主要4エージェントで「未経験」「30代」条件を含むIT系公開求人がどの程度あるかの観測結果です。具体的な件数は時期により変動するため、各社で実際の検索条件を試して比較するのが確実です。</p>
+      <div class="mt-6 not-prose overflow-x-auto rounded-2xl border border-stone-200 bg-white">
+        <table class="w-full text-sm">
+          <thead class="bg-stone-50">
+            <tr>
+              <th class="px-4 py-3 text-left font-semibold text-stone-700">求人ソース</th>
+              <th class="px-4 py-3 text-left font-semibold text-stone-700">対象求人</th>
+              <th class="px-4 py-3 text-left font-semibold text-stone-700">観測される傾向</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              jobData.map((row) => (
+                <tr class="border-t border-stone-100">
+                  <td class="px-4 py-3 font-semibold text-stone-900">{row.source}</td>
+                  <td class="px-4 py-3 text-[var(--color-accent-700)] font-semibold text-xs leading-6">{row.target}</td>
+                  <td class="px-4 py-3 text-stone-600 text-xs leading-6">{row.note}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-xs leading-6 text-stone-500">※ 各社の公開求人検索条件を 2026-05-18 にスナップショットした結果。求人数・条件記載は変動します。</p>
+    </section>
+
+    <aside class="not-prose my-8 rounded-xl border-l-4 border-stone-600 bg-stone-50 p-5">
+      <p class="font-bold text-stone-900 flex items-center gap-2">
+        <img src="/icons/tip-bulb.png" alt="ヒント" class="inline-block h-6 w-6 align-middle" /> 編集部のポイント
+      </p>
+      <p class="mt-2 text-sm leading-7 text-stone-700">30代未経験で「純粋な開発職」を狙うより、社内SE・QA・インフラ運用といった開発周辺ポジションから入り、3〜5年で開発寄りに役割をシフトさせるルートの方が現実的な確率で進められます。</p>
+    </aside>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">30代未経験エンジニア転職の4つの現実</h2>
+      <ol class="mt-6 space-y-6">
+        {
+          realityPoints.map((r) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-5">
+              <p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">現実 #{r.n}</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-stone-900">{r.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{r.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">現実的な4ルート</h2>
+      <ol class="mt-6 space-y-6">
+        {
+          routes.map((t, i) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-5">
+              <p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">ルート {i + 1}</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-stone-900">{t.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{t.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <aside class="not-prose my-8 rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+      <p class="font-bold text-stone-900 flex items-center gap-2">
+        <img src="/icons/data-chart.png" alt="データ" class="inline-block h-6 w-6 align-middle" /> データで見ると
+      </p>
+      <p class="mt-2 text-sm leading-7 text-stone-700">経済産業省『IT人材需給に関する調査』（2019年）の試算では、2030年に最大約79万人のIT人材不足が示されました。一方で「30代未経験OK」と明示する開発職求人の母数は、主要エージェント検索結果ベースで20代向けと比べ少ない構造が観測されます（各社公開求人スナップショット 2026-05-18 取得）。</p>
+    </aside>
+
+    <section class="mb-12 rounded-2xl border border-stone-200 bg-stone-50 p-6">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">並行登録すべきエージェント4社</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">30代未経験のIT転職は求人の取りこぼしを減らすことが要。1社では選択肢が偏るため、総合型2社＋IT特化型2社の並行登録が基本構成です。</p>
+      <ul class="mt-5 space-y-3 text-sm leading-7 text-stone-700">
+        {
+          agents.map((a) => (
+            <li>
+              <strong>{a.name}</strong>：{a.point}（出典：
+              <a href={a.href} rel="nofollow sponsored noopener" target="_blank">{a.source.split("、")[0]}</a>
+              {a.source.includes("、") ? "、" + a.source.split("、")[1] : ""}）。
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-5 text-xs leading-6 text-stone-500">
+        ※ 各社のアフィリエイト提携状況により、上記リンクは公式サイトへの直接リンクとアフィリエイトリンクが混在する可能性があります。広告・PR
+        表示の方針は<a href="/pr-disclosure/" class="underline">広告・PR表示</a>をご確認ください。
+      </p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">よくある質問（FAQ）</h2>
+      <div class="mt-6 space-y-5">
+        {
+          faq.map((f) => (
+            <details class="rounded-lg border border-stone-200 bg-white p-5">
+              <summary class="cursor-pointer text-sm font-bold text-stone-900">{f.q}</summary>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="mt-12 border-t border-stone-200 pt-8">
+      <h2 class="font-display text-xl font-bold text-stone-900">関連記事</h2>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する編集部の解説記事です。</p>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        <li>
+          <a href="/articles/engineer-portfolio-30s-howto/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">IT・エンジニア</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">30代エンジニアのポートフォリオの作り方</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">採用担当が見る7つの観点と GitHub の整え方を最短ルートで解説。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/engineer-salary-30s/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">IT・エンジニア</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">30代エンジニアの年収相場</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">役割・技術スタック・業界別レンジと年収アップの現実的ルート4つ。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/levtech-vs-geekly/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">エージェント比較</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">レバテックダイレクト と Geekly どちらが向く？</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">IT・Web エンジニア転職で2社を使い分ける5軸比較。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/web-engineer-jisha-career/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">IT・エンジニア</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">Web 系自社開発エンジニアへの転職</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">SI / SES からの移行戦略と経歴書の書き方・面接の観点4つ。</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <aside class="mt-12 rounded-lg border border-stone-200 bg-stone-50 p-6">
+      <h3 class="text-lg font-bold text-stone-900">Amazon で関連書籍を探す</h3>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する書籍・教材は Amazon でも購入できます。</p>
+      <ul class="mt-4 space-y-2">
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E8%BB%A2%E8%81%B7&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            エンジニア転職本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=IT%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E9%9D%A2%E6%8E%A5&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            ITエンジニア面接対策本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E3%83%9D%E3%83%BC%E3%83%88%E3%83%95%E3%82%A9%E3%83%AA%E3%82%AA+%E6%9C%AC&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            ポートフォリオ作成本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=30%E4%BB%A3+%E8%BB%A2%E8%81%B7&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            30代転職本 →
+          </a>
+        </li>
+      </ul>
+      <p class="mt-4 text-xs text-stone-500">※ Amazon アソシエイトプログラムへの参加サイトとして、商品のリンクから紹介料を受け取ります。</p>
+    </aside>
+
+    <footer class="mt-12 border-t border-stone-200 pt-6 text-xs leading-6 text-stone-500">
+      <p>本記事は編集部が執筆しました。各エージェントの公開情報は 2026-05-18 取得時点のものです。求人数・条件記載は時期により変動するため、最新情報は必ず公式サイトでご確認ください。職業紹介事業の利用にあたっては、各社の利用規約・職業紹介事業許可番号をご確認ください。</p>
+      <p class="mt-2">本記事はアフィリエイトリンク（PR）を含みます。リンク先での申込により当サイトに報酬が発生する場合がありますが、報酬額は順位・推奨内容に影響しません（編集方針：<a href="/about/" class="underline">運営者情報</a>）。</p>
+    </footer>
+  </article>
+</Layout>

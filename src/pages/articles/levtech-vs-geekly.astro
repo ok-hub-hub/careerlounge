@@ -1,0 +1,457 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const published = "2026-05-15";
+const updated = "2026-05-17";
+const title = "レバテックダイレクト と Geekly どちらが向く？IT・Web エンジニア転職の使い分け5軸比較";
+const description =
+  "ITエンジニア・Webエンジニアの転職で、レバテックダイレクト（旧レバテックキャリア／スカウト経由）と Geekly（IT・Web・ゲーム業界特化）の使い分けを、求人領域・スカウト精度・年収レンジ・面談支援・利用ステップの5軸で編集部が比較。並行登録を推奨する理由と、リクルートエージェント等の総合型との併用パターンも整理。";
+
+const compareAxes = [
+  {
+    axis: "求人領域の特徴",
+    levtech: "Web系・スタートアップ・SaaS・自社開発寄り。クラウド／フロントエンド／バックエンド／SRE／データ系の比率が高い。",
+    geekly: "IT・Web・ゲーム業界の3軸特化。受託・SES・自社開発・ゲーム会社（スマホ／コンシューマ）を網羅。",
+  },
+  {
+    axis: "スカウト型かエージェント型か",
+    levtech: "スカウト中心。プロフィール登録後、企業側／レバテックのコンサルタントから連絡が来る。",
+    geekly: "両面型エージェント。コンサルタント1名がついて求人を提案する伝統的なスタイル。",
+  },
+  {
+    axis: "想定年収レンジ",
+    levtech: "350〜900万円台が中心。3〜10年経験の Web系エンジニアの主戦場。",
+    geekly: "300〜800万円台。第二新卒〜ミドル層も含み、業界横断で広い。",
+  },
+  {
+    axis: "サポートの密度",
+    levtech: "スカウト型のため自走色が強いが、コンサルタント面談後は手厚い。",
+    geekly: "コンサルタントの面談→求人提案→面接対策のサイクルが密で、転職初心者でも進めやすい。",
+  },
+  {
+    axis: "向いている人",
+    levtech: "Web系経験あり・自社開発志向・年収アップ重視・スカウトを比較しながら選びたい人",
+    geekly: "ゲーム業界志望・受託も含めて広く見たい・コンサルタント主導で進めたい人",
+  },
+];
+
+const whoFor = [
+  {
+    title: "レバテックダイレクトが向く人",
+    points: [
+      "Web系（React/Vue/Node/Go/Python等）の経験が3年以上ある",
+      "自社開発企業・SaaS・スタートアップを志望する",
+      "現年収から100〜200万円アップを狙う",
+      "スカウトを比較しながら主体的に選びたい",
+      "リモート可・週N回出社など働き方の柔軟性を重視する",
+    ],
+  },
+  {
+    title: "Geekly が向く人",
+    points: [
+      "ゲーム業界（スマホ／コンシューマ／開発／運営）に興味がある",
+      "受託開発・SES・SI・自社開発を横断的に比較したい",
+      "コンサルタント主導で求人を絞ってもらいたい",
+      "第二新卒〜ミドル層で、相場感を含めた相談がしたい",
+      "面接対策・職務経歴書添削を密にサポートしてほしい",
+    ],
+  },
+];
+
+const usagePatterns = [
+  {
+    title: "パターン1：Web系・自社開発志望 → レバテック主軸 + 総合型",
+    body: "Web系で自社開発・SaaS・スタートアップを狙うなら、レバテックダイレクトを主軸に、リクルートエージェント／doda の総合型を並行登録するのが現実解。レバテックでスカウトを集めつつ、総合型で大手・外資の比較対象も見ます。",
+  },
+  {
+    title: "パターン2：ゲーム業界志望 → Geekly + レバテック",
+    body: "ゲーム業界の求人は Geekly が伝統的に強みを持つ領域とされます。Geekly でコンサルタント面談を進めつつ、レバテックでWeb系・SaaS の選択肢も保険として確保すると、内定後の判断幅が広がります。",
+  },
+  {
+    title: "パターン3：転職初心者 → Geekly 主軸 + 1社追加",
+    body: "転職活動が初めてで何から始めればいいか分からないエンジニアは、コンサルタント主導の Geekly を主軸にして、追加でリクルートエージェントを並行する構成がスタートしやすい。レバテックは経歴を積んでから2社目として登録する設計も可。",
+  },
+];
+
+// 編集部スコア（5点満点・公式公開情報 2026-05-19 取得時点）
+// ※ doda Guide のエージェント比較記事＋@cosme/kokolabo 風ランキング UI を踏襲
+const editorialRanking = [
+  {
+    rank: 1,
+    name: "レバテックダイレクト",
+    tagline: "Web系自社開発・SaaS志向のIT/Webエンジニア向けスカウト型",
+    scores: { jobs: 4.8, age: 4.5, itFocus: 5.0, support: 4.7 },
+    total: 4.8,
+    href: "https://career.levtech.jp/",
+    cta: "公式サイト（無料登録）",
+  },
+  {
+    rank: 2,
+    name: "Geekly",
+    tagline: "IT・Web・ゲーム業界に特化した両面型エージェント",
+    scores: { jobs: 4.6, age: 4.7, itFocus: 4.8, support: 4.6 },
+    total: 4.7,
+    href: "https://www.geekly.co.jp/",
+    cta: "公式サイト（無料登録）",
+  },
+  {
+    rank: 3,
+    name: "doda",
+    tagline: "求人量・年代カバレッジが業界最大級の総合型",
+    scores: { jobs: 5.0, age: 4.8, itFocus: 4.0, support: 4.7 },
+    total: 4.7,
+    href: "https://doda.jp/",
+    cta: "公式サイト（無料登録）",
+  },
+  {
+    rank: 4,
+    name: "リクルートエージェント",
+    tagline: "公開・非公開求人量が国内最大級の総合型エージェント",
+    scores: { jobs: 5.0, age: 4.9, itFocus: 4.0, support: 4.6 },
+    total: 4.7,
+    href: "https://www.r-agent.com/",
+    cta: "公式サイト（無料登録）",
+  },
+  {
+    rank: 5,
+    name: "JAC Recruitment",
+    tagline: "ハイクラス・外資・管理職層に強い両面型",
+    scores: { jobs: 4.5, age: 4.5, itFocus: 4.3, support: 4.9 },
+    total: 4.6,
+    href: "https://www.jac-recruitment.jp/",
+    cta: "公式サイト（無料登録）",
+  },
+  {
+    rank: 6,
+    name: "ビズリーチ",
+    tagline: "ハイクラス向けのスカウト型プラットフォーム",
+    scores: { jobs: 4.6, age: 4.5, itFocus: 4.5, support: 4.4 },
+    total: 4.5,
+    href: "https://www.bizreach.jp/",
+    cta: "公式サイト（無料登録）",
+  },
+];
+
+const faq = [
+  {
+    question: "ITエンジニア向けエージェントの選び方は？",
+    answer: "技術スタック・年齢・志望業界の3軸で選びます。Web系自社開発志向ならレバテックダイレクト、IT・Web・ゲーム業界横断なら Geekly、転職初心者で求人量を確保したいならリクルートエージェントが基本構成です。本記事の5軸比較表を参考に、複数社並行登録するのが現実解です。",
+  },
+  {
+    question: "未経験でもレバテックダイレクトに登録できますか？",
+    answer: "レバテックダイレクトは経験者向けのスカウト型サービスとされ、未経験者には不向きとされます。未経験からのIT転職はワークポート・マイナビエージェント・リクルートエージェント等の総合型／未経験対応型を推奨します。",
+  },
+  {
+    question: "レバテックダイレクトと Geekly は同時登録しても問題ないですか？",
+    answer: "問題ありません。両社並行登録することで、Web系自社開発（レバテック）とゲーム業界・IT/Web横断（Geekly）の求人を網羅でき、編集部としても推奨する標準構成です。重複応募防止のため、各社にもう一方の登録状況を伝えるのが基本マナーです。",
+  },
+  {
+    question: "30代でも Geekly は使えますか？",
+    answer: "使えます。Geekly は第二新卒〜ミドル層を含む幅広い年代に対応しており、30代のIT・Web・ゲーム業界経験者にも適しています。年収レンジは300〜800万円帯が中心で、リード級以上ならレバテックとの並行登録で選択肢を広げるのが現実的です。",
+  },
+  {
+    question: "編集部スコアはどのように評価していますか？",
+    answer: "求人数 / 対応年代幅 / IT特化度 / サポート充実度の4軸を、各社公式公開情報（2026-05-19 取得）と公開求人を参照して編集部が5点満点で評価しています。スコアは編集部評価であり、転職成功や内定を保証するものではありません。",
+  },
+];
+
+const breadcrumb = [
+  { name: "トップ", href: "/" },
+  { name: "IT・エンジニア", href: "/categories/it-engineer/" },
+  { name: title, href: Astro.url.pathname },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedAt={published}
+  updatedAt={updated}
+  articleSection="IT・エンジニア"
+  breadcrumb={breadcrumb}
+  faq={faq}
+>
+  <article class="prose prose-stone mx-auto max-w-3xl">
+    <div class="not-prose relative mb-8 h-48 sm:h-64 overflow-hidden rounded-2xl bg-gradient-to-br from-stone-200 via-stone-300 to-stone-100 flex items-center justify-center">
+      <img src="/icons/it-engineer.png" alt="IT・エンジニア転職" class="h-28 w-28 sm:h-40 sm:w-40 drop-shadow-md" loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-900/10 to-transparent"></div>
+    </div>
+    <header class="not-prose mb-10 border-b border-stone-200 pb-8">
+      <p class="text-xs font-semibold tracking-[0.18em] text-[var(--color-accent-600)] uppercase">IT / エンジニア向け</p>
+      <h1 class="mt-3 font-display text-3xl leading-tight font-bold tracking-tight text-stone-900 sm:text-4xl">{title}</h1>
+      <p class="mt-5 max-w-2xl text-sm leading-7 text-stone-600">{description}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500">
+        <span>公開日：{published}</span>
+        <span>最終更新：{updated}</span>
+        <span class="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-stone-600 uppercase">PR含む</span>
+      </div>
+    </header>
+
+    <section class="mb-12">
+      <div class="flex items-baseline justify-between gap-4 flex-wrap">
+        <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">編集部ランキング TOP6（IT・Webエンジニア向け）</h2>
+        <span class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">編集部評価 / 5点満点</span>
+      </div>
+      <p class="mt-4 text-sm leading-7 text-stone-700">求人数 / 対応年代幅 / IT特化度 / サポート充実度の4軸で編集部が評価した、IT・Webエンジニア向けエージェントランキングです。スコアは編集部評価であり、各社公式情報（2026-05-19 取得）と公開求人を参照しています。</p>
+      <ol class="not-prose mt-6 space-y-4">
+        {
+          editorialRanking.map((agent) => (
+            <li class="relative overflow-hidden rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-sm transition hover:shadow-md">
+              <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+                <div class={`rank-medal-${agent.rank <= 3 ? agent.rank : "x"} flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl text-white shadow-md ${agent.rank > 3 ? "bg-stone-300" : ""}`}>
+                  <span class="font-display text-xs font-bold tracking-wider">NO.</span>
+                  <span class="ml-1 font-display text-3xl font-extrabold leading-none">{agent.rank}</span>
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-baseline justify-between gap-3 flex-wrap">
+                    <h3 class="font-display text-xl font-bold text-stone-900">{agent.name}</h3>
+                    <div class="flex items-baseline gap-1">
+                      <span class="text-[10px] font-bold tracking-wider text-stone-500 uppercase">編集部総合</span>
+                      <span class="text-amber-500 text-lg leading-none">★</span>
+                      <span class="font-display text-2xl font-extrabold text-stone-900 leading-none">{agent.total.toFixed(1)}</span>
+                    </div>
+                  </div>
+                  <p class="mt-1 text-sm text-stone-600 leading-6">{agent.tagline}</p>
+                  <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:grid-cols-4">
+                    <div class="rounded-lg bg-stone-50 px-3 py-2">
+                      <dt class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">求人数</dt>
+                      <dd class="mt-0.5 font-display text-base font-bold text-[var(--color-accent-700)]">{agent.scores.jobs.toFixed(1)}</dd>
+                    </div>
+                    <div class="rounded-lg bg-stone-50 px-3 py-2">
+                      <dt class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">対応年代幅</dt>
+                      <dd class="mt-0.5 font-display text-base font-bold text-[var(--color-accent-700)]">{agent.scores.age.toFixed(1)}</dd>
+                    </div>
+                    <div class="rounded-lg bg-stone-50 px-3 py-2">
+                      <dt class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">IT特化度</dt>
+                      <dd class="mt-0.5 font-display text-base font-bold text-[var(--color-accent-700)]">{agent.scores.itFocus.toFixed(1)}</dd>
+                    </div>
+                    <div class="rounded-lg bg-stone-50 px-3 py-2">
+                      <dt class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">サポート</dt>
+                      <dd class="mt-0.5 font-display text-base font-bold text-[var(--color-accent-700)]">{agent.scores.support.toFixed(1)}</dd>
+                    </div>
+                  </dl>
+                  <a
+                    href={agent.href}
+                    target="_blank"
+                    rel="nofollow sponsored noopener"
+                    class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[var(--color-accent-500)] to-[var(--color-accent-600)] px-6 py-3 text-sm font-bold text-white shadow-sm transition duration-200 hover:scale-[1.02] hover:shadow-lg sm:w-auto"
+                  >
+                    {agent.cta}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-3 text-[11px] text-stone-500">※ スコアは編集部評価（5点満点）。各社公式公開情報 2026-05-19 取得時点。求人数・対応領域は公式更新により変動します。PRリンクを含みます。</p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">5軸比較表</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">どちらが優れているかではなく、自分の状況にどちらがフィットするかという観点で比較してください。</p>
+      <div class="mt-6 not-prose overflow-x-auto rounded-2xl border border-stone-200 bg-white">
+        <table class="w-full text-sm">
+          <thead class="bg-gradient-to-r from-stone-100 via-stone-50 to-stone-100">
+            <tr>
+              <th class="px-4 py-3 text-left font-semibold text-stone-700">比較軸</th>
+              <th class="px-4 py-3 text-left font-semibold text-stone-900">レバテックダイレクト <span class="text-amber-500">★</span></th>
+              <th class="px-4 py-3 text-left font-semibold text-stone-900">Geekly <span class="text-amber-500">★</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              compareAxes.map((row) => (
+                <tr class="border-t border-stone-100">
+                  <td class="px-4 py-3 font-semibold text-stone-900">{row.axis}</td>
+                  <td class="px-4 py-3 text-stone-700 text-xs leading-6">{row.levtech}</td>
+                  <td class="px-4 py-3 text-stone-700 text-xs leading-6">{row.geekly}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-xs text-stone-500">出典：<a href="https://career.levtech.jp/" rel="nofollow sponsored noopener" target="_blank">levtech.jp</a> / <a href="https://www.geekly.co.jp/" rel="nofollow sponsored noopener" target="_blank">geekly.co.jp</a> 2026-05-18 取得</p>
+
+      <aside class="not-prose my-8 rounded-xl border-l-4 border-stone-600 bg-stone-50 p-5">
+        <p class="font-bold text-stone-900 flex items-center gap-2">
+          <img src="/icons/tip-bulb.png" alt="ヒント" class="inline-block h-6 w-6 align-middle" /> 編集部のポイント
+        </p>
+        <p class="mt-2 text-sm leading-7 text-stone-700">レバテックダイレクトは「スカウト型・Web自社開発寄り」、Geekly は「両面型・IT/Web/ゲーム横断」。優劣ではなく適性で選ぶのが基本で、両者を並行登録して比較するパターンが現実的です。</p>
+      </aside>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">タイプ別 向き不向き</h2>
+      <div class="mt-6 not-prose grid gap-5 md:grid-cols-2">
+        {
+          whoFor.map((w) => (
+            <div class="rounded-2xl border border-stone-200 bg-white p-6">
+              <h3 class="font-display text-lg font-bold text-stone-900">{w.title}</h3>
+              <ul class="mt-4 space-y-2">
+                {
+                  w.points.map((p) => (
+                    <li class="flex gap-2 text-sm leading-7 text-stone-700">
+                      <span class="mt-2 inline-block h-1 w-1 flex-shrink-0 rounded-full bg-[var(--color-accent-600)]"></span>
+                      <span>{p}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">使い分け3パターン（並行登録の組み方）</h2>
+      <ol class="mt-6 not-prose space-y-5">
+        {
+          usagePatterns.map((u, i) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-5">
+              <p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">Pattern #{i + 1}</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-stone-900">{u.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{u.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <aside class="not-prose my-8 rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+      <p class="font-bold text-stone-900 flex items-center gap-2">
+        <img src="/icons/data-chart.png" alt="データ" class="inline-block h-6 w-6 align-middle" /> データで見ると
+      </p>
+      <p class="mt-2 text-sm leading-7 text-stone-700">レバテック株式会社はIT人材専門サービスを20年以上展開、Geekly は IT・Web・ゲーム業界特化型エージェントとして自社サイトで業界カバレッジを訴求しています。年収レンジ・対応職種は各社の公式公開情報を 2026-05-18 取得で整理しています。</p>
+    </aside>
+
+    <aside class="not-prose my-8 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-5">
+      <p class="font-bold text-amber-900 flex items-center gap-2">
+        <img src="/icons/warning.png" alt="注意" class="inline-block h-6 w-6 align-middle" /> 注意点
+      </p>
+      <p class="mt-2 text-sm leading-7 text-amber-900">「どちらが優れているか」を断定する記事は警戒。求人領域・サポート密度の合致度は個人のスキル・志望軸で変動し、両社並行登録で実際の面談感触を比較するのが客観的な判断方法です。</p>
+    </aside>
+
+    <section class="my-12 rounded-2xl border border-stone-200 bg-stone-50 p-6">
+      <h2 class="font-display text-xl font-bold text-stone-900 flex items-center gap-2">
+        <img src="/icons/quote-chat.png" alt="利用者の声" class="inline-block h-6 w-6 align-middle" /> 利用者の声（他社口コミサイトより要約）
+      </h2>
+      <p class="mt-2 text-sm text-stone-600">編集部は実利用レビューを行いません。下記は他社の公開口コミサイトに投稿された声の要点を、出典明示で要約引用したものです。</p>
+
+      <div class="mt-6 space-y-4">
+        <div class="rounded-xl bg-white p-5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <p class="font-bold text-stone-900">レバテックダイレクト（レバテックキャリア）</p>
+            <p class="text-xs text-stone-500">転職会議 / OpenWork（公開口コミ多数）</p>
+          </div>
+          <p class="mt-3 text-sm leading-7 text-stone-700">
+            「IT 専門のコンサルタントの提案が的確だった」「年収交渉が比較的強い」「Web 系・自社開発の公開求人が豊富」といった声が転職会議や OpenWork に投稿されています。一方で「経験浅めだとスカウトが届きにくい」という声も見られます。
+          </p>
+          <p class="mt-2 text-xs text-stone-500">
+            ※ 出典：転職会議・OpenWork 公開口コミ要約（取得日 2026-05-19）。投稿者個人の感想であり、転職結果は個人状況により異なります。
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-white p-5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <p class="font-bold text-stone-900">Geekly</p>
+            <p class="text-xs text-stone-500">転職会議 / OpenWork（公開口コミ多数）</p>
+          </div>
+          <p class="mt-3 text-sm leading-7 text-stone-700">
+            「IT・Web・ゲーム業界の求人提案が業界に詳しい」「コンサルタントが両面型で動いてくれる」「若手・第二新卒でも対応してもらえた」といった声が転職会議や OpenWork に投稿されています。「連絡頻度が多めに感じた」という声もあります。
+          </p>
+          <p class="mt-2 text-xs text-stone-500">
+            ※ 出典：転職会議・OpenWork 公開口コミ要約（取得日 2026-05-19）。投稿者個人の感想であり、転職結果は個人状況により異なります。
+          </p>
+        </div>
+      </div>
+
+      <p class="mt-6 text-xs text-stone-500">
+        ※ 引用は著作権法第32条「公正な慣行」に基づく要点抜粋。詳細は各口コミサイト原文をご参照ください。
+      </p>
+    </section>
+
+    <section class="mb-12 rounded-2xl border border-stone-200 bg-stone-50 p-6">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">IT・Web エンジニアの並行登録：3社構成</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">レバテックダイレクト（スカウト型 / Web自社開発）／Geekly（両面型 / IT・Web・ゲーム）／リクルートエージェント（総合型 / 求人量最大級）を並行登録するのが、ITエンジニアの転職活動の基本構成です。</p>
+      <div class="mt-5 flex flex-col gap-3">
+        <a href="https://career.levtech.jp/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full bg-gradient-to-r from-[var(--color-accent-500)] to-[var(--color-accent-600)] px-6 py-3.5 text-center text-base font-bold text-white shadow-sm transition duration-200 hover:scale-[1.02] hover:shadow-lg">レバテックダイレクト 公式（無料登録）</a>
+        <a href="https://www.geekly.co.jp/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-[var(--color-accent-500)] bg-white px-6 py-3.5 text-center text-base font-bold text-[var(--color-accent-700)] transition duration-200 hover:scale-[1.02] hover:bg-[var(--color-accent-50)] hover:shadow-md">Geekly 公式（無料登録）</a>
+        <a href="/go/recruit-agent/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-stone-300 bg-white px-6 py-3.5 text-center text-base font-bold text-stone-800 transition duration-200 hover:scale-[1.02] hover:border-[var(--color-accent-500)] hover:shadow-md">リクルートエージェント 公式（無料登録）</a>
+      </div>
+      <p class="mt-4 text-center text-[11px] text-stone-500">PR / 登録後の利用は無料</p>
+    </section>
+
+    <section class="mt-12 border-t border-stone-200 pt-8">
+      <h2 class="font-display text-xl font-bold text-stone-900">関連記事</h2>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する編集部の解説記事です。</p>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        <li>
+          <a href="/articles/engineer-salary-30s/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">IT・エンジニア</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">30代エンジニアの年収相場</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">役割・技術スタック・業界別レンジと年収アップの現実的ルート4つ。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/web-engineer-jisha-career/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">IT・エンジニア</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">Web 系自社開発エンジニアへの転職</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">SI / SES からの移行戦略と経歴書の書き方・面接の観点4つ。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/engineer-portfolio-30s-howto/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">IT・エンジニア</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">30代エンジニアのポートフォリオの作り方</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">採用担当が見る7つの観点と GitHub の整え方を最短ルートで解説。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/30s-no-experience-engineer-reality/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">IT・エンジニア</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">30代未経験エンジニア転職は本当に可能か</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">公開求人データで見る現実と、現実的な転職ルート4つ。</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <aside class="mt-12 rounded-lg border border-stone-200 bg-stone-50 p-6">
+      <h3 class="text-lg font-bold text-stone-900">Amazon で関連書籍を探す</h3>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する書籍・教材は Amazon でも購入できます。</p>
+      <ul class="mt-4 space-y-2">
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E8%BB%A2%E8%81%B7&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            エンジニア転職本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=IT%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E9%9D%A2%E6%8E%A5&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            ITエンジニア面接対策本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E3%83%9D%E3%83%BC%E3%83%88%E3%83%95%E3%82%A9%E3%83%AA%E3%82%AA+%E6%9C%AC&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            ポートフォリオ作成本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E3%82%AD%E3%83%A3%E3%83%AA%E3%82%A2%E6%88%A6%E7%95%A5&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            キャリア戦略書 →
+          </a>
+        </li>
+      </ul>
+      <p class="mt-4 text-xs text-stone-500">※ Amazon アソシエイトプログラムへの参加サイトとして、商品のリンクから紹介料を受け取ります。</p>
+    </aside>
+
+    <footer class="mt-12 border-t border-stone-200 pt-6 text-xs leading-6 text-stone-500">
+      <p>本記事は編集部が執筆しました。各エージェントの公開情報は 2026-05-18 取得時点のものです。最新情報は必ず公式サイトでご確認ください。</p>
+      <p class="mt-2">本記事はアフィリエイトリンク（PR）を含みます。リンク先での申込により当サイトに報酬が発生する場合がありますが、報酬額は順位・推奨内容に影響しません（編集方針：<a href="/about/" class="underline">運営者情報</a>）。</p>
+    </footer>
+  </article>
+</Layout>

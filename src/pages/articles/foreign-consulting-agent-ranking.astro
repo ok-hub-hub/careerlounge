@@ -1,0 +1,285 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const published = "2026-05-19";
+const updated = "2026-05-19";
+const title = "外資・コンサル 転職エージェント おすすめ ランキング｜編集部選定 TOP5（2026年版）";
+const description =
+  "外資系企業・コンサルティングファームへの転職に強いエージェントを「外資/コンサル特化度 / 英語サポート / ハイクラス求人 / バイリンガル」の4軸で編集部が比較。JAC Recruitment・エンワールド・ロバート・ウォルターズ・リクルートダイレクトスカウト・コンコードを編集部スコア5点満点でランキング化し、外資/戦略コンサル/総合コンサル/ポストコンサル別ルートも整理しています。";
+
+const editorialRanking = [
+  {
+    rank: 1,
+    name: "JAC Recruitment",
+    tagline: "外資・ハイクラス特化の最大手。両面型でコンサル業界にも強い",
+    scores: { focus: 5.0, english: 4.7, highclass: 5.0, bilingual: 4.8 },
+    total: 4.9,
+    href: "https://www.jac-recruitment.jp/",
+    cta: "公式サイト（無料登録）",
+  },
+  {
+    rank: 2,
+    name: "エンワールド・ジャパン",
+    tagline: "エン・ジャパン傘下の外資系特化。マネージャー・ディレクター層に強み",
+    scores: { focus: 4.9, english: 5.0, highclass: 4.8, bilingual: 5.0 },
+    total: 4.9,
+    href: "https://www.enworld.com/",
+    cta: "公式サイト（無料登録）",
+  },
+  {
+    rank: 3,
+    name: "ロバート・ウォルターズ",
+    tagline: "英国発の外資系総合人材紹介。ハイクラス・外資系求人に強み（バイリンガル前提）",
+    scores: { focus: 4.9, english: 5.0, highclass: 4.8, bilingual: 5.0 },
+    total: 4.9,
+    href: "https://www.robertwalters.co.jp/",
+    cta: "公式サイト（無料登録）",
+  },
+  {
+    rank: 4,
+    name: "リクルートダイレクトスカウト",
+    tagline: "リクルート運営のスカウト型。年収800万以上のコンサル求人に幅",
+    scores: { focus: 4.5, english: 4.5, highclass: 4.9, bilingual: 4.5 },
+    total: 4.6,
+    href: "https://directscout.recruit.co.jp/",
+    cta: "公式サイト（無料登録）",
+  },
+  {
+    rank: 5,
+    name: "コンコードエグゼクティブグループ",
+    tagline: "戦略コンサル・ポストコンサル特化のエグゼクティブ向けエージェント",
+    scores: { focus: 5.0, english: 4.6, highclass: 4.8, bilingual: 4.5 },
+    total: 4.7,
+    href: "https://career.concords.co.jp/",
+    cta: "公式サイト（無料登録）",
+  },
+];
+
+const careerRoutes = [
+  {
+    title: "ルート1：日系大手 → 外資系企業（同職種）",
+    body: "業務知見を活かして外資系の同職種ポジションに移るルート。JAC Recruitment・ロバート・ウォルターズが該当求人を保有しており、英語力TOEIC 700〜800ライン以上が一つの目安です。",
+  },
+  {
+    title: "ルート2：事業会社 → 戦略/総合コンサルティングファーム",
+    body: "ポテンシャル採用（〜30代前半）または専門領域経験者として、戦略系・総合系コンサルへ転身するルート。コンコードエグゼクティブグループ・JAC Recruitmentが現実的な選択肢です。",
+  },
+  {
+    title: "ルート3：コンサルファーム → 事業会社マネジメント（ポストコンサル）",
+    body: "コンサル経験者が事業会社のマネジメント職に移るルート。リクルートダイレクトスカウト・コンコードが該当求人を多く扱い、年収レンジは1,000万円〜1,800万円が中心。",
+  },
+  {
+    title: "ルート4：バックオフィス → 外資系バイリンガルポジション",
+    body: "経理・人事・法務などのバックオフィス職で外資系企業に移るルート。エンワールド・ロバート・ウォルターズが英語使用バックオフィス職を多く保有しています。",
+  },
+];
+
+const faq = [
+  {
+    question: "外資・コンサル転職エージェントは何社登録すべきですか？",
+    answer: "求人量を確保するため、編集部としては2〜3社の並行登録を推奨します。特化型のJAC Recruitment・エンワールドまたはロバート・ウォルターズに加え、求人量の幅を確保するためリクルートダイレクトスカウトを組み合わせる構成が現実的です。",
+  },
+  {
+    question: "外資系転職にはどれくらいの英語力が必要ですか？",
+    answer: "ポジションによって大きく異なります。バックオフィス職ならTOEIC 700〜800ライン、コンサル・営業職なら800〜900ライン、エグゼクティブクラスならビジネス流暢レベルが目安です。エンワールド・ロバート・ウォルターズのキャリア面談で個別確認が可能です。",
+  },
+  {
+    question: "未経験からコンサルティングファームに転職できますか？",
+    answer: "20代後半までのポテンシャル採用、または専門領域（金融・IT・製造業など）の業界経験者として中途入社するルートがあります。コンコードエグゼクティブグループが該当求人を多く扱いますが、「絶対に未経験OK」と断定する情報は警戒すべきで、ファームごとの採用基準で個別変動します。",
+  },
+  {
+    question: "外資・コンサルの年収レンジはどれくらいですか？",
+    answer: "外資系マネージャー層で1,000〜1,500万円、コンサルマネージャーで1,200〜2,000万円、ポストコンサル事業会社マネジメントで1,000〜1,800万円が公開エージェントのレンジ目安です。実際の年収はポジション特性で個別変動します（個別確認推奨）。",
+  },
+  {
+    question: "編集部スコアはどう評価していますか？",
+    answer: "外資/コンサル特化度 / 英語サポート / ハイクラス求人 / バイリンガルの4軸を、各社公式公開情報（2026-05-19 取得）を参照して編集部が5点満点で評価しています。スコアは編集部評価であり、転職成功や内定を保証するものではありません。",
+  },
+];
+
+const breadcrumb = [
+  { name: "トップ", href: "/" },
+  { name: "外資・コンサル転職", href: "/" },
+  { name: title, href: Astro.url.pathname },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedAt={published}
+  updatedAt={updated}
+  articleSection="外資・コンサル転職"
+  breadcrumb={breadcrumb}
+  faq={faq}
+>
+  <article class="prose prose-stone mx-auto max-w-3xl">
+    <div class="not-prose relative mb-8 h-48 sm:h-64 overflow-hidden rounded-2xl bg-gradient-to-br from-sky-200 via-cyan-100 to-stone-100 flex items-center justify-center">
+      <img src="/icons/foreign-consulting.png" alt="外資・コンサル転職" class="h-28 w-28 sm:h-40 sm:w-40 drop-shadow-md" loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-900/10 to-transparent"></div>
+    </div>
+    <header class="not-prose mb-10 border-b border-stone-200 pb-8">
+      <p class="text-xs font-semibold tracking-[0.18em] text-[var(--color-accent-600)] uppercase">外資 / コンサル / ハイクラス転職</p>
+      <h1 class="mt-3 font-display text-3xl leading-tight font-bold tracking-tight text-stone-900 sm:text-4xl">{title}</h1>
+      <p class="mt-5 max-w-2xl text-sm leading-7 text-stone-600">{description}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500">
+        <span>公開日：{published}</span>
+        <span>最終更新：{updated}</span>
+        <span class="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-stone-600 uppercase">PR含む</span>
+      </div>
+    </header>
+
+    <section class="mb-12">
+      <div class="flex items-baseline justify-between gap-4 flex-wrap">
+        <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">編集部ランキング TOP5（外資・コンサル 転職エージェント）</h2>
+        <span class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">編集部評価 / 5点満点</span>
+      </div>
+      <p class="mt-4 text-sm leading-7 text-stone-700">外資/コンサル特化度 / 英語サポート / ハイクラス求人 / バイリンガルの4軸で編集部が評価しました。スコアは編集部評価であり、各社公式公開情報（2026-05-19 取得）を参照しています。</p>
+      <ol class="not-prose mt-6 space-y-4">
+        {
+          editorialRanking.map((agent) => (
+            <li class="relative overflow-hidden rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-sm transition hover:shadow-md">
+              <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+                <div class={`flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl text-white shadow-md ${agent.rank === 1 ? "bg-gradient-to-br from-amber-400 to-amber-600" : agent.rank === 2 ? "bg-gradient-to-br from-stone-400 to-stone-500" : agent.rank === 3 ? "bg-gradient-to-br from-amber-700 to-amber-800" : "bg-stone-300"}`}>
+                  <span class="font-display text-xs font-bold tracking-wider">NO.</span>
+                  <span class="ml-1 font-display text-3xl font-extrabold leading-none">{agent.rank}</span>
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-baseline justify-between gap-3 flex-wrap">
+                    <h3 class="font-display text-xl font-bold text-stone-900">{agent.name}</h3>
+                    <div class="flex items-baseline gap-1">
+                      <span class="text-[10px] font-bold tracking-wider text-stone-500 uppercase">編集部総合</span>
+                      <span class="text-amber-500 text-lg leading-none">★</span>
+                      <span class="font-display text-2xl font-extrabold text-stone-900 leading-none">{agent.total.toFixed(1)}</span>
+                    </div>
+                  </div>
+                  <p class="mt-1 text-sm text-stone-600 leading-6">{agent.tagline}</p>
+                  <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:grid-cols-4">
+                    <div class="rounded-lg bg-stone-50 px-3 py-2">
+                      <dt class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">外資/コンサル特化</dt>
+                      <dd class="mt-0.5 font-display text-base font-bold text-[var(--color-accent-700)]">{agent.scores.focus.toFixed(1)}</dd>
+                    </div>
+                    <div class="rounded-lg bg-stone-50 px-3 py-2">
+                      <dt class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">英語サポート</dt>
+                      <dd class="mt-0.5 font-display text-base font-bold text-[var(--color-accent-700)]">{agent.scores.english.toFixed(1)}</dd>
+                    </div>
+                    <div class="rounded-lg bg-stone-50 px-3 py-2">
+                      <dt class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">ハイクラス求人</dt>
+                      <dd class="mt-0.5 font-display text-base font-bold text-[var(--color-accent-700)]">{agent.scores.highclass.toFixed(1)}</dd>
+                    </div>
+                    <div class="rounded-lg bg-stone-50 px-3 py-2">
+                      <dt class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">バイリンガル</dt>
+                      <dd class="mt-0.5 font-display text-base font-bold text-[var(--color-accent-700)]">{agent.scores.bilingual.toFixed(1)}</dd>
+                    </div>
+                  </dl>
+                  <a
+                    href={agent.href}
+                    target="_blank"
+                    rel="nofollow sponsored noopener"
+                    class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[var(--color-accent-500)] to-[var(--color-accent-600)] px-6 py-3 text-sm font-bold text-white shadow-sm transition duration-200 hover:scale-[1.02] hover:shadow-lg sm:w-auto"
+                  >
+                    {agent.cta}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-3 text-[11px] text-stone-500">※ スコアは編集部評価（5点満点）。各社公式公開情報 2026-05-19 取得時点。求人数・対応領域は公式更新により変動します。PRリンクを含みます。</p>
+    </section>
+
+    <aside class="not-prose my-8 rounded-xl border-l-4 border-sky-500 bg-sky-50 p-5">
+      <p class="font-bold text-sky-900 flex items-center gap-2">
+        <img src="/icons/tip-bulb.png" alt="ヒント" class="inline-block h-6 w-6 align-middle" /> 編集部のポイント
+      </p>
+      <p class="mt-2 text-sm leading-7 text-sky-900">外資・コンサル転職では、外資特化のJAC Recruitment／エンワールド／ロバート・ウォルターズ＋スカウト型のリクルートダイレクトスカウトの3社並行登録が、編集部が推奨する標準構成です。戦略コンサル志望ならコンコードを追加。</p>
+    </aside>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">外資・コンサルの転職ルート4つ</h2>
+      <ol class="mt-6 not-prose space-y-5">
+        {
+          careerRoutes.map((r, i) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-5">
+              <p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">Route #{i + 1}</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-stone-900">{r.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{r.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <aside class="not-prose my-8 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-5">
+      <p class="font-bold text-amber-900 flex items-center gap-2">
+        <img src="/icons/warning.png" alt="注意" class="inline-block h-6 w-6 align-middle" /> 注意点
+      </p>
+      <p class="mt-2 text-sm leading-7 text-amber-900">「外資系なら絶対に年収2倍」「100%コンサル内定」を断定する情報は職業安定法・景品表示法のリスクがあり警戒すべきです。外資・コンサル転職の難易度は英語力・専門性・年代で個別変動します。</p>
+    </aside>
+
+    <section class="mb-12 rounded-2xl border border-stone-200 bg-stone-50 p-6">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">外資・コンサル 転職の標準構成：3社並行登録</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">外資特化型＋スカウト型の組み合わせで、選択肢の幅を最大化するのが現実解です。</p>
+      <div class="mt-5 flex flex-col gap-3">
+        <a href="/go/jac-recruitment/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full bg-gradient-to-r from-[var(--color-accent-500)] to-[var(--color-accent-600)] px-6 py-3.5 text-center text-base font-bold text-white shadow-sm transition duration-200 hover:scale-[1.02] hover:shadow-lg">JAC Recruitment 公式（無料登録）</a>
+        <a href="/go/enworld/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-[var(--color-accent-500)] bg-white px-6 py-3.5 text-center text-base font-bold text-[var(--color-accent-700)] transition duration-200 hover:scale-[1.02] hover:bg-[var(--color-accent-50)] hover:shadow-md">エンワールド・ジャパン 公式（無料登録）</a>
+        <a href="/go/direct-scout/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full border border-stone-300 bg-white px-6 py-3.5 text-center text-base font-bold text-stone-800 transition duration-200 hover:scale-[1.02] hover:border-[var(--color-accent-500)] hover:shadow-md">リクルートダイレクトスカウト 公式（無料登録）</a>
+      </div>
+      <p class="mt-4 text-center text-[11px] text-stone-500">PR / 登録後の利用は無料</p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">よくある質問（FAQ）</h2>
+      <div class="mt-6 not-prose space-y-4">
+        {
+          faq.map((q) => (
+            <details class="rounded-xl border border-stone-200 bg-white p-5 transition hover:border-stone-400">
+              <summary class="cursor-pointer font-display text-base font-bold text-stone-900">{q.question}</summary>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{q.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="mt-12 border-t border-stone-200 pt-8">
+      <h2 class="font-display text-xl font-bold text-stone-900">関連記事</h2>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する編集部の解説記事です。</p>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        <li>
+          <a href="/articles/foreign-company-english-30s/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">外資・英語</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">外資転職に必要な英語力（30代）</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">職種別の必要英語ラインと特化エージェントの使い分け。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/jac-30s-no-experience/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">JAC・30代</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">JAC Recruitment は30代未経験でも使える？</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">ハイクラス特化の構造と代替エージェント。</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <aside class="mt-12 rounded-lg border border-stone-200 bg-stone-50 p-6">
+      <h3 class="text-lg font-bold text-stone-900">Amazon で関連書籍を探す</h3>
+      <p class="mt-2 text-sm text-stone-600">外資・コンサル転職に関する書籍は Amazon でも購入できます。</p>
+      <ul class="mt-4 space-y-2">
+        <li><a href="https://www.amazon.co.jp/s?k=%E5%A4%96%E8%B3%87+%E8%BB%A2%E8%81%B7&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">外資 転職本 →</a></li>
+        <li><a href="https://www.amazon.co.jp/s?k=%E3%82%B3%E3%83%B3%E3%82%B5%E3%83%AB+%E8%BB%A2%E8%81%B7&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">コンサル 転職本 →</a></li>
+        <li><a href="https://www.amazon.co.jp/s?k=%E3%82%B1%E3%83%BC%E3%82%B9%E9%9D%A2%E6%8E%A5&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">ケース面接対策本 →</a></li>
+      </ul>
+      <p class="mt-4 text-xs text-stone-500">※ Amazon アソシエイトプログラムへの参加サイトとして、商品のリンクから紹介料を受け取ります。</p>
+    </aside>
+
+    <footer class="mt-12 border-t border-stone-200 pt-6 text-xs leading-6 text-stone-500">
+      <p>本記事は編集部が執筆しました。各エージェントの公開情報は 2026-05-19 取得時点のものです。最新情報は必ず公式サイトでご確認ください。</p>
+      <p class="mt-2">本記事はアフィリエイトリンク（PR）を含みます。リンク先での申込により当サイトに報酬が発生する場合がありますが、報酬額は順位・推奨内容に影響しません（編集方針：<a href="/about/" class="underline">運営者情報</a>）。</p>
+    </footer>
+  </article>
+</Layout>

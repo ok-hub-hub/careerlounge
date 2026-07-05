@@ -1,0 +1,315 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const published = "2026-05-08";
+const updated = "2026-05-18";
+const title = "外資系転職で英語スキルが不要な職種・必要な職種｜日本法人の実態と職種別の判断軸";
+const description =
+  "外資系企業でも、職種・ポジション・所属する組織レイヤーによって必要な英語レベルは大きく異なります。日本法人内に閉じた営業職・現地法人型コンサル・ホスピタリティ系など『英語ほぼ不要』のポジションと、本社直結・グローバルチーム所属の『英語必須』ポジションを職種別に整理しました。";
+
+const englishLow = [
+  {
+    role: "日本市場担当のフィールド営業（B2B / B2C）",
+    desc: "外資メーカー・外資FMCG・外資医療機器の日本法人で、日本企業向けの営業を担当するポジション。顧客は100%日本企業、商談は全て日本語。本社レポートも、マネージャー経由で英語化される構造になっている会社が多く、メンバー級の営業は英語実務がほぼ発生しない傾向。",
+    rare: "週次レポートの数値入力・タイトル英訳程度",
+  },
+  {
+    role: "コンサル現地法人の日本市場担当（一部のチーム）",
+    desc: "外資系コンサルファームでも、日本企業のローカル案件チームに配属されるアナリストクラスは、日本人クライアントとの会話・日本語資料作成が業務の中心。グローバル案件や海外オフィス連携プロジェクトにアサインされない限り、英語使用頻度は限定的なケースがある。",
+    rare: "週次ミーティングの一部・社内ツールの英語UI",
+  },
+  {
+    role: "外資系ホスピタリティ（ホテル・小売）の現場職",
+    desc: "外資系ホテル・ラグジュアリーブランドの店舗スタッフ・現場マネージャーは、顧客接客が日本語中心で英語は補助的。海外旅行客対応で簡単な英会話レベルが望まれる程度。マネージャー層に上がるとレポート業務で英語使用比率が上がる構造。",
+    rare: "海外旅行客接客の挨拶・定型英会話",
+  },
+  {
+    role: "外資系メーカーの製造・品質保証（工場勤務）",
+    desc: "外資系メーカーの日本工場勤務（製造・品質管理・生産技術）は、業務の大半が日本語。本社監査時・グローバル品質会議時のみ英語が必要だが、年数回〜十数回の頻度で、通訳付き運用も一般的。",
+    rare: "本社監査対応・グローバル品質会議",
+  },
+  {
+    role: "日本市場特化の管理部門（経理・労務・総務の一部）",
+    desc: "外資系日本法人の経理・労務・総務でも、日本の税務・労働法対応に特化した役割は日本語業務が中心。ただしマネージャー以上に上がると本社レポートが急に英語化するため、メンバー→マネージャー昇格時に英語ハードルが現れるのが定型パターン。",
+    rare: "月次レポートの英語フィールド・本社からの問い合わせメール",
+  },
+];
+
+const englishHigh = [
+  {
+    role: "本社直結のテックポジション（ソフトウェアエンジニア・SRE）",
+    desc: "外資テック大手の日本オフィスにあるエンジニアリングチームは、コードレビュー・Slack コミュニケーション・GitHub Issues がすべて英語。海外チームとの非同期コラボレーションが日常で、英語のリーディング・ライティングは Stand-up やプロジェクト会議で日々使われる。",
+    level: "Reading 8〜9、Speaking 6〜7（CEFR 換算）",
+  },
+  {
+    role: "グローバルマーケティング・プロダクトマーケティング",
+    desc: "本社マーケチームとの連携、ローカライズ戦略の議論、グローバルキャンペーンへの参加など、英語での企画・交渉・プレゼンが日常業務。日本市場の意見を本社にプレゼンして予算を取りに行く場面で、英語の説得力が直接的に成果に影響する。",
+    level: "TOEIC 900+ / IELTS 7.0+ 相当",
+  },
+  {
+    role: "外資金融（投資銀行・運用会社）のフロント・ミドル",
+    desc: "海外オフィスとの取引フロー、グローバル顧客への対応、本社へのレポーティングのいずれも英語。電話会議・即興でのプレゼン・複雑な交渉まで含むため、ビジネス英語に加えてマネジメント英語まで求められる。30代未経験で入れる難度の業種ではない。",
+    level: "ネイティブ近接（IELTS 7.5+ 相当）",
+  },
+  {
+    role: "戦略コンサル・経営コンサル（グローバル案件アサイン）",
+    desc: "クライアントの海外戦略支援・PMI（M&A 後統合）プロジェクト・グローバルベンチマーク案件のメンバーは、ネイティブ英語でのプレゼン・複数国メンバーとの議論・経営層への英語報告まで全部含まれる。コンサル新卒入社で2年目以降にグローバル案件アサインされるパス。",
+    level: "ネイティブ近接、口頭交渉力必須",
+  },
+  {
+    role: "外資テック・SaaSのカスタマーサクセス（グローバル顧客担当）",
+    desc: "日系大企業の海外子会社や、グローバル運用される SaaS のカスタマーサクセス担当は、顧客側の海外担当者と直接英語でやり取り。導入支援・拡張提案・更新交渉まで英語で完結する案件は、ビジネス英語＋プロダクト理解＋顧客対応力の3点セットが求められる。",
+    level: "TOEIC 850+ + 口頭運用力",
+  },
+];
+
+const judgmentAxis = [
+  {
+    n: 1,
+    title: "軸1：所属チームのレポートライン",
+    body: "上司・チームメンバーが日本人だけのチームか、海外メンバーが混ざるチームかで英語使用頻度は劇的に変わります。求人票で『チーム構成』『レポートライン』を確認するか、エージェントに『このポジションのチーム内で英語使用比率はどのくらいか』と直接質問するのが、判断材料を得る最短ルートです。",
+  },
+  {
+    n: 2,
+    title: "軸2：日本市場向け業務か、グローバル業務か",
+    body: "「日本のお客様にのみ売る」ポジションは英語使用頻度が低く、「グローバル顧客を相手にする」「グローバル案件チームに入る」ポジションは英語必須。求人票の業務内容で『日本市場担当』『日本のお客様向け』と明記されていれば、英語比率が低めと判断できるシグナルです。",
+  },
+  {
+    n: 3,
+    title: "軸3：メンバー級か、マネージャー以上か",
+    body: "外資系日本法人では、メンバー級は日本語で完結する役割があっても、マネージャー以上に上がると本社レポート・本社ミーティング参加が必須化する構造があります。『英語不要』で入っても、昇格時に英語ハードルが現れることを前提に、入社後の英語学習計画を持っておくのが定石です。",
+  },
+  {
+    n: 4,
+    title: "軸4：所属する組織の本社所在地",
+    body: "アメリカ本社・ヨーロッパ本社・アジア本社で英語の使われ方が違います。アジア本社（シンガポール／香港）の場合、英語が共通言語ではあっても、ネイティブ英語の前提が緩めなことが多い構造。ヨーロッパ本社（ドイツ・フランス系）はビジネス英語の運用に寛容な傾向があるとされます。",
+  },
+];
+
+const agents = [
+  { name: "JAC Recruitment", point: "外資系・グローバルポジションに伝統的に強い両面型エージェント。職種別の英語要求レベルの実態を把握している担当者が多い。", href: "https://www.jac-recruitment.jp/", source: "jac-recruitment.jp、2026-05-18 取得" },
+  { name: "Michael Page Japan", point: "イギリス発祥の外資ハイクラス特化。「英語不要の外資系」案件の取り扱いも一定数あり。", href: "https://www.michaelpage.co.jp/", source: "michaelpage.co.jp、2026-05-18 取得" },
+  { name: "ロバート・ウォルターズ", point: "英国系・バイリンガル人材特化。英語レベル別の求人マッピングを依頼しやすい。", href: "https://www.robertwalters.co.jp/", source: "robertwalters.co.jp、2026-05-18 取得" },
+  { name: "リクルートエージェント", point: "総合型最大級。外資系日本法人の求人数が業界最大級で、英語不要のローカルポジションも幅広く扱う。", href: "https://www.r-agent.com/", source: "r-agent.com、2026-05-18 取得" },
+];
+
+const faq = [
+  {
+    q: "TOEIC 500点台でも外資系に入れる職種はありますか？",
+    a: "あります。外資メーカー・FMCG・ホスピタリティの日本市場担当営業や、製造・品質管理など、日本語業務が中心のポジションは TOEIC 500点台でも応募できる求人が一定数存在します。ただし、応募要件として TOEIC 600点以上を明示する企業も多いため、求人ごとに確認が必要です。",
+  },
+  {
+    q: "「英語不要」で入った後、昇格で英語が必要になりませんか？",
+    a: "多くの外資系日本法人で、メンバー級は日本語完結でもマネージャー以上は本社レポート・本社ミーティングが必須化する構造があります。入社時点で英語不要でも、3〜5年後の昇格を見据えると英語学習の継続が現実的です。「英語不要」を恒久的な前提にせず、入社後の学習計画を持つのが定石です。",
+  },
+  {
+    q: "外資系の年収は英語必須ポジションの方が高いですか？",
+    a: "傾向としては、本社直結・グローバル案件アサインのポジションは年収レンジが高い構造があります。一方、日本市場特化の営業・管理部門は日系大手と同程度〜やや高い水準が多く、『外資系＝必ず高年収』ではありません。職種別レンジを OfferDB や転職エージェントで個別に確認するのが現実的です。",
+  },
+  {
+    q: "30代未経験で外資系に行くなら、英語不要ポジションを狙うべきですか？",
+    a: "30代で英語ゼロからの外資転職を狙う場合、英語不要の日本市場特化ポジションから入り、3〜5年で英語使用ポジションに横スライドするステップ型ルートが現実的です。いきなりグローバル案件にアサインされるポジションを狙うのは、英語投入時間とキャリアコストが大きいため、計画的な設計が必要です。",
+  },
+];
+
+const breadcrumb = [
+  { name: "トップ", href: "/" },
+  { name: title, href: Astro.url.pathname },
+];
+
+const faqForSchema = faq.map((f) => ({ question: f.q, answer: f.a }));
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedAt={published}
+  updatedAt={updated}
+  articleSection="ハイクラス転職"
+  breadcrumb={breadcrumb}
+  faq={faqForSchema}
+>
+  <article class="prose prose-stone mx-auto max-w-3xl">
+    <div class="not-prose relative mb-8 h-48 sm:h-64 overflow-hidden rounded-2xl bg-gradient-to-br from-stone-200 via-stone-300 to-stone-100 flex items-center justify-center">
+      <img src="/icons/foreign-consulting.png" alt="外資転職 英語必須" class="h-28 w-28 sm:h-40 sm:w-40 drop-shadow-md" loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-900/10 to-transparent"></div>
+    </div>
+    <header class="not-prose mb-10 border-b border-stone-200 pb-8">
+      <p class="text-xs font-semibold tracking-[0.18em] text-[var(--color-accent-600)] uppercase">外資転職 / 職種別</p>
+      <h1 class="mt-3 font-display text-3xl leading-tight font-bold tracking-tight text-stone-900 sm:text-4xl">{title}</h1>
+      <p class="mt-5 max-w-2xl text-sm leading-7 text-stone-600">{description}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500">
+        <span>公開日：{published}</span>
+        <span>最終更新：{updated}</span>
+        <span class="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-stone-600 uppercase">PR含む</span>
+      </div>
+    </header>
+
+    <section class="mb-12 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-amber-900">
+      <strong>編集方針：</strong>本記事は「外資 = 全部高英語」「外資 = 英語不要」のような断定を避け、職種・所属レイヤー・本社所在地など複数の判断軸で英語使用実態を整理します。各企業・ポジションの実際の英語使用比率は、応募前にエージェント・面接で個別確認することを推奨します。
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">英語スキルがほぼ不要な外資系ポジション 5つ</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">外資系日本法人の中でも、日本市場・日本語業務に閉じたポジションは一定数あります。下記は職種別に観測される傾向です。</p>
+      <aside class="not-prose my-6 rounded-xl border-l-4 border-stone-600 bg-stone-50 p-5">
+        <p class="font-bold text-stone-900 flex items-center gap-2">
+          <img src="/icons/tip-bulb.png" alt="ヒント" class="inline-block h-6 w-6 align-middle" /> 編集部のポイント
+        </p>
+        <p class="mt-2 text-sm leading-7 text-stone-700">「英語不要の外資」は「メンバー級＋日本市場担当＋アジア本社」の組み合わせで成立しやすい構造。マネージャー昇格や本社案件アサインで英語ハードルが現れる点は、入社前から織り込んでおくのが定石。</p>
+      </aside>
+      <ol class="mt-6 space-y-5">
+        {
+          englishLow.map((r) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-5">
+              <h3 class="font-display text-lg font-bold text-stone-900">{r.role}</h3>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{r.desc}</p>
+              <p class="mt-2 text-xs leading-6 text-stone-500"><strong>英語が使われる例外</strong>：{r.rare}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">英語が必須の外資系ポジション 5つ</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">本社直結・グローバル業務・複数国メンバーとの協働を伴うポジションは、英語が日常業務の中核に位置します。</p>
+      <ol class="mt-6 space-y-5">
+        {
+          englishHigh.map((r) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-5">
+              <h3 class="font-display text-lg font-bold text-stone-900">{r.role}</h3>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{r.desc}</p>
+              <p class="mt-2 text-xs leading-6 text-stone-500"><strong>必要レベル目安</strong>：{r.level}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">「英語の必要性」を判断する4つの軸</h2>
+      <ol class="mt-6 space-y-6">
+        {
+          judgmentAxis.map((r) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-5">
+              <p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">軸 #{r.n}</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-stone-900">{r.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{r.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <aside class="not-prose my-8 rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+      <p class="font-bold text-stone-900 flex items-center gap-2">
+        <img src="/icons/data-chart.png" alt="データ" class="inline-block h-6 w-6 align-middle" /> データで見ると
+      </p>
+      <p class="mt-2 text-sm leading-7 text-stone-700">外資特化エージェント（JAC・Michael Page・Robert Walters）は職種別・英語レベル別に求人マッピング情報を保有しており、求職者からの「このポジションの英語使用比率」のヒアリングに対応しています（各社公式 2026-05-18 取得）。求人票だけでは判断できない実態を担当者経由で確認するのが効率的です。</p>
+    </aside>
+
+    <section class="mb-12 rounded-2xl border border-stone-200 bg-stone-50 p-6">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">外資転職に強いエージェント4社</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">英語使用比率の実態は、エージェント担当者に直接ヒアリングするのが最も精度の高い情報源です。下記4社の並行登録が基本構成。</p>
+      <ul class="mt-5 space-y-3 text-sm leading-7 text-stone-700">
+        {
+          agents.map((a) => (
+            <li>
+              <strong>{a.name}</strong>：{a.point}（出典：
+              <a href={a.href} rel="nofollow sponsored noopener" target="_blank">{a.source.split("、")[0]}</a>
+              {a.source.includes("、") ? "、" + a.source.split("、")[1] : ""}）。
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-5 text-xs leading-6 text-stone-500">
+        ※ 各社のアフィリエイト提携状況により、上記リンクは公式サイトへの直接リンクとアフィリエイトリンクが混在する可能性があります。広告・PR
+        表示の方針は<a href="/pr-disclosure/" class="underline">広告・PR表示</a>をご確認ください。
+      </p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">よくある質問（FAQ）</h2>
+      <div class="mt-6 space-y-5">
+        {
+          faq.map((f) => (
+            <details class="rounded-lg border border-stone-200 bg-white p-5">
+              <summary class="cursor-pointer text-sm font-bold text-stone-900">{f.q}</summary>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="mt-12 border-t border-stone-200 pt-8">
+      <h2 class="font-display text-xl font-bold text-stone-900">関連記事</h2>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する編集部の解説記事です。</p>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        <li>
+          <a href="/articles/foreign-company-english-30s/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">外資転職</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">外資転職に必要な英語力は？30代の現実ライン</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">TOEIC スコアだけでは測れない外資面接の実英語力ラインを整理。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/jac-30s-no-experience/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">ハイクラス転職</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">JAC Recruitment は30代未経験でも使える？</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">JAC の構造的な向き不向きと、未経験者向け代替エージェントを整理。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/bizreach-resume-rejected/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">ハイクラス転職</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">ビズリーチ レジュメ 落ちる 5つの理由</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">書類選考で詰まる人のレジュメ典型パターンと改善策を5項目で解説。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/doda-job-listings-how-to-read/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">求人票の読み方</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">doda の求人票はどう読む？8つのチェックポイント</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">年収レンジ・職務内容・福利厚生から読み取る求人票の読解術。</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <aside class="mt-12 rounded-lg border border-stone-200 bg-stone-50 p-6">
+      <h3 class="text-lg font-bold text-stone-900">Amazon で関連書籍を探す</h3>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する書籍・教材は Amazon でも購入できます。</p>
+      <ul class="mt-4 space-y-2">
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E5%A4%96%E8%B3%87+%E8%BB%A2%E8%81%B7&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            外資転職本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E8%8B%B1%E8%AA%9E+%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            ビジネス英語本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E8%8B%B1%E8%AA%9E%E9%9D%A2%E6%8E%A5&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            英語面接対策本 →
+          </a>
+        </li>
+        <li>
+          <a href="https://www.amazon.co.jp/s?k=%E3%83%8F%E3%82%A4%E3%82%AF%E3%83%A9%E3%82%B9%E8%BB%A2%E8%81%B7&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">
+            ハイクラス転職本 →
+          </a>
+        </li>
+      </ul>
+      <p class="mt-4 text-xs text-stone-500">※ Amazon アソシエイトプログラムへの参加サイトとして、商品のリンクから紹介料を受け取ります。</p>
+    </aside>
+
+    <footer class="mt-12 border-t border-stone-200 pt-6 text-xs leading-6 text-stone-500">
+      <p>本記事は編集部が執筆しました。各エージェントの公開情報は 2026-05-18 取得時点のものです。最新情報は必ず公式サイトでご確認ください。各企業・ポジションの実際の英語使用比率は、応募前にエージェント・面接でご確認ください。</p>
+      <p class="mt-2">本記事はアフィリエイトリンク（PR）を含みます。リンク先での申込により当サイトに報酬が発生する場合がありますが、報酬額は順位・推奨内容に影響しません（編集方針：<a href="/about/" class="underline">運営者情報</a>）。</p>
+    </footer>
+  </article>
+</Layout>

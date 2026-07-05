@@ -3,13 +3,18 @@ import { SITE, NAV } from "../config";
 const pathname = Astro.url.pathname;
 ---
 
-<header class="sticky top-0 z-20 border-b border-stone-200 bg-white/85 backdrop-blur">
-  <div class="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-    <a href="/" class="flex items-baseline gap-2">
-      <span class="text-xl font-bold tracking-tight text-[var(--color-brand-600)]">{SITE.name}</span>
-      <span class="hidden text-xs text-stone-500 sm:inline">転職UGC</span>
+<header class="sticky top-0 z-30 border-b border-stone-200/80 bg-white/90 backdrop-blur-md">
+  <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+    <a href="/" class="group flex flex-col leading-none">
+      <span class="font-display text-xl font-bold tracking-tight text-[var(--color-brand-800)] transition group-hover:text-[var(--color-brand-600)] sm:text-2xl">
+        {SITE.name}
+      </span>
+      <span class="mt-1 hidden text-[10px] font-semibold tracking-[0.18em] text-[var(--color-accent-700)] uppercase sm:block">
+        Career Media
+      </span>
     </a>
-    <nav aria-label="グローバルナビゲーション" class="flex items-center gap-1 text-sm sm:gap-3">
+
+    <nav aria-label="グローバルナビゲーション" class="flex items-center gap-1 text-sm sm:gap-2">
       {
         NAV.map(item => {
           const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -17,10 +22,10 @@ const pathname = Astro.url.pathname;
             <a
               href={item.href}
               class:list={[
-                "rounded px-2 py-1 transition",
+                "rounded-full px-3 py-1.5 transition",
                 active
-                  ? "text-[var(--color-brand-600)] font-semibold"
-                  : "text-stone-600 hover:text-[var(--color-brand-600)]",
+                  ? "bg-[var(--color-brand-50)] font-semibold text-[var(--color-brand-700)]"
+                  : "text-stone-600 hover:bg-stone-100 hover:text-[var(--color-brand-700)]",
               ]}
             >
               {item.label}

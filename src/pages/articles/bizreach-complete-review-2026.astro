@@ -1,0 +1,306 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const published = "2026-05-25";
+const updated = "2026-05-25";
+const title = "ビズリーチ 完全レビュー｜年収750万以上ハイクラス層のスカウト型【2026】";
+const description =
+  "ビズリーチを編集部が完全レビュー。公開求人約16万件（ヘッドハンター経由）・年収750万以上のハイクラス層向けスカウト型サービスを、強み・弱み・料金・口コミ・向く人を公式公開情報（2026-05-19 取得）ベースで整理します。";
+
+const summary = {
+  jobs: "公開求人 約16万件（ヘッドハンター経由）",
+  area: "年収750万以上ハイクラス層、全国・外資",
+  support: "ヘッドハンター直接スカウト型",
+  fee: "無料会員 / プレミアム会員 月¥5,500（税込・公式取得日 2026-05-19）",
+  operator: "株式会社ビズリーチ",
+  official: "https://www.bizreach.jp/",
+  acquired: "2026-05-19",
+};
+
+const strengths = [
+  {
+    title: "ヘッドハンターからの直接スカウト",
+    body: "登録した職務経歴書を見たヘッドハンター・採用企業から直接スカウトが届く構造です。エージェント任せではなく、市場価値の高い候補者ほどスカウト密度が上がりやすい設計になっています（公式説明より）。",
+  },
+  {
+    title: "年収交渉力・条件交渉に強い",
+    body: "ハイクラス求人を専門に扱うヘッドハンターが在籍するため、年収レンジ・役職・条件交渉の経験が豊富という声が口コミでも見られます。年収750万円以上の経営層・管理職案件を中心に扱います。",
+  },
+  {
+    title: "外資・経営層・グローバル案件の取り扱い",
+    body: "外資系企業・経営層クラスのポジションをカバーする案件が多く、JAC リクルートメントと並んで外資領域でも実績があります。",
+  },
+];
+
+const weaknesses = [
+  {
+    title: "プレミアム会員は有料（月¥5,500・税込）",
+    body: "公式公開情報（2026-05-19 取得）ベースで、プレミアム会員は月額¥5,500（税込）です。無料会員でも基本機能は利用できますが、プレミアム求人の閲覧・応募などに制限があります。料金は公式の変動可能性があるため、必ず公式ページで最新情報をご確認ください。",
+  },
+  {
+    title: "20代・若手層は利用ハードルが高い",
+    body: "ハイクラス層をターゲットとしているため、20代前半・社会人経験の浅い層はスカウト密度が低くなる傾向があります。20代・第二新卒層はマイナビエージェント・リクルートエージェント等が現実的です。",
+  },
+];
+
+const reviews = [
+  {
+    source: "OpenWork / 転職会議 / みん評（公開口コミ）",
+    body: "「想定外の高年収企業からスカウトが届いた」「ヘッドハンターの市場理解が深く、転職市場での自分のポジションが客観的に分かった」「経営層案件の幅が広い」という声が見られます。一方「プレミアム会員の月額がやや高めに感じた」「希望と合致しないスカウトもそれなりに届く」という声もあります。",
+  },
+];
+
+const fitFor = [
+  "年収750万円以上のハイクラス層",
+  "経営層・管理職・専門職クラスの転職を視野に入れている層",
+  "外資・グローバル案件の打診も受けたい層",
+  "市場価値を客観的に測りたい層（スカウト密度＝市場価値の目安として）",
+];
+
+const notFitFor = [
+  "20代・若手層の初めての転職活動（マイナビエージェント等が向きやすい）",
+  "年収レンジ400〜600万円台の標準層（リクルートエージェント・doda 等が向きやすい）",
+  "1人の担当アドバイザーと深く伴走したい層（ビズリーチはスカウト型）",
+];
+
+const flow = [
+  { step: 1, title: "公式サイトから無料登録", body: "職務経歴書を入力します。職歴の解像度がスカウト密度を左右する設計です（約30〜60分目安）。" },
+  { step: 2, title: "プロフィール審査", body: "ハイクラス層向けサービスのため、登録情報の審査があります（通常数日以内）。" },
+  { step: 3, title: "ヘッドハンター・採用企業からのスカウト受領", body: "プロフィールを見たヘッドハンター・採用企業から直接スカウトが届きます。" },
+  { step: 4, title: "気になるスカウトに返信・面談", body: "気になる案件はヘッドハンター or 採用企業と直接やり取りし、面談に進みます。" },
+  { step: 5, title: "面接・内定・条件交渉", body: "ヘッドハンター経由の場合は条件交渉までヘッドハンターが伴走します。" },
+];
+
+const faq = [
+  {
+    question: "ビズリーチは本当にハイクラス向けですか？",
+    answer: "公式は「年収750万円以上を含むハイクラス向けスカウト型」と位置づけており、登録時の審査もあります。ただし職務経歴・スキルにより20代後半〜30代でも登録される事例があります（公式：https://www.bizreach.jp/ 2026-05-19 取得）。",
+  },
+  {
+    question: "無料会員とプレミアム会員の違いは？",
+    answer: "無料会員はスカウト受信・閲覧が基本機能、プレミアム会員（月¥5,500・税込／2026-05-19 取得時点）はプレミアム求人の閲覧・直接応募・全スカウト返信などが追加されます。料金体系は変更されることがあるため、必ず公式の最新情報を確認してください。",
+  },
+  {
+    question: "スカウトが届かない場合はどうすれば？",
+    answer: "職務経歴書の情報量・キーワード密度がスカウト到達数に直結する設計です。担当業務・成果数値・使用ツール等を具体的に記載することで、ヘッドハンターの検索ヒット率が上がる傾向にあります。",
+  },
+  {
+    question: "他のエージェントと併用しても問題ないですか？",
+    answer: "問題ありません。ビズリーチで市場価値の感覚をつかみつつ、JAC リクルートメントで外資特化案件、リクルートエージェントで広い求人をカバーするなど、目的別の併用が現実的です。",
+  },
+  {
+    question: "在職中でも使えますか？",
+    answer: "可能です。スカウト型のため、自分から積極的に活動しなくても市場価値の打診を受けられる構造です。在職中でも市場観測の目的で登録するケースも多く見られます。",
+  },
+];
+
+const breadcrumb = [
+  { name: "トップ", href: "/" },
+  { name: "転職エージェント比較", href: "/" },
+  { name: title, href: Astro.url.pathname },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedAt={published}
+  updatedAt={updated}
+  articleSection="転職エージェント比較"
+  breadcrumb={breadcrumb}
+  faq={faq}
+>
+  <article class="prose prose-stone mx-auto max-w-3xl">
+    <div class="not-prose relative mb-8 h-48 sm:h-64 overflow-hidden rounded-2xl bg-gradient-to-br from-violet-200 via-purple-100 to-stone-100 flex items-center justify-center">
+      <img src="/icons/high-income.png" alt="ビズリーチ ハイクラス転職" class="h-28 w-28 sm:h-40 sm:w-40 drop-shadow-md" loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-900/10 to-transparent"></div>
+    </div>
+
+    <header class="not-prose mb-10 border-b border-stone-200 pb-8">
+      <p class="text-xs font-semibold tracking-[0.18em] text-[var(--color-accent-600)] uppercase">転職エージェント / 完全レビュー / ビズリーチ</p>
+      <h1 class="mt-3 font-display text-3xl leading-tight font-bold tracking-tight text-stone-900 sm:text-4xl">{title}</h1>
+      <p class="mt-5 max-w-2xl text-sm leading-7 text-stone-600">{description}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500">
+        <span>公開日：{published}</span>
+        <span>最終更新：{updated}</span>
+        <span class="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-stone-600 uppercase">PR含む</span>
+      </div>
+    </header>
+
+    <aside class="not-prose my-8 rounded-xl border-l-4 border-violet-500 bg-violet-50 p-5">
+      <p class="font-bold text-violet-900 flex items-center gap-2">
+        <img src="/icons/tip-bulb.png" alt="早見表" class="inline-block h-6 w-6 align-middle" /> 1分でわかる早見表
+      </p>
+      <dl class="mt-3 grid gap-2 text-sm text-violet-900 sm:grid-cols-2">
+        <div><dt class="inline font-semibold">公開求人数：</dt><dd class="inline">{summary.jobs}</dd></div>
+        <div><dt class="inline font-semibold">対応領域：</dt><dd class="inline">{summary.area}</dd></div>
+        <div><dt class="inline font-semibold">サポート：</dt><dd class="inline">{summary.support}</dd></div>
+        <div><dt class="inline font-semibold">料金：</dt><dd class="inline">{summary.fee}</dd></div>
+        <div><dt class="inline font-semibold">運営：</dt><dd class="inline">{summary.operator}</dd></div>
+        <div><dt class="inline font-semibold">公式：</dt><dd class="inline">{summary.official}</dd></div>
+      </dl>
+      <p class="mt-3 text-xs text-violet-800">※ 公式公開情報 {summary.acquired} 取得時点。料金は変更されることがあるため、最新情報は公式サイトで必ず確認してください。</p>
+    </aside>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">公開求人数・対応領域</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">
+        ビズリーチは公開求人約16万件（ヘッドハンター経由）規模のハイクラス層向けスカウト型転職サービスです（2026-05-19 取得）。年収750万円以上の層をメインターゲットに、経営層・管理職・専門職・外資ポジションをカバーします。運営は株式会社ビズリーチ。
+      </p>
+      <p class="mt-3 text-sm leading-7 text-stone-700">
+        他社のエージェント型と異なり、登録した職務経歴書を見たヘッドハンター・採用企業から直接スカウトが届く構造です。
+      </p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">サポート体制・面談スタイル</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">
+        スカウト型のため、登録後にエージェント側から面談を持ちかけられる形式ではありません。気になるヘッドハンター・採用企業からのスカウトに返信し、個別面談へ進む流れになります。年収レンジ・役職交渉に強いヘッドハンターが多く在籍します。
+      </p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">編集部が整理する強み</h2>
+      <ol class="mt-6 not-prose space-y-5">
+        {strengths.map((s, i) => (
+          <li class="rounded-xl border border-stone-200 bg-white p-5">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-violet-700 uppercase">Strength #{i + 1}</p>
+            <h3 class="mt-2 font-display text-lg font-bold text-stone-900">{s.title}</h3>
+            <p class="mt-3 text-sm leading-7 text-stone-700">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">編集部が整理する弱み（公平な目線で）</h2>
+      <ol class="mt-6 not-prose space-y-5">
+        {weaknesses.map((w, i) => (
+          <li class="rounded-xl border border-amber-200 bg-amber-50/50 p-5">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-amber-700 uppercase">Weakness #{i + 1}</p>
+            <h3 class="mt-2 font-display text-lg font-bold text-stone-900">{w.title}</h3>
+            <p class="mt-3 text-sm leading-7 text-stone-700">{w.body}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="my-12 rounded-2xl border border-stone-200 bg-stone-50 p-6">
+      <h2 class="font-display text-xl font-bold text-stone-900 flex items-center gap-2">
+        <img src="/icons/quote-chat.png" alt="利用者の声" class="inline-block h-6 w-6 align-middle" /> 利用者の声（他社口コミサイトより要約）
+      </h2>
+      <p class="mt-2 text-sm text-stone-600">編集部は実利用レビューを行いません。下記は他社の公開口コミサイトに投稿された声の要点を、出典明示で要約引用したものです。</p>
+
+      {reviews.map((r) => (
+        <div class="mt-6 rounded-xl bg-white p-5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <p class="font-bold text-stone-900">ビズリーチ</p>
+            <p class="text-xs text-stone-500">{r.source}</p>
+          </div>
+          <p class="mt-3 text-sm leading-7 text-stone-700">{r.body}</p>
+          <p class="mt-2 text-xs text-stone-500">
+            ※ 出典：OpenWork・転職会議・みん評 公開口コミ要約（取得日 2026-05-19）。投稿者個人の感想であり、転職結果は個人状況により異なります。
+          </p>
+        </div>
+      ))}
+
+      <p class="mt-6 text-xs text-stone-500">
+        ※ 引用は著作権法第32条「公正な慣行」に基づく要点抜粋。詳細は各口コミサイト原文をご参照ください。
+      </p>
+    </section>
+
+    <section class="mb-12 grid gap-6 sm:grid-cols-2">
+      <div class="rounded-2xl border border-violet-200 bg-violet-50/40 p-5">
+        <h3 class="font-display text-lg font-bold text-violet-900">向く人</h3>
+        <ul class="mt-3 space-y-2 text-sm leading-7 text-violet-900">
+          {fitFor.map((f) => <li class="flex gap-2"><span class="text-violet-600">✓</span><span>{f}</span></li>)}
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-stone-200 bg-white p-5">
+        <h3 class="font-display text-lg font-bold text-stone-900">向かない人</h3>
+        <ul class="mt-3 space-y-2 text-sm leading-7 text-stone-700">
+          {notFitFor.map((f) => <li class="flex gap-2"><span class="text-stone-400">×</span><span>{f}</span></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">登録から内定までの流れ</h2>
+      <ol class="mt-6 not-prose space-y-4">
+        {flow.map((s) => (
+          <li class="rounded-xl border border-stone-200 bg-white p-5">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-500 uppercase">Step {s.step}</p>
+            <h3 class="mt-2 font-display text-base font-bold text-stone-900">{s.title}</h3>
+            <p class="mt-2 text-sm leading-7 text-stone-700">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <aside class="not-prose my-8 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-5">
+      <p class="font-bold text-amber-900 flex items-center gap-2">
+        <img src="/icons/warning.png" alt="注意" class="inline-block h-6 w-6 align-middle" /> 注意点
+      </p>
+      <p class="mt-2 text-sm leading-7 text-amber-900">「100%年収アップ」「絶対ハイクラス転職成功」を断定する情報は職業安定法・景品表示法のリスクがあり警戒すべきです。スカウト密度・年収交渉結果は個人スキル・経験・市場環境で大きく変動します。</p>
+    </aside>
+
+    <section class="mb-12">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">よくある質問（FAQ）</h2>
+      <div class="mt-6 not-prose space-y-4">
+        {faq.map((q) => (
+          <details class="rounded-xl border border-stone-200 bg-white p-5 transition hover:border-stone-400">
+            <summary class="cursor-pointer font-display text-base font-bold text-stone-900">{q.question}</summary>
+            <p class="mt-3 text-sm leading-7 text-stone-700">{q.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-12 rounded-2xl border border-stone-200 bg-stone-50 p-6">
+      <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">ビズリーチを試してみる</h2>
+      <p class="mt-4 text-sm leading-7 text-stone-700">登録は無料です。ハイクラス層向けスカウト型として、自分の市場価値を客観的に測れます。</p>
+      <div class="mt-5 flex flex-col gap-3">
+        <a href="/go/bizreach/" target="_blank" rel="nofollow sponsored noopener" class="rounded-full bg-gradient-to-r from-[var(--color-accent-500)] to-[var(--color-accent-600)] px-6 py-3.5 text-center text-base font-bold text-white shadow-sm transition duration-200 hover:scale-[1.02] hover:shadow-lg">ビズリーチ 公式サイトで無料登録する</a>
+      </div>
+      <p class="mt-4 text-center text-[11px] text-stone-500">PR / 無料会員登録は無料・プレミアム会員は月¥5,500（税込・2026-05-19 取得）</p>
+    </section>
+
+    <section class="mt-12 border-t border-stone-200 pt-8">
+      <h2 class="font-display text-xl font-bold text-stone-900">関連記事</h2>
+      <p class="mt-2 text-sm text-stone-600">本記事のテーマに関連する編集部の解説記事です。</p>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        <li>
+          <a href="/articles/bizreach-resume-rejected/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">ビズリーチ 活用</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">ビズリーチ 職務経歴書 審査落ち対策</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">プロフィール審査落ちを防ぐ書き方を編集部が解説。</p>
+          </a>
+        </li>
+        <li>
+          <a href="/articles/jac-recruitment-complete-review-2026/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-stone-500">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-stone-600 uppercase">外資・グローバル</p>
+            <h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-stone-700">JAC リクルートメント 完全レビュー</h3>
+            <p class="mt-2 text-xs leading-6 text-stone-600">外資・ハイクラス両面型エージェントを編集部が整理。</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <aside class="mt-12 rounded-lg border border-stone-200 bg-stone-50 p-6">
+      <h3 class="text-lg font-bold text-stone-900">Amazon で関連書籍を探す</h3>
+      <p class="mt-2 text-sm text-stone-600">ハイクラス転職に役立つ書籍は Amazon でも購入できます。</p>
+      <ul class="mt-4 space-y-2">
+        <li><a href="https://www.amazon.co.jp/s?k=%E3%83%8F%E3%82%A4%E3%82%AF%E3%83%A9%E3%82%B9+%E8%BB%A2%E8%81%B7&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">ハイクラス 転職 →</a></li>
+        <li><a href="https://www.amazon.co.jp/s?k=%E5%B9%B4%E5%8F%8E%E3%82%A2%E3%83%83%E3%83%97+%E4%BA%A4%E6%B8%89&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">年収アップ 交渉 →</a></li>
+        <li><a href="https://www.amazon.co.jp/s?k=%E7%B5%8C%E5%96%B6%E5%B1%A4+%E8%BB%A2%E8%81%B7&tag=aimakerlab26-22" rel="nofollow sponsored noopener" target="_blank" class="text-stone-700 underline hover:text-stone-900">経営層 転職 →</a></li>
+      </ul>
+      <p class="mt-4 text-xs text-stone-500">※ Amazon アソシエイトプログラムへの参加サイトとして、商品のリンクから紹介料を受け取ります。</p>
+    </aside>
+
+    <footer class="mt-12 border-t border-stone-200 pt-6 text-xs leading-6 text-stone-500">
+      <p>本記事は編集部が執筆しました。各エージェントの公開情報は 2026-05-19 取得時点のものです。最新情報は必ず公式サイト（https://www.bizreach.jp/）でご確認ください。料金は変更されることがあります。</p>
+      <p class="mt-2">本記事はアフィリエイトリンク（PR）を含みます。リンク先での申込により当サイトに報酬が発生する場合がありますが、報酬額は順位・推奨内容に影響しません（編集方針：<a href="/about/" class="underline">運営者情報</a>）。</p>
+    </footer>
+  </article>
+</Layout>

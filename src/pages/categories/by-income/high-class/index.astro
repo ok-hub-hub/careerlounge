@@ -1,0 +1,232 @@
+---
+import Layout from "../../../../layouts/Layout.astro";
+
+const published = "2026-05-19";
+const updated = "2026-05-19";
+const title = "【2026最新】年収700万円超 ハイクラス転職エージェント TOP5";
+const description =
+  "年収700万円超のハイクラス転職エージェント TOP5 を編集部スコア4軸（求人数 / 年収帯適合 / サポート / 対応職種幅）で比較。ビズリーチ・JAC・リクルートダイレクトスカウト・doda X・エンワールドを 2026-05-19 公式公開情報ベースで整理。";
+
+const editorialRanking = [
+  {
+    rank: 1,
+    name: "ビズリーチ",
+    tagline: "年収1,000万円超求人 5割以上 / 登録ヘッドハンター 9,700人以上",
+    scores: { jobs: 5.0, income: 5.0, support: 4.7, range: 4.8 },
+    total: 4.9,
+    href: "https://www.bizreach.jp/",
+    cta: "ビズリーチ公式（無料会員登録）",
+  },
+  {
+    rank: 2,
+    name: "JAC Recruitment",
+    tagline: "創業50年以上のミドル・ハイクラス特化。年収600〜2,000万円帯に強い",
+    scores: { jobs: 4.7, income: 4.9, support: 4.9, range: 4.7 },
+    total: 4.8,
+    href: "https://www.jac-recruitment.jp/",
+    cta: "JAC公式（無料登録）",
+  },
+  {
+    rank: 3,
+    name: "リクルートダイレクトスカウト",
+    tagline: "リクルート運営のハイクラススカウト型。年収800万〜・完全無料",
+    scores: { jobs: 4.9, income: 4.8, support: 4.5, range: 4.8 },
+    total: 4.8,
+    href: "https://directscout.recruit.co.jp/",
+    cta: "リクルートダイレクトスカウト公式（無料登録）",
+  },
+  {
+    rank: 4,
+    name: "doda X（旧 iX転職）",
+    tagline: "パーソル運営の年収800万〜ハイクラス特化。スカウト＋エージェント両モード",
+    scores: { jobs: 4.6, income: 4.7, support: 4.7, range: 4.6 },
+    total: 4.7,
+    href: "https://doda-x.jp/",
+    cta: "doda X公式（無料登録）",
+  },
+  {
+    rank: 5,
+    name: "エンワールド・ジャパン",
+    tagline: "外資・グローバル企業特化、年収800万円超のミドル・ハイクラスに強い",
+    scores: { jobs: 4.4, income: 4.7, support: 4.7, range: 4.4 },
+    total: 4.6,
+    href: "https://www.enworld.com/",
+    cta: "エンワールド公式（無料登録）",
+  },
+];
+
+const tips = [
+  {
+    title: "ハイクラス転職の主戦場は「スカウト型」",
+    body: "公開求人だけでなく、企業からの直接スカウト・ヘッドハンター経由の非公開求人が中心です。ビズリーチ・リクルートダイレクトスカウトの2社並行は編集部の推奨する標準構成です。",
+  },
+  {
+    title: "職務経歴書のキーワード設計が通過率を分ける",
+    body: "ハイクラスの選考は AI スクリーニングが進んでおり、職務経歴書のキーワード密度がスカウト数を左右します。「マネジメント」「P/L 責任」「事業立ち上げ」など、定量的な役職・成果のキーワードが鍵。",
+  },
+  {
+    title: "年収交渉は複数オファー比較が前提",
+    body: "ハイクラスの年収レンジは個別交渉の幅が大きく、複数社のオファーレターを並行で取るのが交渉力の源泉。エージェント経由で「他社内定額」を示せると有利になります。",
+  },
+  {
+    title: "現職在籍中の登録が交渉力を保つ",
+    body: "離職後の焦りは年収・条件の妥協を生みます。スカウト型の登録は在職中でも問題なく、現職と並行で求人を見るのが鉄則です。",
+  },
+];
+
+const faq = [
+  {
+    question: "ハイクラスの基準は年収いくらからですか？",
+    answer: "明確な定義はありませんが、編集部としては年収700万円超を「ハイクラスの入り口」、年収1,000万円超を「ハイクラス本格圏」と整理しています。ビズリーチ・doda X は年収800万〜、JAC は年収600万〜の求人を多く扱います。",
+  },
+  {
+    question: "現年収500万円台でもハイクラス転職を狙えますか？",
+    answer: "可能性は限定的ですが、専門スキル・マネジメント経験・希少な業界経験があれば、年収700〜900万円帯のスカウトが入るケースもあります。ビズリーチで職務経歴書を整え、スカウト動向を見るのが現実的な第一歩。",
+  },
+  {
+    question: "ビズリーチのスカウトが来ません。どうすれば？",
+    answer: "現年収・職務経歴・キーワードの3軸が原因の場合が多いです。詳細は別記事「bizreach-resume-rejected」で5つの理由と通過対策を解説しています。代替として JAC・リクルートダイレクトスカウトの並行登録も検討すべきです。",
+  },
+  {
+    question: "編集部スコアはどう評価していますか？",
+    answer: "求人数 / 年収帯適合 / サポート / 対応職種幅 の4軸を各社公式公開情報（2026-05-19 取得）を参照して編集部が5点満点で評価しています。スコアは編集部評価であり、転職成功や内定を保証するものではありません。",
+  },
+];
+
+const breadcrumb = [
+  { name: "トップ", href: "/" },
+  { name: "年収700万円超 ハイクラス転職", href: Astro.url.pathname },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedAt={published}
+  updatedAt={updated}
+  articleSection="ハイクラス転職"
+  breadcrumb={breadcrumb}
+  faq={faq}
+>
+  <article>
+    <div class="relative mb-8 h-44 sm:h-56 overflow-hidden rounded-2xl bg-gradient-to-br from-slate-200 via-slate-100 to-stone-200 flex items-center justify-center">
+      <img src="/icons/high-income.png" alt="ハイクラス 年収700万超" class="h-28 w-28 sm:h-40 sm:w-40 drop-shadow-md" loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-900/10 to-transparent"></div>
+      <span class="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold tracking-wide text-stone-700">年収700万円超</span>
+      <span class="absolute bottom-3 right-3 rounded-full bg-[var(--color-accent-600)] px-3 py-1 text-[11px] font-bold tracking-wide text-white">TOP5</span>
+    </div>
+
+    <header class="border-b border-stone-200 pb-8">
+      <p class="flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-[var(--color-accent-700)] uppercase">
+        <span class="inline-block h-1 w-6 rounded-full bg-[var(--color-accent-600)]"></span>
+        Category · ハイクラス（年収700万円超）
+      </p>
+      <h1 class="font-display mt-4 text-3xl leading-tight font-bold text-[var(--color-brand-900)] sm:text-4xl">
+        【2026最新】年収700万円超 ハイクラス転職エージェント TOP5<br />
+        <span class="bg-gradient-to-r from-slate-700 to-blue-700 bg-clip-text text-transparent">スカウト型・ヘッドハンター経由を編集部が選定</span>
+      </h1>
+      <p class="mt-4 text-sm leading-7 text-stone-700 sm:text-base">{description}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-3 text-xs text-stone-500">
+        <span>公開日：{published}</span>
+        <span class="h-3 w-px bg-stone-300"></span>
+        <span>最終更新：{updated}</span>
+        <span class="h-3 w-px bg-stone-300"></span>
+        <span class="rounded-full bg-stone-100 px-2 py-0.5 font-semibold">PR含む</span>
+      </div>
+    </header>
+
+    <section class="mt-12">
+      <h2 class="font-display text-2xl font-bold text-[var(--color-brand-900)]">ハイクラス転職の 4 つのポイント</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        {
+          tips.map(t => (
+            <li class="rounded-2xl border border-stone-200 bg-white p-5">
+              <h3 class="font-bold text-[var(--color-brand-900)]">{t.title}</h3>
+              <p class="mt-2 text-sm leading-7 text-stone-700">{t.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="mt-16">
+      <div class="flex items-baseline justify-between gap-4 flex-wrap">
+        <h2 class="font-display text-2xl font-bold text-[var(--color-brand-900)]">編集部 TOP5（ハイクラス・年収700万円超）</h2>
+        <span class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">編集部評価 / 5点満点</span>
+      </div>
+      <p class="mt-2 text-sm text-stone-600">求人数 / 年収帯適合 / サポート / 対応職種幅の4軸で編集部が評価。各社公式公開情報（2026-05-19 取得）を参照。</p>
+      <ol class="mt-8 space-y-5">
+        {
+          editorialRanking.map(a => (
+            <li class="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 shadow-sm transition hover:shadow-md">
+              <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+                <div class={`flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl text-white shadow-md ${a.rank === 1 ? "bg-gradient-to-br from-amber-400 to-amber-600" : a.rank === 2 ? "bg-gradient-to-br from-stone-400 to-stone-500" : a.rank === 3 ? "bg-gradient-to-br from-amber-700 to-amber-800" : "bg-stone-300"}`}>
+                  <span class="font-display text-xs font-bold tracking-wider">NO.</span>
+                  <span class="ml-1 font-display text-3xl font-extrabold leading-none">{a.rank}</span>
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-baseline justify-between gap-3 flex-wrap">
+                    <h3 class="font-display text-xl font-bold text-stone-900">{a.name}</h3>
+                    <div class="flex items-baseline gap-1">
+                      <span class="text-[10px] font-bold tracking-wider text-stone-500 uppercase">編集部総合</span>
+                      <span class="text-amber-500 text-lg leading-none">★</span>
+                      <span class="font-display text-2xl font-extrabold text-stone-900 leading-none">{a.total.toFixed(1)}</span>
+                    </div>
+                  </div>
+                  <p class="mt-1 text-sm text-stone-600 leading-6">{a.tagline}</p>
+                  <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:grid-cols-4">
+                    <div class="rounded-lg bg-stone-50 px-3 py-2"><dt class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">求人数</dt><dd class="mt-0.5 font-display text-base font-bold text-[var(--color-accent-700)]">{a.scores.jobs.toFixed(1)}</dd></div>
+                    <div class="rounded-lg bg-stone-50 px-3 py-2"><dt class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">年収帯適合</dt><dd class="mt-0.5 font-display text-base font-bold text-[var(--color-accent-700)]">{a.scores.income.toFixed(1)}</dd></div>
+                    <div class="rounded-lg bg-stone-50 px-3 py-2"><dt class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">サポート</dt><dd class="mt-0.5 font-display text-base font-bold text-[var(--color-accent-700)]">{a.scores.support.toFixed(1)}</dd></div>
+                    <div class="rounded-lg bg-stone-50 px-3 py-2"><dt class="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">対応職種幅</dt><dd class="mt-0.5 font-display text-base font-bold text-[var(--color-accent-700)]">{a.scores.range.toFixed(1)}</dd></div>
+                  </dl>
+                  <a
+                    href={a.href}
+                    target="_blank"
+                    rel="nofollow sponsored noopener"
+                    class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[var(--color-accent-500)] to-[var(--color-accent-600)] px-6 py-3 text-sm font-bold text-white shadow-sm transition duration-200 hover:scale-[1.02] hover:shadow-lg sm:w-auto"
+                  >
+                    {a.cta}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-3 text-[11px] text-stone-500">※ スコアは編集部評価（5点満点）。各社公式公開情報 2026-05-19 取得時点。求人数・対応領域は公式更新により変動します。PRリンクを含みます。</p>
+    </section>
+
+    <section class="mt-16 border-t border-stone-200 pt-10">
+      <h2 class="font-display text-2xl font-bold text-[var(--color-brand-900)]">関連の編集部記事</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <li><a href="/articles/bizreach-resume-rejected/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-[var(--color-accent-500)]"><p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">レジュメ対策</p><h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-[var(--color-accent-700)]">ビズリーチ レジュメ 落ちる理由5つ</h3><p class="mt-2 text-xs leading-6 text-stone-600">通過対策を年収・経歴・KW3軸</p></a></li>
+        <li><a href="/articles/jac-30s-no-experience/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-[var(--color-accent-500)]"><p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">ハイクラス</p><h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-[var(--color-accent-700)]">JAC は30代未経験でも使える？</h3><p class="mt-2 text-xs leading-6 text-stone-600">構造的4理由・5戦術・代替3社</p></a></li>
+        <li><a href="/articles/foreign-consulting-agent-ranking/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-[var(--color-accent-500)]"><p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">外資・コンサル</p><h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-[var(--color-accent-700)]">外資・コンサル エージェント TOP5</h3><p class="mt-2 text-xs leading-6 text-stone-600">英語/ハイクラス軸で比較</p></a></li>
+        <li><a href="/articles/30s-industry-salary-comparison/" class="group block h-full rounded-2xl border border-stone-200 bg-white p-5 transition hover:border-[var(--color-accent-500)]"><p class="text-[10px] font-bold tracking-[0.2em] text-[var(--color-accent-600)] uppercase">業界別年収</p><h3 class="mt-2 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-[var(--color-accent-700)]">30代 業界別年収比較</h3><p class="mt-2 text-xs leading-6 text-stone-600">IT・コンサル・営業・金融</p></a></li>
+      </ul>
+    </section>
+
+    <section class="mt-16">
+      <h2 class="font-display text-2xl font-bold text-[var(--color-brand-900)]">よくある質問（FAQ）</h2>
+      <div class="mt-6 space-y-4">
+        {
+          faq.map(q => (
+            <details class="rounded-xl border border-stone-200 bg-white p-5 transition hover:border-stone-400">
+              <summary class="cursor-pointer font-display text-base font-bold text-stone-900">{q.question}</summary>
+              <p class="mt-3 text-sm leading-7 text-stone-700">{q.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <p class="mt-12 rounded-xl border border-stone-200 bg-white px-5 py-4 text-xs leading-6 text-stone-600">
+      ※ 本ページに掲載の「公式（無料登録）」等のリンクは、成果報酬型広告（PR）の対象となる場合があります。広告掲載はランキング順位・評価内容に影響しません。
+      詳細は <a href="/pr-disclosure/" class="font-semibold text-[var(--color-accent-700)] underline">PR表示について</a> をご覧ください。
+      編集部スコアは公式公開情報の {updated} 取得時点の整理であり、転職成功・内定を保証するものではありません。実際の転職活動結果は個別の職務経歴・希望条件により異なります。
+    </p>
+  </article>
+</Layout>
