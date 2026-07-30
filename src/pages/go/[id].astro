@@ -17,13 +17,55 @@ const destination = agent.affiliateUrl ?? agent.officialUrl;
   <head>
     <meta charset="utf-8" />
     <title>Redirecting to {agent.name}...</title>
-    <meta http-equiv="refresh" content={`0; url=${destination}`} />
-    <link rel="canonical" href={destination} />
+    <!--
+      JS無効時のフォールバック。1秒にしているのは、0秒だと sendBeacon より先に遷移が
+      始まって計測が落ちるため（JS有効時は下のスクリプトが即座に遷移させる）。
+    -->
+    <meta http-equiv="refresh" content={`1; url=${destination}`} />
     <meta name="robots" content="noindex,nofollow" />
-    <script is:inline define:vars={{ url: destination }}>
+    <!--
+      ⚠️2026-07-30に canonical を削除した。noindex ページから外部サイトへ canonical を
+      向けるのは意味がなく、「インデックスするな」と「正規URLはあちら」の矛盾した
+      シグナルを送るだけだった。
+    -->
+    <!--
+      ⚠️JSXコメント {/* ... *​/} の中に波括弧を書くと式が早期に閉じてビルドが壊れる
+      （2026-07-30に ts(1127)/ts(2657) で実際に踏んだ）。テンプレート側の注記はHTMLコメントで書く。
+    -->
+    <script is:inline define:vars={{ url: destination, slug: agent.id }}>
+      // 🔴2026-07-30 新設：このページには**計測が1つも載っていなかった**。
+      // 原因＝/go/ は Layout.astro を使わない独立HTMLで、GA4もClarityもA8リンクマネージャーも
+      // 読み込まれない（dist の実測で a8linkmgr|gtag|clarity が0件）。さらに Layout 側の
+      // affiliate_click リスナーは `a.hostname !== location.hostname` で**同一ホストの /go/ を弾く**ため、
+      // 記事から /go/ へのクリックも計測されていなかった＝**二重に計測不能**だった。
+      //
+      // 方式は aimaker-lab で実証済みの sendBeacon 直送を採用する（Layout配下には入れない）。
+      // Layout を読ませるとフォント・ナビ・A8タグのロードを待つことになり、0msで消えるページでは
+      // 遅延にしかならず、A8の自動置換も間に合わない。ATから実リンクを取得済みなので置換自体も不要。
+      // gtag.js に依存する旧方式はコールド流入でロードが間に合わず、aimaker-lab では
+      // 実クリックの約94%が未計測だった（2026-07-30 GA4 API vs ASP 実測で特定）。
+      try {
+        var m = document.cookie.match(/_ga=GA\d+\.\d+\.(\d+\.\d+)/);
+        var cid = m
+          ? m[1]
+          : Math.floor(Math.random() * 1e9) + "." + Math.floor(Date.now() / 1000);
+        var p = new URLSearchParams({
+          v: "2",
+          tid: "G-XB7BHB8PMN",
+          cid: cid,
+          en: "go_redirect",
+          "ep.link_slug": slug,
+          "ep.link_domain": new URL(url).hostname,
+          "ep.page_path": location.pathname,
+          "ep.referrer": document.referrer || "(direct)",
+        });
+        navigator.sendBeacon(
+          "https://www.google-analytics.com/g/collect?" + p.toString()
+        );
+      } catch (e) {}
       window.location.replace(url);
     </script>
-    <style>
+    <style is:inline>
       body {
         font-family: system-ui, sans-serif;
         max-width: 480px;

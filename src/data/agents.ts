@@ -37,6 +37,18 @@ export const AGENTS: Agent[] = [
     id: "jac-recruitment",
     name: "JAC リクルートメント",
     officialUrl: "https://www.jac-recruitment.jp/",
+    // ✅2026-07-30 配線（当サイト初のアフィリエイト配線）
+    // アクセストレード mid=290807「JAC Recruitment」／報酬 **¥11,721**
+    // （成果地点＝WEB申込後、有効求人登録(J登録)完了）。申請したその場で「提携中」＝審査待ちなし。
+    //
+    // ⚠️このリンクは **siteId=1157053（キャリアラウンジ）専用**。
+    //   ATもA8と同じくサイト単位で発行され、申請・発行画面の既定は 1157038（ココラボ）になっている。
+    //   別サイト用のリンクを流用すると計測がそのサイトに付く（＝当サイトの成果にならない）。
+    //   発行コマンド: AT_SITE_ID=1157053 node ~/projects/ops/at-get-adlink.mjs 290807 <label>
+    //   検証: AI Maker Lab(1157054) で同じ発行を試すと「提携承認後に…」で0本＝サイト指定が効いている証拠
+    //   着地確認(2026-07-30 実HTTP): h.accesstrade.net/sp/cc → campaign-a.com/jac/ →
+    //     https://www.jac-recruitment.jp/entry/02/org-04s-aa/?...utm_source=at&utm_medium=affiliate
+    affiliateUrl: "https://h.accesstrade.net/sp/cc?rk=01004u2f00ossd",
   },
   {
     id: "type-agent",

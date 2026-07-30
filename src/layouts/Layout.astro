@@ -198,22 +198,29 @@ const faqJsonLd =
     </script>
     <!-- アフィリエイトリンク click を GA4 イベントとして計測 -->
     <script is:inline>
+      // 🔴2026-07-30修正: 旧実装は `a.hostname !== location.hostname` で**同一ホストの /go/ を弾いていた**。
+      // 当サイトの換金導線は /go/<id> の内部クロークなので、**本来数えたいクリックだけが漏れる**構造だった
+      // （/go/ 側にもGA4が載っていなかったので二重に計測不能。/go/[id].astro に sendBeacon を新設して解消）。
+      // ここでは「どの記事から押されたか」を取りたいので、**内部の /go/ も外部リンクも両方数える**。
       document.addEventListener("click", function (e) {
-        const a = e.target.closest && e.target.closest("a[rel*='sponsored'], a[rel*='nofollow']");
+        const a = e.target.closest && e.target.closest("a[href]");
         if (!a || !a.href) return;
-        const href = a.href;
-        if (a.hostname && a.hostname !== location.hostname) {
-          if (typeof gtag === "function") {
-            gtag("event", "affiliate_click", {
-              event_category: "outbound",
-              event_label: href,
-              transport_type: "beacon",
-              link_domain: a.hostname,
-              link_text: (a.textContent || "").trim().slice(0, 80),
-              page_path: location.pathname,
-            });
-          }
-        }
+        const isCloaked = a.pathname && a.pathname.indexOf("/go/") === 0;
+        const isExternalSponsored =
+          a.rel && /sponsored|nofollow/.test(a.rel) &&
+          a.hostname && a.hostname !== location.hostname;
+        if (!isCloaked && !isExternalSponsored) return;
+        if (typeof gtag !== "function") return;
+        gtag("event", "affiliate_click", {
+          event_category: "outbound",
+          event_label: a.href,
+          transport_type: "beacon",
+          link_domain: isCloaked ? location.hostname : a.hostname,
+          // 内部クロークなら /go/<id> の id を出す（どのエージェントが押されたかを分解できる）
+          link_slug: isCloaked ? a.pathname.replace("/go/", "").replace(/\/$/, "") : "",
+          link_text: (a.textContent || "").trim().slice(0, 80),
+          page_path: location.pathname,
+        });
       }, { passive: true, capture: true });
     </script>
 
