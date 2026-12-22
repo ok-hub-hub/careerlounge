@@ -1,0 +1,18 @@
+---
+interface Props {
+  sources: readonly { label: string; url: string }[];
+  checkedAt: string;
+}
+const { sources, checkedAt } = Astro.props;
+---
+
+<section class="mt-14">
+  <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">出典</h2>
+  <p class="mt-2 text-sm text-stone-600">{checkedAt} に内容を確認しました。</p>
+  <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-6">
+    {sources.map(s => <li><a href={s.url} target="_blank" rel="noopener" class="text-[var(--color-accent-700)] underline underline-offset-2">{s.label}</a></li>)}
+  </ul>
+  <p class="mt-4 text-xs leading-6 text-stone-600">
+    このページの計算は概算です。実際の金額・日数・期限は、ハローワーク、税務署、市区町村、勤め先の決定によります。個別の事情がある場合は、それぞれの窓口で確かめてください。
+  </p>
+</section>

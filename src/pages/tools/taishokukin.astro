@@ -1,0 +1,71 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ToolHeader from "../../components/tools/ToolHeader.astro";
+import TaishokukinForm from "../../components/tools/TaishokukinForm.astro";
+import NextStep from "../../components/tools/NextStep.astro";
+import ToolFaq from "../../components/tools/ToolFaq.astro";
+import Sources from "../../components/tools/Sources.astro";
+import ToolLinks from "../../components/tools/ToolLinks.astro";
+import { RETIREMENT_TAX as P } from "../../lib/tools/params";
+import { calcRetirement, deductionFor } from "../../lib/tools/retirement";
+
+const updated = "2026-12-22";
+const yen = (n: number) => `${n.toLocaleString("ja-JP")}円`;
+const man = (n: number) => `${(n / 10_000).toLocaleString("ja-JP")}万円`;
+const free = [3, 5, 10, 15, 20, 25, 30].map(y => [y, deductionFor(y)] as const);
+const examples = ([[300, 5], [500, 10], [1000, 20], [1500, 25], [2000, 30]] as const).map(([m, y]) => ({
+  m, y, r: calcRetirement({ amount: m * 10_000, years: y, months: 0, officer: false }),
+}));
+const faq = [
+  { question: "退職金に税金がかからないのは、いくらまでですか？", answer: "勤続20年以下なら「40万円×勤続年数」（最低80万円）、20年を超えると「800万円＋70万円×（勤続年数−20年）」までです。勤続年数の1年未満は切り上げます。" },
+  { question: "会社に出す書類はありますか？", answer: "「退職所得の受給に関する申告書」です。出しておくと会社が正しい税額を計算して引くため、原則として確定申告はいりません。出さないと、退職金の額に20.42%をかけた所得税が引かれ、確定申告で精算することになります。" },
+  { question: "住民税は翌年にまとめて払うのですか？", answer: "退職金の分の住民税は、支払われるときに引かれて完了します。ただし、前の年の給料に対する住民税は退職後にも残るため、別に用意しておく必要があります。" },
+  { question: "同じ年に退職金を2か所からもらう場合や、企業型確定拠出年金の一時金もある場合は？", answer: "合わせて計算したり、非課税の枠を調整したりする決まりがあり、このツールでは計算できません。会社の担当部署か税務署で確かめてください。" },
+];
+---
+
+<Layout
+  title="退職金の手取り計算ツール｜所得税・住民税を自動計算【2026年】"
+  description="退職金の額と勤続年数を入れるだけで、所得税・住民税・手取り額を計算。勤続5年以下の特例、退職所得控除、申告書を出さなかった場合の税額にも対応しています。"
+  ogType="article"
+  publishedAt={updated}
+  updatedAt={updated}
+  articleSection="計算ツール"
+  breadcrumb={[{ name: "トップ", href: "/" }, { name: "計算ツール", href: "/tools/" }, { name: "退職金の手取り", href: "/tools/taishokukin/" }]}
+  faq={faq}
+>
+  <ToolHeader name="退職金の手取り" title="退職金の手取り計算ツール" lead="退職金の額と勤めた期間を入れると、税金を引いた受け取り額がわかります。" updated={updated} />
+  <TaishokukinForm />
+  <NextStep id="tk-next" />
+
+  <section class="prose-jp mt-14">
+    <h2>勤続年数ごとの非課税の枠</h2>
+    <div class="overflow-x-auto">
+      <table class="tool-table">
+        <thead><tr><th scope="col">勤続年数</th><th scope="col">税金がかからない額</th></tr></thead>
+        <tbody>{free.map(([y, d]) => <tr><th scope="row">{y}年</th><td>{man(d)}まで</td></tr>)}</tbody>
+      </table>
+    </div>
+    <h2>手取りの例</h2>
+    <div class="overflow-x-auto">
+      <table class="tool-table">
+        <thead><tr><th scope="col">退職金</th><th scope="col">勤続年数</th><th scope="col">税金の合計</th><th scope="col">受け取る額</th></tr></thead>
+        <tbody>{examples.map(e => <tr><th scope="row">{e.m.toLocaleString("ja-JP")}万円</th><td>{e.y}年</td><td>{yen(e.r.totalTax)}</td><td>{yen(e.r.net)}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <h2>計算のしかた</h2>
+    <ol>
+      <li>勤続年数（1年未満は切り上げ）から、非課税の枠（退職所得控除）を出す。</li>
+      <li>退職金から枠を引き、残りを半分にする。勤続5年以下では、半分にならない部分がある。</li>
+      <li>1,000円未満を切り捨てた額に、所得税（復興特別所得税を含む）と住民税10%をかける。</li>
+    </ol>
+    <p>退職金は給料とは分けて計算するため、その年の給料が高くても、退職金の税率は上がりません。</p>
+  </section>
+
+  <ToolFaq items={faq} />
+  <Sources sources={P.sources} checkedAt={P.checkedAt} />
+  <section class="mt-14">
+    <h2 class="mb-4 font-display text-2xl font-bold tracking-tight text-stone-900">ほかの計算ツール</h2>
+    <ToolLinks current="/tools/taishokukin/" />
+  </section>
+</Layout>

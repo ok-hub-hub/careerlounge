@@ -1,0 +1,43 @@
+---
+import ExpiryNotice from "./ExpiryNotice.astro";
+import { RETIREMENT_TAX } from "../../lib/tools/params";
+---
+
+<div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]" data-clarity-mask="true">
+  <form id="tk-form" class="tool-card space-y-6 self-start" autocomplete="off">
+    <div>
+      <label class="tool-label" for="tk-amount">退職金の額（万円）</label>
+      <input class="tool-input" type="text" inputmode="decimal" id="tk-amount" value="500" />
+    </div>
+    <fieldset>
+      <legend class="tool-label">勤めた期間</legend>
+      <div class="mt-2 grid grid-cols-2 gap-3">
+        <div class="flex items-center gap-2">
+          <input class="tool-input !mt-0" type="text" inputmode="numeric" id="tk-years" value="10" aria-label="年" /><span class="shrink-0 text-sm">年</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <input class="tool-input !mt-0" type="text" inputmode="numeric" id="tk-months" value="2" aria-label="か月" /><span class="shrink-0 text-sm">か月</span>
+        </div>
+      </div>
+      <p class="tool-hint">休職していた期間も含めます。1日でもはみ出した分は、1か月として入れてください。</p>
+    </fieldset>
+    <label class="tool-choice" for="tk-officer"><input type="checkbox" id="tk-officer" />会社の役員としての退職金</label>
+  </form>
+
+  <div class="tool-card self-start">
+    <p id="tk-example" class="mb-3 text-xs font-bold text-[var(--color-accent-700)]">入力例の結果です。内容を変えると計算し直します。</p>
+    <p id="tk-error" class="tool-warn" role="alert" hidden></p>
+    <div id="tk-result" aria-live="polite">
+      <p class="text-sm font-bold text-stone-600">受け取る額</p>
+      <p id="tk-main" class="tool-main mt-1"></p>
+      <p id="tk-sub" class="mt-2 text-sm leading-6 text-stone-600"></p>
+      <dl id="tk-rows" class="mt-5"></dl>
+      <div id="tk-warn" class="mt-2 space-y-2"></div>
+    </div>
+    <div class="mt-5"><ExpiryNotice label={RETIREMENT_TAX.label} checkedAt={RETIREMENT_TAX.checkedAt} validUntil={RETIREMENT_TAX.validUntil} /></div>
+  </div>
+</div>
+
+<script>
+  import "../../scripts/tools/taishokukin";
+</script>

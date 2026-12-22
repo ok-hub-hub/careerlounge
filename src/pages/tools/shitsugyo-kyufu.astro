@@ -1,0 +1,79 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ToolHeader from "../../components/tools/ToolHeader.astro";
+import ShitsugyoForm from "../../components/tools/ShitsugyoForm.astro";
+import NextStep from "../../components/tools/NextStep.astro";
+import ToolFaq from "../../components/tools/ToolFaq.astro";
+import Sources from "../../components/tools/Sources.astro";
+import ToolLinks from "../../components/tools/ToolLinks.astro";
+import { UNEMPLOYMENT as P } from "../../lib/tools/params";
+import { benefitDaily } from "../../lib/tools/unemployment";
+
+const updated = "2026-12-22";
+const yen = (n: number) => `${n.toLocaleString("ja-JP")}円`;
+// 早見表は計算と同じ関数から作るので、数字を更新すれば表も変わる
+const quick = [20, 25, 30, 35, 40, 50].map(man => {
+  const w = Math.floor((man * 10_000 * 6) / 180);
+  return { man, cols: [25, 35, 50].map(age => benefitDaily(w, age)) };
+});
+const caps = [
+  ["29歳以下", P.benefitCap.under30],
+  ["30〜44歳", P.benefitCap.a30to44],
+  ["45〜59歳", P.benefitCap.a45to59],
+  ["60〜64歳", P.benefitCap.a60to64],
+] as const;
+const faq = [
+  { question: "自己都合でやめると、いつからもらえますか？", answer: "ハローワークで手続きをした日から7日間の待期があり、自己都合の場合はその後に原則1か月の給付制限があります（2025年4月1日以降の退職）。過去5年に2回以上、自己都合でやめて受給資格の決定を受けている場合は3か月です。" },
+  { question: "給付制限をなくす方法はありますか？", answer: "2025年4月からは、厚生労働省が定める教育訓練などを自分で受けた場合に、給付制限が解除されるしくみがあります。対象になる講座や時期には条件があるため、退職する前にハローワークで確かめてください。" },
+  { question: "月の額面には何を入れますか？", answer: "退職前6か月に支払われた給料の平均です。残業代や通勤手当、住宅手当は含め、賞与（年3回以下のもの）は除きます。税金や保険料を引く前の額を入れてください。" },
+  { question: "もらっている間にアルバイトをしてもよいですか？", answer: "できますが、必ず申告が必要です。働いた時間や収入によって、その日の分が先送りや減額になります。申告しないと不正受給になり、返還などを求められます。" },
+];
+---
+
+<Layout
+  title="失業保険（基本手当）の計算ツール｜金額・日数・いつから【2026年8月改定版】"
+  description="年齢・月の額面・加入期間・やめる理由を入れると、失業保険（雇用保険の基本手当）の1日あたりの額、もらえる日数、いつから対象になるかを計算。2026年8月1日改定の金額に対応。"
+  ogType="article"
+  publishedAt={updated}
+  updatedAt={updated}
+  articleSection="計算ツール"
+  breadcrumb={[{ name: "トップ", href: "/" }, { name: "計算ツール", href: "/tools/" }, { name: "失業保険の金額と日数", href: "/tools/shitsugyo-kyufu/" }]}
+  faq={faq}
+>
+  <ToolHeader name="失業保険の金額と日数" title="失業保険（基本手当）の計算ツール" lead="退職したあとに、いくら、何日分、いつからもらえるかの目安がわかります。2026年8月1日に改定された金額で計算します。" updated={updated} />
+  <ShitsugyoForm />
+  <NextStep id="sk-next" byWage />
+
+  <section class="prose-jp mt-14">
+    <h2>月の額面ごとの早見表（1日あたり）</h2>
+    <div class="overflow-x-auto">
+      <table class="tool-table">
+        <thead><tr><th scope="col">月の額面</th><th scope="col">25歳</th><th scope="col">35歳</th><th scope="col">50歳</th></tr></thead>
+        <tbody>{quick.map(q => <tr><th scope="row">{q.man}万円</th>{q.cols.map(c => <td>{yen(c)}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+    <p class="mt-3">給料が低いほど割合が高く、60歳未満では賃金日額の50〜80%です。年齢ごとに上限があり、{caps.map(([a, c]) => `${a}は${yen(c)}`).join("、")}です。</p>
+    <h2>もらえる日数</h2>
+    <div class="overflow-x-auto">
+      <table class="tool-table">
+        <thead><tr><th scope="col">自己都合の場合</th><th scope="col">10年未満</th><th scope="col">10年以上20年未満</th><th scope="col">20年以上</th></tr></thead>
+        <tbody><tr><th scope="row">全年齢（65歳未満）</th><td>90日</td><td>120日</td><td>150日</td></tr></tbody>
+      </table>
+    </div>
+    <p class="mt-3">倒産や解雇などの会社都合では、年齢と加入期間に応じて90日から330日です。上の計算ツールは、その表に合わせて日数を出しています。</p>
+    <h2>計算のしかた</h2>
+    <ol>
+      <li>退職前6か月の給料（賞与を除く額面）の合計を180で割り、賃金日額を出す。</li>
+      <li>賃金日額に、金額と年齢に応じた割合をかけて、1日あたりの額（基本手当日額）を出す。</li>
+      <li>加入期間・年齢・やめた理由から、もらえる日数を決める。</li>
+    </ol>
+    <p>受け取るには、働く意思と能力があり、仕事を探していることが条件です。自己都合の場合は、原則として退職前の2年間に加入期間が12か月以上必要です。</p>
+  </section>
+
+  <ToolFaq items={faq} />
+  <Sources sources={P.sources} checkedAt={P.checkedAt} />
+  <section class="mt-14">
+    <h2 class="mb-4 font-display text-2xl font-bold tracking-tight text-stone-900">ほかの計算ツール</h2>
+    <ToolLinks current="/tools/shitsugyo-kyufu/" />
+  </section>
+</Layout>

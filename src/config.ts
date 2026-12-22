@@ -18,6 +18,7 @@ export const NAV = [
   { label: "ハイクラス", href: "/categories/by-income/high-class/" },
   { label: "20代", href: "/categories/by-age/20s/" },
   { label: "30代", href: "/categories/by-age/30s/" },
+  { label: "計算ツール", href: "/tools/" },
 ] as const;
 
 export const ORGANIZATION = {

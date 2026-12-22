@@ -1,0 +1,15 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ToolLinks from "../../components/tools/ToolLinks.astro";
+---
+
+<Layout
+  title="退職・転職の計算ツール（退職日・失業保険・退職金）"
+  description="退職日と有給消化の日程、失業保険の金額と日数、退職金の手取りを計算できる無料ツール。公的機関の公表資料をもとにした概算で、登録はいりません。"
+  breadcrumb={[{ name: "トップ", href: "/" }, { name: "計算ツール", href: "/tools/" }]}
+>
+  <nav aria-label="パンくず" class="text-xs text-stone-600"><a href="/" class="hover:underline">トップ</a> ／ 計算ツール</nav>
+  <h1 class="mt-4 font-display text-3xl leading-tight font-bold text-stone-900 sm:text-4xl">退職・転職の計算ツール</h1>
+  <p class="mt-4 max-w-3xl text-base leading-8 text-stone-700">やめる前に知っておきたい日程とお金を、数字を入れるだけで確かめられます。登録はいりません。</p>
+  <div class="mt-8"><ToolLinks /></div>
+</Layout>

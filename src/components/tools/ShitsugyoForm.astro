@@ -1,0 +1,66 @@
+---
+import ExpiryNotice from "./ExpiryNotice.astro";
+import { UNEMPLOYMENT } from "../../lib/tools/params";
+const tenures = [
+  ["m6", "6か月以上1年未満"],
+  ["y1", "1年以上5年未満"],
+  ["y5", "5年以上10年未満"],
+  ["y10", "10年以上20年未満"],
+  ["y20", "20年以上"],
+];
+---
+
+<div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]" data-clarity-mask="true">
+  <form id="sk-form" class="tool-card space-y-6 self-start" autocomplete="off">
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label class="tool-label" for="sk-age">退職する日の年齢</label>
+        <input class="tool-input" type="text" inputmode="numeric" id="sk-age" value="32" />
+      </div>
+      <div>
+        <label class="tool-label" for="sk-wage">月の額面（万円）</label>
+        <input class="tool-input" type="text" inputmode="decimal" id="sk-wage" value="30" />
+      </div>
+    </div>
+    <p class="tool-hint !-mt-4">退職前6か月の平均。残業代や通勤手当は入れ、賞与は除きます。</p>
+    <div>
+      <label class="tool-label" for="sk-tenure">雇用保険に入っていた期間</label>
+      <select class="tool-input" id="sk-tenure">
+        {tenures.map(([v, t]) => <option value={v} selected={v === "y5"}>{t}</option>)}
+      </select>
+      <p class="tool-hint">前の会社の期間も、空白が1年以内で、失業保険をもらっていなければ足せます。</p>
+    </div>
+    <div>
+      <label class="tool-label" for="sk-date">退職日</label>
+      <input class="tool-input" type="date" id="sk-date" />
+    </div>
+    <fieldset>
+      <legend class="tool-label">やめる理由</legend>
+      <div class="mt-2 grid gap-2">
+        <label class="tool-choice" for="sk-reason-self"><input type="radio" id="sk-reason-self" name="sk-reason" value="self" checked />自分の都合（転職など）</label>
+        <label class="tool-choice" for="sk-reason-company"><input type="radio" id="sk-reason-company" name="sk-reason" value="company" />会社の都合（倒産・解雇など）</label>
+        <label class="tool-choice" for="sk-reason-contract"><input type="radio" id="sk-reason-contract" name="sk-reason" value="contract" />契約の更新を希望したが、更新されなかった</label>
+      </div>
+      <div id="sk-repeat-wrap" class="mt-2">
+        <label class="tool-choice" for="sk-repeat"><input type="checkbox" id="sk-repeat" />過去5年に2回以上、自分の都合でやめて失業保険の手続きをした</label>
+      </div>
+    </fieldset>
+  </form>
+
+  <div class="tool-card self-start">
+    <p id="sk-example" class="mb-3 text-xs font-bold text-[var(--color-accent-700)]">入力例の結果です。内容を変えると計算し直します。</p>
+    <p id="sk-error" class="tool-warn" role="alert" hidden></p>
+    <div id="sk-result" aria-live="polite">
+      <p class="text-sm font-bold text-stone-600">4週間ごとにもらえる額</p>
+      <p id="sk-main" class="tool-main mt-1"></p>
+      <p id="sk-sub" class="mt-2 text-sm leading-6 text-stone-600"></p>
+      <div id="sk-warn" class="mt-4 space-y-2" hidden></div>
+      <dl id="sk-rows" class="mt-5"></dl>
+    </div>
+    <div class="mt-5"><ExpiryNotice label={UNEMPLOYMENT.label} checkedAt={UNEMPLOYMENT.checkedAt} validUntil={UNEMPLOYMENT.validUntil} /></div>
+  </div>
+</div>
+
+<script>
+  import "../../scripts/tools/shitsugyo";
+</script>

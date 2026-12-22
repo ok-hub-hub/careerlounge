@@ -1,0 +1,53 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ToolHeader from "../../components/tools/ToolHeader.astro";
+import TaishokubiForm from "../../components/tools/TaishokubiForm.astro";
+import NextStep from "../../components/tools/NextStep.astro";
+import ToolFaq from "../../components/tools/ToolFaq.astro";
+import Sources from "../../components/tools/Sources.astro";
+import ToolLinks from "../../components/tools/ToolLinks.astro";
+import { HOLIDAYS } from "../../lib/tools/params";
+
+const updated = "2026-12-22";
+const faq = [
+  { question: "退職日と最後に出社する日は、どう違いますか？", answer: "退職日は、会社に籍がある最後の日です。最後に出社する日のあとに有給を使うと、その有給の最終日が退職日になります。健康保険証や給料の計算は、退職日までが対象です。" },
+  { question: "退職日は月末と月の途中、どちらがよいですか？", answer: "月末に退職すると、その月の分まで会社の健康保険と厚生年金が続き、保険料も給料から引かれます。月の途中で退職すると、会社での保険料は前の月の分までで、退職した月の分は国民年金と国民健康保険などを自分で払います。すぐ次の会社に入るかどうかでも変わるため、手取りだけで決めず、空白の期間も合わせて考えてください。" },
+  { question: "退職はいつまでに伝えればよいですか？", answer: "期間の定めがない雇用では、申し出から2週間で契約を終えられるのが民法の決まりです。ただし就業規則で「1か月前まで」などと決めている会社が多く、引き継ぎもあるため、まず就業規則の期間を確かめるのが安心です。契約期間が決まっている働き方では、扱いが異なります。" },
+  { question: "有給を使い切れないときは、買い取ってもらえますか？", answer: "退職で使えなくなる有給の買い取りは、会社の義務ではありません。応じる会社もあるため、就業規則を確かめるか、人事に聞いてみてください。" },
+];
+---
+
+<Layout
+  title="退職日・最終出社日の計算ツール｜有給を使い切る日程がすぐわかる"
+  description="退職日と有給の残り日数を入れるだけで、最後に出社する日、有給で休む期間、退職を伝える時期、保険と年金の手続き期限を計算。祝日と年末年始の休みにも対応しています。"
+  ogType="article"
+  publishedAt={updated}
+  updatedAt={updated}
+  articleSection="計算ツール"
+  breadcrumb={[{ name: "トップ", href: "/" }, { name: "計算ツール", href: "/tools/" }, { name: "退職日・最終出社日", href: "/tools/taishoku-bi/" }]}
+  faq={faq}
+>
+  <ToolHeader name="退職日・最終出社日" title="退職日・最終出社日の計算ツール" lead="退職日と有給の残りを入れると、最後に出社する日がわかります。最後の出社日から退職日を出すこともできます。土日や祝日の休みは自動で除きます。" updated={updated} />
+  <TaishokubiForm />
+  <NextStep id="tb-next" />
+
+  <section class="prose-jp mt-14">
+    <h2>計算のしかた</h2>
+    <p>有給は、もともと働く日にしか使えません。そこで退職日から前にさかのぼり、会社の休みを飛ばしながら、出勤日に有給を1日ずつ当てています。当て終わった日の、ひとつ前の出勤日が最後の出社日です。</p>
+    <p>たとえば土日祝が休みの会社で、2027年3月31日に退職し、有給が10日残っている場合は、3月17日から31日までが有給、最後の出社日は3月16日になります。3月22日の振替休日は会社の休みなので、有給は減りません。</p>
+    <h2>日程を決めるときの順番</h2>
+    <ol>
+      <li>就業規則で、退職を申し出る期限を確かめる。</li>
+      <li>給与明細や勤怠システムで、有給の残りと、次に付く日を確かめる。</li>
+      <li>引き継ぎに必要な日数を見積もり、最後の出社日と退職日を決める。</li>
+      <li>上司に伝える。賞与の支給日に在籍が必要な会社もあるため、支給日も確かめておく。</li>
+    </ol>
+  </section>
+
+  <ToolFaq items={faq} />
+  <Sources sources={HOLIDAYS.sources} checkedAt={HOLIDAYS.checkedAt} />
+  <section class="mt-14">
+    <h2 class="mb-4 font-display text-2xl font-bold tracking-tight text-stone-900">ほかの計算ツール</h2>
+    <ToolLinks current="/tools/taishoku-bi/" />
+  </section>
+</Layout>
