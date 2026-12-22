@@ -1,0 +1,60 @@
+---
+import ExpiryNotice from "./ExpiryNotice.astro";
+import { HOLIDAYS } from "../../lib/tools/params";
+const week = ["日", "月", "火", "水", "木", "金", "土"];
+---
+
+<div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]" data-clarity-mask="true">
+  <form id="tb-form" class="tool-card space-y-6 self-start" autocomplete="off">
+    <fieldset>
+      <legend class="tool-label">決まっている日</legend>
+      <div class="mt-2 grid gap-2 sm:grid-cols-2">
+        <label class="tool-choice" for="tb-mode-retire"><input type="radio" id="tb-mode-retire" name="tb-mode" value="retire" checked />退職日</label>
+        <label class="tool-choice" for="tb-mode-last"><input type="radio" id="tb-mode-last" name="tb-mode" value="lastWork" />最後に出社する日</label>
+      </div>
+    </fieldset>
+    <div>
+      <label class="tool-label" for="tb-date" id="tb-date-label">退職日（会社に籍がある最後の日）</label>
+      <input class="tool-input" type="date" id="tb-date" />
+    </div>
+    <div>
+      <label class="tool-label" for="tb-leave">有給の残り（日）</label>
+      <input class="tool-input" type="text" inputmode="decimal" id="tb-leave" value="10" />
+      <p class="tool-hint">退職日までに新しく付く有給があれば、足して入れてください。</p>
+    </div>
+    <fieldset>
+      <legend class="tool-label">会社の休み</legend>
+      <div class="mt-2 grid grid-cols-7 gap-1.5">
+        {week.map((w, i) => (
+          <label class="tool-day" for={`tb-off-${i}`}>
+            <input class="sr-only" type="checkbox" id={`tb-off-${i}`} name="tb-off" value={i} checked={i === 0 || i === 6} aria-label={`${w}曜日`} />{w}
+          </label>
+        ))}
+      </div>
+      <div class="mt-2 grid gap-2 sm:grid-cols-2">
+        <label class="tool-choice" for="tb-holiday"><input type="checkbox" id="tb-holiday" checked />祝日も休み</label>
+        <label class="tool-choice" for="tb-yearend"><input type="checkbox" id="tb-yearend" checked />12/29〜1/3も休み</label>
+      </div>
+    </fieldset>
+  </form>
+
+  <div class="tool-card self-start">
+    <p id="tb-example" class="mb-3 text-xs font-bold text-[var(--color-accent-700)]">入力例の結果です。内容を変えると計算し直します。</p>
+    <p id="tb-error" class="tool-warn" role="alert" hidden></p>
+    <div id="tb-result" aria-live="polite">
+      <p id="tb-main-label" class="text-sm font-bold text-stone-600">最後に出社する日</p>
+      <p id="tb-main" class="tool-main mt-1"></p>
+      <div id="tb-warn" class="mt-4 space-y-2" hidden></div>
+      <dl id="tb-rows" class="mt-5"></dl>
+      <div class="flex flex-wrap gap-2.5 border-t border-stone-200 pt-5">
+        <button type="button" id="tb-copy" class="tool-btn">日程をコピー</button>
+        <button type="button" id="tb-ics" class="tool-btn">カレンダーに入れる</button>
+      </div>
+    </div>
+    <div class="mt-5"><ExpiryNotice label={HOLIDAYS.label} checkedAt={HOLIDAYS.checkedAt} validUntil={HOLIDAYS.validUntil} /></div>
+  </div>
+</div>
+
+<script>
+  import "../../scripts/tools/taishoku-bi";
+</script>

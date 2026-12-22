@@ -1,0 +1,38 @@
+---
+import { activeOffers } from "../../data/tool-offers";
+interface Props {
+  id: string;
+  /** true: 入力された給料に合うときだけ広告を出す */
+  byWage?: boolean;
+}
+const { id, byWage = false } = Astro.props;
+const links = [
+  { href: "/categories/by-age/20s/", label: "20代・第二新卒" },
+  { href: "/categories/by-age/30s/", label: "30代" },
+  { href: "/categories/by-age/40s/", label: "40代" },
+  { href: "/categories/it-engineer/", label: "ITエンジニア" },
+];
+---
+
+<section id={id} class="mt-10 rounded-2xl border border-stone-200 bg-white p-6">
+  <h2 class="font-display text-xl font-bold text-stone-900">次の仕事を探すとき</h2>
+  <p class="mt-2 text-sm leading-7 text-stone-700">次の会社が決まってから退職日を決めると、収入の空白や保険の切り替えを減らせます。自分に近い条件の比較を見てみてください。</p>
+  <ul class="mt-4 flex flex-wrap gap-2.5">
+    {links.map(l => <li><a href={l.href} class="tool-btn">{l.label}</a></li>)}
+  </ul>
+  {
+    activeOffers.map(o => (
+      <div class="mt-5 rounded-xl border border-stone-200 bg-[var(--color-paper-100)] p-5" data-min-wage={byWage ? o.minMonthlyWage : undefined} hidden={byWage}>
+        <p class="text-xs font-bold text-stone-600">PR・広告（アフィリエイトリンクを含みます）</p>
+        <p class="mt-1.5 font-display text-base font-bold text-stone-900">{o.title}</p>
+        <p class="mt-2 text-sm leading-7 text-stone-700">{o.body}</p>
+        <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <a href={`/go/${o.agentId}/`} target="_blank" rel="nofollow sponsored noopener" class="inline-flex min-h-11 items-center rounded-full bg-[var(--color-accent-700)] px-5 py-2 text-sm font-bold text-white transition hover:bg-[var(--color-brand-700)]">
+            {o.name}の公式サイトへ（PR）
+          </a>
+          <a href={o.reviewHref} class="text-sm text-[var(--color-accent-700)] underline underline-offset-2">特徴と向く人を読む</a>
+        </div>
+      </div>
+    ))
+  }
+</section>

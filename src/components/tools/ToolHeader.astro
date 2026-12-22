@@ -1,0 +1,16 @@
+---
+interface Props {
+  name: string;
+  title: string;
+  lead: string;
+  updated: string;
+}
+const { name, title, lead, updated } = Astro.props;
+---
+
+<nav aria-label="パンくず" class="text-xs text-stone-600">
+  <a href="/" class="hover:underline">トップ</a> ／ <a href="/tools/" class="hover:underline">計算ツール</a> ／ {name}
+</nav>
+<h1 class="mt-4 font-display text-3xl leading-tight font-bold text-stone-900 sm:text-4xl">{title}</h1>
+<p class="mt-4 max-w-3xl text-base leading-8 text-stone-700">{lead}</p>
+<p class="mt-2 text-xs text-stone-600">更新日：{updated} ／ このページは広告（PR）を含みます。入力した内容は、この画面の中だけで計算に使います。</p>

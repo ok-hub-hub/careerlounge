@@ -1,0 +1,13 @@
+---
+interface Props {
+  label: string;
+  checkedAt: string;
+  validUntil: string;
+}
+const { label, checkedAt, validUntil } = Astro.props;
+---
+
+<p class="text-xs leading-5 text-stone-600">使っている数字：{label}（{checkedAt} に公的機関のページで確認）</p>
+<p class="tool-warn mt-3" data-valid-until={validUntil} hidden>
+  この計算の数字は {validUntil} までのものです。その後の改定がまだ反映されていないため、下の出典で最新の額を確かめてください。
+</p>

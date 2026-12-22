@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import ToolLinks from "../components/tools/ToolLinks.astro";
 import { SITE } from "../config";
 
 const heroTagline = "自分に近い立場の比較から、転職エージェント選びを始める。";
@@ -76,6 +77,12 @@ const compareFeatures = [
         ))
       }
     </div>
+  </section>
+
+  <section class="mt-16">
+    <h2 class="font-display text-2xl font-bold tracking-tight text-stone-900">退職・転職の計算ツール</h2>
+    <p class="mt-2 text-sm text-stone-600">やめる前に知っておきたい日程とお金を、数字を入れるだけで確かめられます。</p>
+    <div class="mt-6"><ToolLinks /></div>
   </section>
 
   <section class="mt-16">

@@ -144,3 +144,24 @@ body {
 .rank-medal-1 { background: linear-gradient(135deg, #fbbf24, #d97706); }
 .rank-medal-2 { background: linear-gradient(135deg, #cbd5e1, #64748b); }
 .rank-medal-3 { background: linear-gradient(135deg, #d8a96e, #92400e); }
+
+/* 計算ツール */
+@layer components {
+  .tool-card { @apply rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-7; }
+  .tool-label { @apply block text-sm font-bold text-stone-900; }
+  .tool-hint { @apply mt-1 text-xs leading-5 text-stone-600; }
+  .tool-input { @apply mt-2 block w-full min-w-0 rounded-lg border border-stone-400 bg-white px-3 py-2.5 text-base text-stone-900 focus:border-[var(--color-brand-500)] focus:ring-2 focus:ring-[var(--color-brand-200)] focus:outline-none; }
+  .tool-choice { @apply flex cursor-pointer items-start gap-2.5 rounded-lg border border-stone-300 px-3 py-2.5 text-sm leading-6 text-stone-800 has-checked:border-[var(--color-brand-500)] has-checked:bg-[var(--color-brand-50)] has-focus-visible:ring-2 has-focus-visible:ring-[var(--color-brand-300)]; }
+  .tool-choice input { @apply mt-1 h-4 w-4 shrink-0 accent-[var(--color-brand-600)]; }
+  .tool-day { @apply relative flex h-11 cursor-pointer items-center justify-center rounded-lg border border-stone-300 text-sm font-bold text-stone-700 has-checked:border-[var(--color-brand-600)] has-checked:bg-[var(--color-brand-600)] has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-[var(--color-brand-300)]; }
+  .tool-main { @apply font-display text-3xl leading-tight font-bold text-[var(--color-brand-800)] tabular-nums sm:text-4xl; }
+  .tool-row { @apply grid gap-x-4 gap-y-0.5 border-t border-stone-200 py-3 sm:grid-cols-[11rem_1fr]; }
+  .tool-row dt { @apply text-sm text-stone-600; }
+  .tool-row dd { @apply text-base font-bold text-stone-900 tabular-nums; }
+  .tool-row dd small { @apply mt-0.5 block text-xs leading-5 font-normal text-stone-600; }
+  .tool-warn { @apply rounded-lg border-l-4 border-[var(--color-accent-500)] bg-[var(--color-accent-50)] px-4 py-3 text-sm leading-6 text-stone-800; }
+  .tool-btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-stone-400 bg-white px-5 py-2 text-sm font-bold text-stone-800 transition hover:border-[var(--color-brand-500)] hover:text-[var(--color-brand-700)] focus-visible:ring-2 focus-visible:ring-[var(--color-brand-300)] focus-visible:outline-none; }
+  .tool-table { @apply w-full border-collapse text-sm; }
+  .tool-table th, .tool-table td { @apply border border-stone-200 px-3 py-2 text-left leading-6; }
+  .tool-table thead th { @apply bg-[var(--color-brand-50)] font-bold; }
+}
