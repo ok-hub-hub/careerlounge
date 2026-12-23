@@ -4,7 +4,7 @@
 
 - **ドメイン**：[careerlounge.jp](https://careerlounge.jp)
 - **テーマ**：転職エージェント比較（ハイクラス・ITエンジニア・営業・第二新卒・外資・看護師など）
-- **運営**：AI Maker Lab（岡田 廉士）
+- **運営**：AI Maker Lab
 
 ## 現在の状態（2026-07-05 復元）
 
@@ -12,13 +12,13 @@
 2026-07-05 に転職メディア版へ復元しました。固定費LPの資産は以下に保存済みです。
 
 ```text
-/Users/renshi/Desktop/Development/fixed-cost-reset-lp/
+~/Desktop/Development/fixed-cost-reset-lp/
 ```
 
 復元元の転職記事・カテゴリページ・データは以下から取り込みました。
 
 ```text
-/Users/renshi/Desktop/Development/careerlounge-legacy-career-content
+~/Desktop/Development/careerlounge-legacy-career-content
 ```
 
 ## コンテンツ構成

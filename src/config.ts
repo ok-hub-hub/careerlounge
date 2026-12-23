@@ -7,7 +7,6 @@ export const SITE = {
   domain: "careerlounge.jp",
   siteCode: "careerlounge",
   author: "AI Maker Lab",
-  ownerName: "岡田 廉士",
   email: "contact@careerlounge.jp",
   launchedYear: 2026,
 } as const;
